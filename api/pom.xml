@@ -230,21 +230,21 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
-            <!-- 5.5.0 → 6.0.0 (major). rest-assured 6.0.0 defaults its
+            <!-- 5.5.0 → 6.0.1 (major). rest-assured 6.0.1 defaults its
                  body-mapper to Jackson 3 (`tools.jackson.databind`). It was
                  previously pinned to 5.x because Spring Boot 3.5 managed only
-                 Jackson 2, so 6.0.0 hit
+                 Jackson 2, so 6.0.1 hit
                    NoClassDefFoundError: io/restassured/path/json/mapper/factory/Jackson3ObjectMapperFactory
                  at RestAssured class-init in every SsrfProtectionIT.
                  The old comment said "the upgrade to 6.x can land once Spring
                  Boot pulls Jackson 3" — Spring Boot 4.1.0's BOM now manages
                  jackson-bom 3.1.4 (tools.jackson) alongside jackson-2-bom
-                 2.21.4, so that precondition is satisfied and 6.0.0 is the
+                 2.21.4, so that precondition is satisfied and 6.0.1 is the
                  intended target. NOTE: this is test-scoped and the original
                  failure was a runtime class-init error that compile-only
                  verification cannot catch — confirm the SsrfProtectionIT suite
                  is green in CI; if it regresses, fall back to 5.5.7. -->
-            <version>6.0.0</version>
+            <version>6.0.1</version>
             <scope>test</scope>
         </dependency>
         <dependency>
