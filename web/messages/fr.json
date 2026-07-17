@@ -135,7 +135,7 @@
       "meta_title": "Recherche IP — Géolocalisation, ASN, détection VPN/Proxy",
       "meta_description": "Recherche n'importe quelle IP : pays, ville, FAI, ASN, fuseau horaire. Détecte VPN, proxy, TOR, hébergement.",
       "explainer": {
-        "purpose": "La recherche IP agrège géolocalisation, informations réseau et threat intelligence pour toute adresse IPv4 ou IPv6 publique. Elle indique pays, ville, fuseau horaire, FAI, ASN, et si l'IP appartient à un VPN, proxy, sortie TOR ou fournisseur d'hébergement.",
+        "purpose": "La recherche IP agrège géolocalisation, informations réseau et renseignement sur les menaces pour toute adresse IPv4 ou IPv6 publique. Elle indique pays, ville, fuseau horaire, FAI, ASN, et si l'IP appartient à un VPN, proxy, sortie TOR ou fournisseur d'hébergement.",
         "how_it_works": "Plusieurs APIs de géolocalisation sont interrogées en parallèle ; les divergences sont mises en évidence.\nNuméro AS et détection d'hébergement viennent des données de routage BGP.\nLes sorties TOR sont comparées à la liste officielle ; VPN/proxy reste heuristique.",
         "when_to_use": "Contextualiser des connexions ou inscriptions suspectes.\nVérifier grossièrement la localisation d'un client (geo-pricing, conformité).\nRemonter du trafic abusif vers des pools de proxies ou IPs d'hébergement.",
         "limits": "La précision à l'échelle de la ville est limitée — souvent juste le PoP du FAI, pas l'utilisateur final.\nRéseaux mobiles et CGNAT masquent les vraies localisations."
@@ -147,10 +147,10 @@
       "meta_title": "Recherche DNS — A, AAAA, MX, TXT, NS",
       "meta_description": "Recherche DNS rapide pour tout domaine. Affiche enregistrements A, AAAA, MX, TXT, CNAME, NS et CAA.",
       "explainer": {
-        "purpose": "La recherche DNS récupère tous les resource records courants (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) d'un domaine en un seul appel. Vois ce que renvoient réellement les serveurs autoritaires sans installer `dig` localement.",
+        "purpose": "La recherche DNS récupère tous les enregistrements courants (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) d'un domaine en un seul appel. Vois ce que renvoient réellement les serveurs autoritaires sans installer `dig` localement.",
         "how_it_works": "Les requêtes passent par DNS-over-HTTPS (Cloudflare 1.1.1.1) — rapide et résistant à l'altération.\nPlusieurs types d'enregistrements sont chargés en parallèle.\nTTL et infos d'autorité sont affichés à côté.",
         "when_to_use": "Vérifier qu'une modification DNS est active après l'édition d'une zone.\nValider la configuration mail (MX, SPF dans TXT, sélecteurs DKIM).\nVérifier les enregistrements CAA avant d'émettre des certificats.",
-        "limits": "Renvoie les données d'un seul resolver — pour la propagation globale utilise DNS Propagation.\nLes réponses Geo-DNS / anycast peuvent varier selon la localisation."
+        "limits": "Renvoie les données d'un seul résolveur — pour la propagation globale utilise DNS Propagation.\nLes réponses Geo-DNS / anycast peuvent varier selon la localisation."
       }
     },
     "dns-propagation": {
@@ -159,10 +159,10 @@
       "meta_title": "Vérificateur de propagation DNS — 15 résolveurs mondiaux",
       "meta_description": "Vérifie la propagation DNS sur plus de 15 résolveurs publics dans le monde. Vois si ta modification A, AAAA, MX ou TXT est active partout.",
       "explainer": {
-        "purpose": "La vérification de propagation DNS interroge 15+ resolvers DNS publics dans le monde en parallèle pour le même type d'enregistrement et compare les réponses. Sers-toi-en pour voir si ta modification DNS a atteint les quatre coins d'Internet ou seulement certaines régions.",
+        "purpose": "La vérification de propagation DNS interroge 15+ résolveurs DNS publics dans le monde en parallèle pour le même type d'enregistrement et compare les réponses. Sers-toi-en pour voir si ta modification DNS a atteint les quatre coins d'Internet ou seulement certaines régions.",
         "how_it_works": "Requêtes parallèles vers Cloudflare, Google, Quad9, OpenDNS, Yandex, NextDNS et d'autres.\nChaque réponse est présentée dans un tableau avec sa latence.\nLes réponses divergentes sont surlignées en couleur.",
-        "when_to_use": "Après une modification DNS, vérifier qu'elle s'est propagée globalement (respecte le TTL).\nValider la configuration geo-DNS / anycast.\nDétecter un détournement DNS au niveau du resolver (rare, mais possible).",
-        "limits": "Les resolvers mettent agressivement en cache — les changements à TTL élevé prennent longtemps.\nResolvers publics uniquement — le DNS interne d'entreprise n'est pas accessible."
+        "when_to_use": "Après une modification DNS, vérifier qu'elle s'est propagée globalement (respecte le TTL).\nValider la configuration geo-DNS / anycast.\nDétecter un détournement DNS au niveau du résolveur (rare, mais possible).",
+        "limits": "Les résolveurs mettent agressivement en cache — les changements à TTL élevé prennent longtemps.\nRésolveurs publics uniquement — le DNS interne d'entreprise n'est pas accessible."
       }
     },
     "http-headers": {
@@ -383,7 +383,7 @@
     },
     "bgp": {
       "title": "BGP / ASN",
-      "desc": "Analyse du routage via RIPE Stat.",
+      "desc": "Analyse du routage via RIPEstat.",
       "meta_title": "Explorateur BGP / ASN",
       "meta_description": "Recherche le préfixe BGP, les ASNs annonceurs et la route de toute IP. Ou inspecte les préfixes annoncés d'un ASN.",
       "explainer": {
@@ -443,7 +443,7 @@
       "explainer": {
         "purpose": "Le testeur DoH / DoT envoie la même requête à cinq grands fournisseurs de DNS chiffré en parallèle et compare les réponses + la latence. Utile pour repérer les résultats en split-horizon, diagnostiquer les pannes propres à un fournisseur, et confirmer que le trafic sortant 853/TCP n'est pas bloqué.",
         "how_it_works": "Pour chaque fournisseur, il effectue une requête DoH via RFC 8484 (endpoint dns-query) et une sonde TCP distincte sur le port 853 (joignabilité DoT).\nLes réponses sont normalisées + triées ; si deux fournisseurs divergent, le résultat est signalé comme incohérent.",
-        "when_to_use": "Vérifier que ta configuration de resolver DNS chiffré fonctionne de bout en bout.\nDiagnostiquer si un incident DNS est local, au niveau du FAI, ou côté fournisseur en amont.\nDétecter un DNS en split-horizon où tu reçois des réponses différentes de celles de l'Internet public.",
+        "when_to_use": "Vérifier que ta configuration de résolveur DNS chiffré fonctionne de bout en bout.\nDiagnostiquer si un incident DNS est local, au niveau du FAI, ou côté fournisseur en amont.\nDétecter un DNS en split-horizon où tu reçois des réponses différentes de celles de l'Internet public.",
         "limits": "Vérifie uniquement la joignabilité TCP pour DoT — n'effectue pas de handshake TLS complet vers le répondeur.\nLes réponses sont observées une seule fois ; des différences de propagation transitoires peuvent produire de faux signalements « incohérent »."
       }
     },
@@ -573,14 +573,14 @@
   },
   "dashboard": {
     "title": "Tableau de bord Mon IP",
-    "subtitle": "Tout ce que nous pouvons détecter sur votre connexion.",
-    "detecting": "Détection de votre connexion…",
+    "subtitle": "Tout ce que nous pouvons détecter sur ta connexion.",
+    "detecting": "Détection de ta connexion…",
     "section_connection": "Connexion",
     "section_location": "Localisation",
     "section_client": "Client",
     "section_threat": "Menace / Confidentialité",
     "field_ip": "IP",
-    "field_hostname": "Hostname",
+    "field_hostname": "Nom d'hôte",
     "field_reverse_dns": "DNS inverse (PTR)",
     "field_isp": "FAI",
     "field_asn": "ASN",

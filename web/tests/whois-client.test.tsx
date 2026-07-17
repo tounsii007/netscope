@@ -38,6 +38,6 @@ describe("WhoisClient", () => {
     await user.click(screen.getByRole("button", { name: /查询/ }));
     expect(await screen.findByText("域名")).toBeInTheDocument();
     expect(await screen.findByText("日期信息")).toBeInTheDocument();
-    expect(await screen.findByText("域名服务器")).toBeInTheDocument();
+    expect(await screen.findByText("名称服务器")).toBeInTheDocument();
   });
 });

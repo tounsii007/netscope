@@ -178,7 +178,7 @@
       }
     },
     "tech-stack": {
-      "title": "Teknoloji yığını",
+      "title": "Tech Stack",
       "desc": "Framework, CMS, analytics, hosting tespit et.",
       "meta_title": "Tech Stack tespit edici — Bu site neyle yapılmış?",
       "meta_description": "Genel yanıt verilerinden framework, CMS, analytics, e-ticaret, hosting ve kütüphaneleri tespit et.",
@@ -203,7 +203,7 @@
     },
     "subdomains": {
       "title": "Alt domain bulucu",
-      "desc": "CT logları üzerinden pasif keşif.",
+      "desc": "CT logları üzerinden pasif numaralandırma.",
       "meta_title": "Alt domain bulucu — Certificate Transparency",
       "meta_description": "Genel Certificate Transparency loglarından alt domainleri keşfet. Hızlı, pasif, taramasız.",
       "explainer": {
@@ -227,11 +227,11 @@
     },
     "ssl-check": {
       "title": "SSL sertifikası",
-      "desc": "Zincir, son kullanma, şifreleme, TLS sürümü.",
+      "desc": "Zincir, son kullanma, cipher suite, TLS sürümü.",
       "meta_title": "SSL sertifikası denetleyicisi — TLS incelemesi",
-      "meta_description": "SSL/TLS sertifikalarını incele: yayıncı, zincir, son kullanma, cipher suite ve TLS sürümü.",
+      "meta_description": "SSL/TLS sertifikalarını incele: düzenleyen, zincir, son kullanma, cipher suite ve TLS sürümü.",
       "explainer": {
-        "purpose": "SSL sertifikası kontrolü bir TLS hostundan sertifikayı alır ve yayıncı, zincir, geçerlilik, SAN listesi, cipher suite ve müzakere edilen TLS sürümünü gösterir. Yanlış yapılandırmaları, süresi dolmuş sertifikaları ve eksik intermediate'leri tespit etmek için kullan.",
+        "purpose": "SSL sertifikası kontrolü bir TLS hostundan sertifikayı alır ve düzenleyen, zincir, geçerlilik, SAN listesi, cipher suite ve müzakere edilen TLS sürümünü gösterir. Yanlış yapılandırmaları, süresi dolmuş sertifikaları ve eksik intermediate'leri tespit etmek için kullan.",
         "how_it_works": "443 numaralı portta (veya özel) TLS handshake sunucu sertifikasını döndürür.\nKök CA'ya kadar tam zincir geçilir ve doğrulanır.\nParmak izleri (SHA-1/SHA-256) ve genel anahtar türü raporlanır.",
         "when_to_use": "Bir deploy öncesi wildcard veya SAN kapsamını doğrula.\nSon kullanma öncesi proaktif uyar (izlemeyle otomatize et).\nTarayıcı uyarılarını yeniden üret (hostname mismatch, self-signed).",
         "limits": "Yalnızca standart TLS portlarındaki TCP hostlarıyla çalışır.\nİstemci kimlik doğrulaması (mTLS) gerçekleştirilmez."
@@ -306,7 +306,7 @@
         "purpose": "JWT decoder JSON Web Token'ları (başlık + payload) çözer ve claim'leri (sub, exp, iat, iss, aud …) okunabilir biçimde gösterir. Tamamen tarayıcıda çalışır — token asla cihazdan ayrılmaz ve hiçbir sunucuya gönderilmez.",
         "how_it_works": "Token iki noktayla üç base64url segmentine bölünür.\nBaşlık ve payload istemci tarafında çözülür.\nSon kullanma (exp) mevcut zamanla karşılaştırılır ve görselleştirilir.",
         "when_to_use": "Kendi uygulamalarında auth flow'larını debug ederken claim'leri incele.\nMüşteri token'ını privacy endişesi olmadan analiz et (sayfadan hiçbir şey çıkmaz).\nBir refresh token'ın süresinin dolup dolmadığını hızlıca kontrol et.",
-        "limits": "İmzayı DOĞRULAMAZ — bunun için yayıncının genel anahtarı gerekir.\nYalnızca JWS (imzalı JWT'ler); JWE (şifreli) çözülmez."
+        "limits": "İmzayı DOĞRULAMAZ — bunun için düzenleyenin genel anahtarı gerekir.\nYalnızca JWS (imzalı JWT'ler); JWE (şifreli) çözülmez."
       }
     },
     "password-leak": {
@@ -408,7 +408,7 @@
     "dashboard": {
       "title": "IP'm",
       "desc": "IP'n, konumun, ISP, tarayıcın, OS.",
-      "meta_title": "IP'm dashboard'u",
+      "meta_title": "IP Panelim",
       "meta_description": "IP'n, konumun, ISP, tarayıcın, OS, ekran, saat dilimi — hepsi tek bir görünümde."
     },
     "dkim": {
@@ -427,10 +427,10 @@
       "title": "CT log araması",
       "desc": "Certificate Transparency logları üzerinden bir domain için verilmiş her sertifikayı bul.",
       "meta_title": "CT log araması — Herhangi bir domain için verilmiş her sertifikayı bul",
-      "meta_description": "Herhangi bir domain için Certificate Transparency loglarında (crt.sh) arama yap. Yayıncı CA'yı, SAN'ları, geçerlilik aralığını gör ve adına verilmiş yetkisiz sertifikaları tespit et.",
+      "meta_description": "Herhangi bir domain için Certificate Transparency loglarında (crt.sh) arama yap. Düzenleyen CA'yı, SAN'ları, geçerlilik aralığını gör ve adına verilmiş yetkisiz sertifikaları tespit et.",
       "explainer": {
         "purpose": "CT Log Arama, bir domaini kapsayan ve şimdiye kadar düzenlenmiş her TLS sertifikası için genel Certificate Transparency ekosistemini sorgular. Hatalı sertifika düzenlemelerini tespit etmek, saldırganların kurmuş olabileceği alt domainleri bulmak ve bir marka için zaman içinde hangi CA'ların imza attığını denetlemek için kullan.",
-        "how_it_works": "Domainle eşleşen tüm CT log kayıtları için crt.sh'i (Sectigo tarafından işletilir) sorgular — isteğe bağlı olarak wildcard sorgusuyla alt domainleri de dahil eder.\nHer satırı yayıncı + SAN'lar + tarihler + hesaplanan son kullanma tarihine normalleştirir, ardından en yeniden eskiye sıralar ve bir yayıncı özeti derler.",
+        "how_it_works": "Domainle eşleşen tüm CT log kayıtları için crt.sh'i (Sectigo tarafından işletilir) sorgular — isteğe bağlı olarak wildcard sorgusuyla alt domainleri de dahil eder.\nHer satırı düzenleyen + SAN'lar + tarihler + hesaplanan son kullanma tarihine normalleştirir, ardından en yeniden eskiye sıralar ve bir düzenleyen özeti derler.",
         "when_to_use": "Domainin için yetkisiz olarak sertifika düzenleyen bir CA'yı tespit et.\nBir saldırganın marka veya ürün adına karşı kaydettiği alt domainleri bul.\nBir genel servisin kullandığı CA'ların ve anahtar türlerinin geçmişini denetle.",
         "limits": "Kapsam crt.sh'e ve onun üst kaynak CT loglarına bağlıdır — yeni ön sertifikalar (precertificate) henüz görünür olmayabilir.\nSonuçlar 200 kayıtla sınırlıdır; popüler kök domainlerin binlerce sertifikası olabilir."
       }
@@ -683,7 +683,7 @@
     "field_asn": "ASN",
     "field_coords": "Koordinatlar",
     "field_org": "Organizasyon",
-    "field_user_agent": "User-Agent bilginiz",
+    "field_user_agent": "User-Agent bilgin",
     "field_reverse_dns": "Ters DNS (PTR)",
     "class_label": "Sınıf",
     "multi_title": "Sağlayıcılar arası karşılaştırma",
@@ -726,11 +726,11 @@
     "row_ns": "IPv6'lı name server'lar ({with}/{total})",
     "row_mx": "IPv6'lı MX ({with}/{total})",
     "warnings": "Uyarılar",
-    "nxdomain_title": "Alan adı bulunamadı",
-    "nxdomain_message": "{domain} için hiçbir DNS kaydı çözümlenemedi. Alan adı muhtemelen mevcut değil.",
-    "nxdomain_hint_typo": "Alan adının yazımını bir kez daha kontrol edin.",
-    "nxdomain_hint_scheme": "http:// veya https:// önekini kaldırın — yalnızca alan adını girin.",
-    "nxdomain_hint_resolver": "Tekrar deneyin — genel DNS resolver'ları zaman zaman tutarsız yanıtlar verebilir."
+    "nxdomain_title": "Domain bulunamadı",
+    "nxdomain_message": "{domain} için hiçbir DNS kaydı çözümlenemedi. Domain muhtemelen mevcut değil.",
+    "nxdomain_hint_typo": "Domainin yazımını bir kez daha kontrol et.",
+    "nxdomain_hint_scheme": "http:// veya https:// önekini kaldır — yalnızca domaini gir.",
+    "nxdomain_hint_resolver": "Tekrar dene — genel DNS resolver'ları zaman zaman tutarsız yanıtlar verebilir."
   },
   "jwt": {
     "title": "JWT decoder",
@@ -796,7 +796,7 @@
     "to_port": "Bitiş portu",
     "invalid_port": "Port 1 ile 65535 arasında olmalıdır.",
     "invalid_range": "Başlangıç ≤ bitiş, ikisi de 1-65535 aralığında.",
-    "range_too_wide": "Aralık çok geniş — bir seferde en fazla 1024 port tarayın."
+    "range_too_wide": "Aralık çok geniş — bir seferde en fazla 1024 port tara."
   },
   "reachability": {
     "title": "Erişilebilirlik",
@@ -817,7 +817,7 @@
   },
   "robots": {
     "title": "Robots ve Sitemap",
-    "subtitle": "robots.txt'i ayrıştır ve referans verilen sitemap'leri doğrula.",
+    "subtitle": "robots.txt'i parse et ve referans verilen sitemap'leri doğrula.",
     "robots_txt": "robots.txt",
     "sitemaps": "Sitemap'ler",
     "sitemap_errors": "Hatalar",
@@ -831,7 +831,7 @@
     "valid": "Geçerli",
     "invalid": "Geçersiz / Süresi dolmuş",
     "field_tls": "TLS",
-    "field_cipher": "Şifreleme",
+    "field_cipher": "Cipher suite",
     "field_valid_from": "Geçerlilik başlangıcı",
     "field_valid_to": "Geçerlilik bitişi",
     "field_issuer": "Düzenleyen",
@@ -939,8 +939,8 @@
   },
   "doh": {
     "placeholder_domain": "cloudflare.com",
-    "answers_consistent": "Tüm çözümleyiciler aynı yanıt kümesini döndürdü",
-    "answers_diverge": "Çözümleyiciler {count} farklı yanıt kümesi döndürdü - incele",
+    "answers_consistent": "Tüm resolver'lar aynı yanıt kümesini döndürdü",
+    "answers_diverge": "Resolver'lar {count} farklı yanıt kümesi döndürdü — incele",
     "ok": "OK",
     "failed": "başarısız",
     "port_reachable": "port erişilebilir",
@@ -950,11 +950,11 @@
     "placeholder_url": "wss://echo.websocket.events",
     "placeholder_subprotocol": "alt protokol (isteğe bağlı)",
     "subprotocol_hint": "İsteğe bağlı Sec-WebSocket-Protocol token'ı, örn. \"mqtt\" veya \"graphql-ws\".",
-    "handshake_ok": "El sıkışması başarılı",
-    "handshake_failed": "El sıkışması başarısız",
+    "handshake_ok": "Handshake başarılı",
+    "handshake_failed": "Handshake başarısız",
     "host": "Host",
     "scheme": "Şema",
-    "handshake_latency": "El sıkışması gecikmesi",
+    "handshake_latency": "Handshake gecikmesi",
     "ping_rtt": "Ping RTT",
     "no_pong": "pong yok (sunucu yanıt vermedi)",
     "subprotocol_negotiated": "Alt protokol",

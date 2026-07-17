@@ -120,8 +120,8 @@
     "port-checker": {
       "title": "Port-Prüfer",
       "desc": "TCP/UDP-Ports prüfen, Bereiche scannen, Dienste erkennen.",
-      "meta_title": "Port-Checker — TCP-Ports online prüfen",
-      "meta_description": "Prüfe, ob ein Port auf einem Server offen ist. Einzelne Ports, Bereiche oder gängige Ports mit Latenz- und Diensterkennung scannen.",
+      "meta_title": "Port-Prüfer — TCP-Ports online prüfen",
+      "meta_description": "Prüfen, ob ein Port auf einem Server offen ist. Einzelne Ports, Bereiche oder gängige Ports mit Latenz- und Diensterkennung scannen.",
       "explainer": {
         "purpose": "Der Port-Checker testet, ob ein TCP-Port auf einem Host von außen erreichbar ist. Damit prüfst du Firewall-Regeln, Cloud-Security-Groups, lokale Dienste hinter NAT und Cloud-Provider-Routing — alles ohne SSH oder lokales nmap.",
         "how_it_works": "Server öffnet eine TCP-Verbindung zum Ziel und meldet offen / geschlossen / Timeout.\nLatenz wird in Millisekunden gemessen, sodass du langsame Netzwerk-Hops erkennst.\nGängige Ports (21, 22, 80, 443, 3306, …) werden mit einem Diensthinweis versehen.",
@@ -138,7 +138,7 @@
         "purpose": "Die IP-Abfrage bündelt Geolokation, Netzwerk- und Bedrohungsinformationen für jede öffentliche IPv4- oder IPv6-Adresse. Sie zeigt Land, Stadt, Zeitzone, ISP, ASN und ob die IP zu einem VPN, Proxy, TOR-Exit oder Hosting-Provider gehört.",
         "how_it_works": "Mehrere Geolocation-APIs werden parallel abgefragt; Abweichungen sind sichtbar.\nAS-Nummer und Hosting-Erkennung kommen aus den BGP-Routing-Daten.\nTOR-Exits werden gegen die offizielle Exit-Liste verglichen, VPN/Proxy heuristisch.",
         "when_to_use": "Verdächtige Logins oder Anmeldeversuche kontextualisieren.\nKunden-Standort grob verifizieren (für Geo-Pricing oder Compliance).\nMissbräuchlichen Traffic auf Proxy-Pools oder Hosting-IPs zurückführen.",
-        "limits": "Stadt-Genauigkeit ist ungenau — oft nur ISP-PoP, nicht Endkunde.\nMobilfunk und CGNAT verschleiern den realen Standort."
+        "limits": "Genauigkeit auf Stadtebene ist gering — oft nur der ISP-PoP, nicht der Endnutzer.\nMobilfunk und CGNAT verschleiern den realen Standort."
       }
     },
     "dns-lookup": {
@@ -150,16 +150,16 @@
         "purpose": "Die DNS-Abfrage liefert alle gängigen Resource-Records (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) für eine Domain in einem Aufruf. Du siehst auf einen Blick, was Authoritative-Server liefern — ohne lokal `dig` installieren zu müssen.",
         "how_it_works": "Anfragen gehen über DNS-over-HTTPS (Cloudflare 1.1.1.1) — schnell und manipulationssicher.\nMehrere Record-Typen werden parallel geladen.\nTTL- und Authority-Daten werden mit angezeigt.",
         "when_to_use": "Nach DNS-Änderungen prüfen, ob die neue Konfiguration aktiv ist.\nMail-Setup verifizieren (MX, SPF im TXT, DKIM-Selektoren).\nCAA-Einträge prüfen, bevor du Zertifikate ausstellst.",
-        "limits": "Liefert Daten von genau einem Resolver — für weltweite Sicht nutze die DNS-Propagation.\nGeo-DNS / Anycast-Antworten können je nach Standort variieren."
+        "limits": "Liefert Daten von genau einem Resolver — für weltweite Sicht nutze die DNS-Verbreitung.\nGeo-DNS / Anycast-Antworten können je nach Standort variieren."
       }
     },
     "dns-propagation": {
       "title": "DNS-Verbreitung",
       "desc": "15 globale Resolver parallel abfragen.",
       "meta_title": "DNS-Verbreitungs-Checker — 15 globale Resolver",
-      "meta_description": "DNS-Verbreitung über 15+ öffentliche Resolver weltweit prüfen. Sieh nach, ob deine A-, AAAA-, MX- oder TXT-Änderung überall aktiv ist.",
+      "meta_description": "DNS-Verbreitung über 15+ öffentliche Resolver weltweit prüfen. So siehst du, ob deine A-, AAAA-, MX- oder TXT-Änderung überall aktiv ist.",
       "explainer": {
-        "purpose": "Der DNS-Propagation-Check fragt 15+ öffentliche DNS-Resolver weltweit gleichzeitig nach demselben Record-Typ ab und vergleicht die Antworten. So siehst du, ob deine DNS-Änderung schon überall angekommen ist oder nur in einigen Regionen.",
+        "purpose": "Der DNS-Verbreitungs-Check fragt 15+ öffentliche DNS-Resolver weltweit gleichzeitig nach demselben Record-Typ ab und vergleicht die Antworten. So siehst du, ob deine DNS-Änderung schon überall angekommen ist oder nur in einigen Regionen.",
         "how_it_works": "Parallel-Anfragen an Cloudflare, Google, Quad9, OpenDNS, Yandex, NextDNS u. a.\nAlle Antworten werden mit Latenz-Wert tabelliert.\nAbweichende Antworten werden farblich hervorgehoben.",
         "when_to_use": "Nach DNS-Änderung prüfen, ob sie weltweit aktiv ist (TTL abwarten).\nGeo-DNS / Anycast-Konfiguration verifizieren.\nDNS-Hijacking durch Resolver entdecken (selten, aber möglich).",
         "limits": "Resolver cachen aggressiv — Änderungen mit hohem TTL brauchen lange.\nNur öffentliche Resolver — interne Firmen-DNS sind nicht abrufbar."
@@ -169,7 +169,7 @@
       "title": "HTTP-Sicherheits-Header",
       "desc": "Sicherheits-Header von A+ bis F bewerten.",
       "meta_title": "HTTP-Sicherheits-Header-Inspektor",
-      "meta_description": "Bewerte die HTTP-Sicherheits-Header deiner Seite von A+ bis F. HSTS, CSP, X-Frame-Options und mehr prüfen.",
+      "meta_description": "Die HTTP-Sicherheits-Header deiner Seite von A+ bis F bewerten. HSTS, CSP, X-Frame-Options und mehr prüfen.",
       "explainer": {
         "purpose": "Der HTTP-Header-Inspektor lädt eine URL und bewertet die Sicherheits-Header (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) von A+ bis F. So siehst du in Sekunden, ob deine Seite gegen XSS, Clickjacking und Mixed-Content-Angriffe gehärtet ist.",
         "how_it_works": "Server sendet eine HEAD-Anfrage und parst die Response-Header.\nJeder Header wird gegen aktuelle Best Practices (OWASP) bewertet.\nAuch Nicht-Sicherheits-Header wie Server und X-Powered-By werden angezeigt.",
@@ -186,7 +186,7 @@
         "purpose": "Tech-Stack-Erkennung identifiziert Frameworks, CMS, Analytics, E-Commerce, Hosting und Bibliotheken einer Website aus öffentlichen Antwortdaten — HTML-Markup, HTTP-Header, Cookie-Namen und JS-Globals. Beliebt für Wettbewerbsanalyse und Lead-Qualifizierung.",
         "how_it_works": "HTML, Header und Cookies werden gegen 200+ bekannte Fingerprints abgeglichen.\nIndikatoren werden mit Confidence-Score gewichtet.\nMehrfachtreffer in derselben Kategorie (z. B. 2 Analytics) werden gezeigt.",
         "when_to_use": "Wettbewerbs-Tech-Stack analysieren vor dem Sales-Pitch.\nLead-Qualifizierung im B2B (Wer nutzt Shopify? Wer noch nicht?).\nDeprecation-Audit: läuft die Site auf einer alten jQuery-Version?",
-        "limits": "Bot-geschützte Sites (Cloudflare-Challenge) liefern uns kein nutzbares HTML — leere Ergebnisse erwartet.\nClient-only-SPAs geben ihren Stack erst nach JS-Ausführung preis."
+        "limits": "Bot-geschützte Sites (Cloudflare-Challenge) liefern uns kein nutzbares HTML — leere Ergebnisse sind zu erwarten.\nClient-only-SPAs geben ihren Stack erst nach JS-Ausführung preis."
       }
     },
     "redirects": {
@@ -227,7 +227,7 @@
     },
     "ssl-check": {
       "title": "SSL-Zertifikat",
-      "desc": "Kette, Ablauf, Verschlüsselung, TLS-Version.",
+      "desc": "Kette, Ablauf, Cipher-Suite, TLS-Version.",
       "meta_title": "SSL-Zertifikat-Prüfer — TLS-Inspektion",
       "meta_description": "SSL/TLS-Zertifikate prüfen: Aussteller, Kette, Ablauf, Cipher-Suite und TLS-Version.",
       "explainer": {
@@ -293,7 +293,7 @@
       "explainer": {
         "purpose": "Der IP-Blacklist-Check prüft eine IP gleichzeitig gegen 20+ bekannte Spam-DNSBLs (Spamhaus, Barracuda, SORBS, SpamCop, …). Listet Treffer mit dem Listing-Grund auf. Wichtig für Mail-Server-Betreiber und IT-Forensik.",
         "how_it_works": "Pro Liste ein DNS-Lookup unter dem reversed-IP-Format an die DNSBL-Domain.\nAlle Listen werden parallel abgefragt (3 s Timeout je Liste).\nAufgelöste Antworten enthalten oft einen Code, der den Listing-Grund verrät.",
-        "when_to_use": "Wenn deine Mails als Spam abgelehnt werden — prüfe, ob deine Mail-IP gelistet ist.\nNach IP-Wechsel beim ISP/Cloud-Provider nochmal prüfen.\nVerdächtige IPs aus Logs gegen Spamhaus prüfen.",
+        "when_to_use": "Wenn deine Mails als Spam abgelehnt werden — prüfen, ob deine Mail-IP gelistet ist.\nNach IP-Wechsel beim ISP/Cloud-Provider nochmal prüfen.\nVerdächtige IPs aus Logs gegen Spamhaus prüfen.",
         "limits": "Eine „saubere\" IP ist keine Garantie — manche Listen sind privat.\nEinträge können kurz gecacht sein (DNSBL-TTL)."
       }
     },
@@ -313,11 +313,11 @@
       "title": "Passwort-Leak-Check",
       "desc": "HIBP-Prüfung mit k-Anonymität — verlässt nie den Browser.",
       "meta_title": "Passwort-Leak-Check — HIBP k-Anonymität",
-      "meta_description": "Prüfe, ob dein Passwort in bekannten Datenlecks vorkommt. Nutzt die k-Anonymitäts-API von Have I Been Pwned — nur die ersten 5 SHA-1-Zeichen werden gesendet.",
+      "meta_description": "Prüfen, ob dein Passwort in bekannten Datenlecks vorkommt. Nutzt die k-Anonymitäts-API von Have I Been Pwned — nur die ersten 5 SHA-1-Zeichen werden gesendet.",
       "explainer": {
         "purpose": "Passwort-Leak-Check prüft, ob dein Passwort in einem bekannten Datenleck (3 Mrd+ Einträge) auftaucht. Nutzt die k-Anonymitäts-API von Have I Been Pwned — nur die ersten 5 Zeichen des SHA-1-Hashs werden gesendet, dein Passwort verlässt nie deinen Browser.",
         "how_it_works": "SHA-1 des Passworts wird im Browser berechnet.\nNur die ersten 5 Zeichen des Hashs gehen an api.pwnedpasswords.com.\nServer liefert ALLE Hashes mit diesem Präfix; Vergleich findet client-seitig statt.",
-        "when_to_use": "Vor Verwendung eines neuen Passworts prüfen.\nAlte Passwörter auf Kompromittierung prüfen.\nSecurity-Awareness-Training (zeige live, wie viele Leaks ein schwaches PW hat).",
+        "when_to_use": "Vor Verwendung eines neuen Passworts prüfen.\nAlte Passwörter auf Kompromittierung prüfen.\nSecurity-Awareness-Training (Live-Demo der Trefferzahl).",
         "limits": "Prüft nur Hash-Match — Variationen (Pa$$word vs password) werden separat behandelt.\nKeine Zero-Day-Abdeckung; gemeldete Leaks können Monate alt sein."
       }
     },
@@ -373,7 +373,7 @@
       "title": "IPv6-Bereitschaft",
       "desc": "AAAA-Abdeckung über Apex/www/NS/MX bewerten.",
       "meta_title": "IPv6-Bereitschafts-Score",
-      "meta_description": "Bewerte die IPv6-Bereitstellung deiner Domain für Apex, www, Nameserver und E-Mail.",
+      "meta_description": "Die IPv6-Bereitstellung deiner Domain für Apex, www, Nameserver und E-Mail bewerten.",
       "explainer": {
         "purpose": "IPv6-Readiness-Score bewertet wie gut eine Domain auf IPv6 vorbereitet ist — Apex (example.com), www, Nameserver und MX-Server werden alle einzeln auf AAAA-Einträge geprüft. Wichtig für mobile Netze und IPv6-Compliance bei Behörden / Telcos.",
         "how_it_works": "Vier Layer werden geprüft: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nJede vorhandene Schicht gibt 25 Punkte; Score von 0–100.\nFehlende Schichten werden mit einem Fix-Hinweis versehen.",
@@ -444,7 +444,7 @@
         "purpose": "Der DoH-/DoT-Tester sendet dieselbe Anfrage parallel an fünf große Anbieter für verschlüsseltes DNS und vergleicht Antworten und Latenz. Praktisch, um Split-Horizon-Ergebnisse zu erkennen, anbieterspezifische Ausfälle zu diagnostizieren und zu bestätigen, dass ausgehendes 853/TCP nicht blockiert wird.",
         "how_it_works": "Für jeden Anbieter führt er einen DoH-Lookup nach RFC 8484 (dns-query-Endpunkt) und eine separate TCP-Prüfung auf Port 853 (DoT-Erreichbarkeit) durch.\nAntworten werden normalisiert und sortiert; weichen zwei Anbieter voneinander ab, wird das Ergebnis als inkonsistent markiert.",
         "when_to_use": "Prüfen, ob dein Setup für verschlüsseltes DNS end-to-end funktioniert.\nDiagnostizieren, ob eine DNS-Störung lokal, auf ISP-Ebene oder beim vorgelagerten Anbieter liegt.\nSplit-Horizon-DNS erkennen, bei dem du andere Antworten erhältst als das öffentliche Internet.",
-        "limits": "Prüft für DoT nur die TCP-Erreichbarkeit — führt keinen vollständigen TLS-Handshake gegen den Responder durch.\nAntworten werden nur einmal beobachtet; vorübergehende Propagations-Unterschiede können fälschlich als „inkonsistent\" markiert werden."
+        "limits": "Prüft für DoT nur die TCP-Erreichbarkeit — führt keinen vollständigen TLS-Handshake gegen den Responder durch.\nAntworten werden nur einmal beobachtet; vorübergehende Verbreitungs-Unterschiede können fälschlich als „inkonsistent\" markiert werden."
       }
     },
     "websocket": {
@@ -831,7 +831,7 @@
     "valid": "Gültig",
     "invalid": "Ungültig / Abgelaufen",
     "field_tls": "TLS",
-    "field_cipher": "Verschlüsselung",
+    "field_cipher": "Cipher-Suite",
     "field_valid_from": "Gültig ab",
     "field_valid_to": "Gültig bis",
     "field_issuer": "Aussteller",
@@ -867,7 +867,7 @@
     "subtitle": "Frameworks, CMS, Analytics und Hosting erkennen.",
     "detected": "{count} Technologien erkannt",
     "empty_title": "Keine Technologien erkannt",
-    "empty_reasons": "Die Seite hat wahrscheinlich Bot-Schutz (Cloudflare-Challenge, Captcha) oder liefert eine minimale HTML-Seite zurück (Login-Wall, SPA-Shell). Das bedeutet NICHT, dass die Seite keine Technologien nutzt — versuch eine öffentliche Marketing-Seite statt einer App-/Login-URL."
+    "empty_reasons": "Die Seite hat wahrscheinlich Bot-Schutz (Cloudflare-Challenge, Captcha) oder liefert eine minimale HTML-Seite zurück (Login-Wall, SPA-Shell). Das bedeutet NICHT, dass die Seite keine Technologien nutzt — versuche eine öffentliche Marketing-Seite statt einer App-/Login-URL."
   },
   "whois": {
     "title": "WHOIS / RDAP",

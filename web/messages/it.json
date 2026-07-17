@@ -178,13 +178,13 @@
       }
     },
     "tech-stack": {
-      "title": "Stack tecnologico",
+      "title": "Tech Stack",
       "desc": "Rileva framework, CMS, analytics, hosting.",
       "meta_title": "Rilevatore di Tech Stack — Con cosa è realizzato questo sito?",
       "meta_description": "Rileva framework, CMS, analytics, e-commerce, hosting e librerie dai dati di risposta pubblici.",
       "explainer": {
         "purpose": "Il rilevatore di tech stack identifica framework, CMS, analytics, e-commerce, hosting e librerie di un sito dai suoi dati di risposta pubblici — markup HTML, header HTTP, nomi cookie e global JS. Popolare per ricerca sulla concorrenza e qualificazione lead.",
-        "how_it_works": "HTML, header e cookie vengono confrontati con oltre 200 fingerprint noti.\nGli indicatori sono pesati con uno score di confidenza.\nCorrispondenze multiple nella stessa categoria (es. 2 analytics) vengono mostrate.",
+        "how_it_works": "HTML, header e cookie vengono confrontati con oltre 200 fingerprint noti.\nGli indicatori sono pesati con un punteggio di confidenza.\nCorrispondenze multiple nella stessa categoria (es. 2 analytics) vengono mostrate.",
         "when_to_use": "Analizzare il tech stack di un concorrente prima di una trattativa.\nQualificazione lead B2B (chi usa Shopify? chi non ancora?).\nAudit di obsolescenza: questo sito gira su un jQuery antico?",
         "limits": "I siti bot-protected (challenge Cloudflare) non restituiscono HTML utilizzabile — risultati vuoti attesi.\nLe SPA solo client rivelano il loro stack solo dopo l'esecuzione del JS."
       }
@@ -227,7 +227,7 @@
     },
     "ssl-check": {
       "title": "Certificato SSL",
-      "desc": "Catena, scadenza, cifratura, versione TLS.",
+      "desc": "Catena, scadenza, cifrario, versione TLS.",
       "meta_title": "Verificatore di certificato SSL — Ispezione TLS",
       "meta_description": "Ispeziona certificati SSL/TLS: emittente, catena, scadenza, cipher suite e versione TLS.",
       "explainer": {
@@ -239,7 +239,7 @@
     },
     "whois": {
       "title": "WHOIS / RDAP",
-      "desc": "Proprietario del dominio e dati di registrazione.",
+      "desc": "Titolarità del dominio e dati di registrazione.",
       "meta_title": "Ricerca WHOIS / RDAP",
       "meta_description": "Ricerca moderna di registrazione dominio basata su RDAP: registrar, stato, name server, date.",
       "explainer": {
@@ -375,7 +375,7 @@
       "meta_title": "Punteggio di prontezza IPv6",
       "meta_description": "Valuta il deployment IPv6 del tuo dominio su apex, www, name server e mail.",
       "explainer": {
-        "purpose": "Lo score di prontezza IPv6 valuta quanto bene un dominio è preparato per IPv6 — apex (example.com), www, name server e server MX vengono ciascuno controllati per record AAAA. Importante per reti mobili e conformità IPv6 con governi / telco.",
+        "purpose": "Il punteggio di prontezza IPv6 valuta quanto bene un dominio è preparato per IPv6 — apex (example.com), www, name server e server MX vengono ciascuno controllati per record AAAA. Importante per reti mobili e conformità IPv6 con governi / telco.",
         "how_it_works": "Vengono controllati quattro layer: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nOgni layer presente vale 25 punti; totale 0–100.\nI layer mancanti sono annotati con un suggerimento di fix.",
         "when_to_use": "Documentare lo status quo prima di una migrazione IPv6.\nAudit governativi / di conformità (BSI baseline, US Federal IPv6).\nDare priorità a quale layer rendere IPv6-ready per primo.",
         "limits": "Verifica solo l'esistenza in DNS, non la vera raggiungibilità IPv6.\nGli AAAA wildcard vengono trovati ma non accreditati come prontezza «vera»."
@@ -383,7 +383,7 @@
     },
     "bgp": {
       "title": "BGP / ASN",
-      "desc": "Analisi del routing tramite RIPE Stat.",
+      "desc": "Intelligence sul routing tramite RIPEstat.",
       "meta_title": "Visualizzatore BGP / ASN",
       "meta_description": "Cerca il prefisso BGP, gli ASN che lo annunciano e la rotta di qualsiasi IP. Oppure ispeziona i prefissi annunciati da un ASN.",
       "explainer": {
@@ -468,12 +468,12 @@
     "copyright": "© {year} Traceronix."
   },
   "guard": {
-    "blocked_localhost": "Localhost e indirizzi di loopback non sono consentiti. Usa un nome host o IP pubblico.",
+    "blocked_localhost": "Localhost e indirizzi di loopback non sono consentiti. Usa un hostname o IP pubblico.",
     "blocked_private": "Gli indirizzi di rete privata (RFC 1918) non possono essere diagnosticati da uno strumento pubblico.",
     "blocked_link_local": "Gli indirizzi link-local non sono raggiungibili da uno strumento di diagnostica pubblico.",
     "blocked_metadata": "Gli endpoint di metadati cloud sono bloccati per sicurezza.",
     "blocked_reserved_tld": "Questo TLD è riservato (.local, .test, ecc.) e non si risolve pubblicamente.",
-    "invalid_target": "Non sembra un nome host o IP valido."
+    "invalid_target": "Non sembra un hostname o IP valido."
   },
   "common": {
     "loading": "Caricamento…",
@@ -587,8 +587,8 @@
     "field_country": "Paese",
     "field_region": "Regione",
     "field_city": "Città",
-    "field_tz_ip": "Fuso (IP)",
-    "field_tz_browser": "Fuso (browser)",
+    "field_tz_ip": "Fuso orario (IP)",
+    "field_tz_browser": "Fuso orario (browser)",
     "field_browser": "Browser",
     "field_os": "OS",
     "field_device": "Dispositivo",
@@ -716,7 +716,7 @@
     "threat_residential": "Residenziale"
   },
   "ipv6": {
-    "title": "Pronto per IPv6",
+    "title": "Prontezza IPv6",
     "subtitle": "Copertura AAAA su apex, www, NS e MX.",
     "grade": "Valutazione IPv6",
     "row_apex_a": "Apex (A)",
@@ -769,7 +769,7 @@
   "password": {
     "title": "Verifica leak password",
     "subtitle": "Verifica HIBP k-anonymity — la tua password non lascia mai il browser.",
-    "placeholder": "Digita una password",
+    "placeholder": "Inserisci una password",
     "safe": "Non trovata in alcun leak noto",
     "found": "Trovata {count} volte",
     "safe_note": "Questo hash di password non è nella lista HIBP — ma ciò non garantisce che sia robusta.",
@@ -796,7 +796,7 @@
     "to_port": "Porta finale",
     "invalid_port": "La porta deve essere compresa tra 1 e 65535.",
     "invalid_range": "Inizio ≤ fine, entrambe tra 1 e 65535.",
-    "range_too_wide": "Intervallo troppo ampio — scansiona al massimo 1024 porte alla volta."
+    "range_too_wide": "Range troppo ampio — scansiona al massimo 1024 porte alla volta."
   },
   "reachability": {
     "title": "Raggiungibilità",

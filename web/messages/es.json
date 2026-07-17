@@ -135,7 +135,7 @@
       "meta_title": "Búsqueda IP — Geolocalización, ASN, detección de VPN/Proxy",
       "meta_description": "Busca cualquier IP: país, ciudad, ISP, ASN, zona horaria. Detecta VPN, proxy, TOR, hosting.",
       "explainer": {
-        "purpose": "La búsqueda IP agrega geolocalización, información de red y threat intelligence para cualquier dirección IPv4 o IPv6 pública. Te dice el país, ciudad, zona horaria, ISP, ASN y si la IP pertenece a un VPN, proxy, salida TOR o proveedor de hosting.",
+        "purpose": "La búsqueda IP agrega geolocalización, información de red y de amenazas para cualquier dirección IPv4 o IPv6 pública. Te dice el país, ciudad, zona horaria, ISP, ASN y si la IP pertenece a un VPN, proxy, salida TOR o proveedor de hosting.",
         "how_it_works": "Varias APIs de geolocalización se consultan en paralelo; las divergencias se destacan.\nEl número AS y la detección de hosting vienen de los datos de enrutamiento BGP.\nLas salidas TOR se cotejan con la lista oficial; VPN/proxy es heurístico.",
         "when_to_use": "Contextualizar logins o registros sospechosos.\nVerificar de forma aproximada la ubicación de un cliente (geo-pricing, compliance).\nRastrear tráfico abusivo hasta pools de proxies o IPs de hosting.",
         "limits": "La precisión a nivel de ciudad es imprecisa — a menudo solo el PoP del ISP, no el usuario final.\nLas redes móviles y CGNAT enmascaran ubicaciones reales."
@@ -184,7 +184,7 @@
       "meta_description": "Detecta frameworks, CMS, analytics, e-commerce, hosting y librerías desde datos de respuesta públicos.",
       "explainer": {
         "purpose": "El detector de tech stack identifica frameworks, CMS, analytics, e-commerce, hosting y librerías de un sitio desde sus datos de respuesta públicos — markup HTML, cabeceras HTTP, nombres de cookies y globals JS. Popular para investigación de competencia y calificación de leads.",
-        "how_it_works": "HTML, cabeceras y cookies se cotejan con más de 200 fingerprints conocidos.\nLos indicadores se ponderan con un score de confianza.\nLos múltiples hits en la misma categoría (p. ej. 2 analytics) se muestran.",
+        "how_it_works": "HTML, cabeceras y cookies se cotejan con más de 200 fingerprints conocidos.\nLos indicadores se ponderan con una puntuación de confianza.\nLos múltiples hits en la misma categoría (p. ej. 2 analytics) se muestran.",
         "when_to_use": "Analizar el tech stack de un competidor antes de la reunión comercial.\nCalificación de leads B2B (¿quién usa Shopify? ¿quién no?).\nAuditoría de obsolescencia: ¿este sitio sigue funcionando con un jQuery antiquísimo?",
         "limits": "Los sitios bot-protegidos (challenge de Cloudflare) no devuelven HTML utilizable — se esperan resultados vacíos.\nLas SPAs que solo se renderizan en cliente revelan su stack únicamente tras ejecutar el JS."
       }
@@ -227,13 +227,13 @@
     },
     "ssl-check": {
       "title": "Certificado SSL",
-      "desc": "Cadena, expiración, cifrado, versión TLS.",
+      "desc": "Cadena, caducidad, cifrado, versión TLS.",
       "meta_title": "Comprobador de certificado SSL — Inspección TLS",
-      "meta_description": "Inspecciona certificados SSL/TLS: emisor, cadena, expiración, suite de cifrado y versión TLS.",
+      "meta_description": "Inspecciona certificados SSL/TLS: emisor, cadena, caducidad, suite de cifrado y versión TLS.",
       "explainer": {
-        "purpose": "La comprobación de certificado SSL obtiene el certificado de un host TLS y muestra emisor, cadena, validez, lista SAN, suite de cifrado y versión TLS negociada. Úsala para detectar errores de configuración, certificados expirados e intermedios faltantes.",
+        "purpose": "La comprobación de certificado SSL obtiene el certificado de un host TLS y muestra emisor, cadena, validez, lista SAN, suite de cifrado y versión TLS negociada. Úsala para detectar errores de configuración, certificados caducados e intermedios faltantes.",
         "how_it_works": "Un handshake TLS en el puerto 443 (o personalizado) devuelve el certificado del servidor.\nLa cadena completa hasta la CA raíz se recorre y valida.\nLas huellas (SHA-1/SHA-256) y el tipo de clave pública se reportan.",
-        "when_to_use": "Verificar la cobertura wildcard o SAN antes de un despliegue.\nAvisar de forma proactiva antes de la expiración (automatizable con monitoreo).\nReproducir advertencias del navegador (hostname mismatch, self-signed).",
+        "when_to_use": "Verificar la cobertura wildcard o SAN antes de un despliegue.\nAvisar de forma proactiva antes de la caducidad (automatizable con monitoreo).\nReproducir advertencias del navegador (hostname mismatch, self-signed).",
         "limits": "Solo funciona contra hosts TCP en puertos TLS estándar.\nLa autenticación de cliente (mTLS) no se realiza."
       }
     },
@@ -243,9 +243,9 @@
       "meta_title": "Búsqueda WHOIS / RDAP",
       "meta_description": "Búsqueda moderna de registro de dominio basada en RDAP: registrador, estado, servidores de nombres, fechas.",
       "explainer": {
-        "purpose": "WHOIS / RDAP revela los datos de registro de un dominio: registrar, estado, servidores de nombres, fechas de creación y expiración. La API RDAP moderna devuelve JSON estructurado en lugar del antiguo formato de texto libre WHOIS.",
+        "purpose": "WHOIS / RDAP revela los datos de registro de un dominio: registrar, estado, servidores de nombres, fechas de creación y caducidad. La API RDAP moderna devuelve JSON estructurado en lugar del antiguo formato de texto libre WHOIS.",
         "how_it_works": "La consulta se envía a rdap.org o al servidor RDAP específico del TLD.\nLos campos como estado, eventos, entidades se normalizan a una forma legible.\nFallback a WHOIS clásico cuando RDAP no está disponible para un TLD.",
-        "when_to_use": "Identificar al propietario de un dominio para outreach o adquisición.\nAdelantarte a la expiración de un dominio del que dependes.\nReportar un dominio abusivo encontrando el contacto de abuse.",
+        "when_to_use": "Identificar al propietario de un dominio para outreach o adquisición.\nAdelantarte a la caducidad de un dominio del que dependes.\nReportar un dominio abusivo encontrando el contacto de abuse.",
         "limits": "Los servicios de privacidad ocultan al propietario — solo verás el proxy.\nLos datos WHOIS no están garantizados como actuales o exactos (RGPD/GDPR)."
       }
     },
@@ -291,7 +291,7 @@
       "meta_title": "Comprobación de lista negra de IP — 20+ DNSBLs",
       "meta_description": "Comprueba si una IP está en 20+ listas negras anti-spam principales (Spamhaus, Barracuda, SORBS). Consultas DNSBL instantáneas y en paralelo.",
       "explainer": {
-        "purpose": "La comprobación de blacklist IP prueba una IP contra 20+ DNSBLs anti-spam conocidas (Spamhaus, Barracuda, SORBS, SpamCop, …) en paralelo. Los hits incluyen el motivo del listado. Importante para operadores de servidores de correo y forense IT.",
+        "purpose": "La comprobación de lista negra de IP prueba una IP contra 20+ DNSBLs anti-spam conocidas (Spamhaus, Barracuda, SORBS, SpamCop, …) en paralelo. Los hits incluyen el motivo del listado. Importante para operadores de servidores de correo y forense IT.",
         "how_it_works": "Una consulta DNS por lista usando la IP invertida bajo el dominio DNSBL.\nTodas las listas se consultan en paralelo con un timeout de 3 s cada una.\nLas respuestas resueltas suelen llevar un código que revela el motivo del listado.",
         "when_to_use": "Cuando tu correo está siendo rechazado como spam — comprobar si tu IP de correo está listada.\nVolver a comprobar tras un cambio de IP en tu ISP / proveedor cloud.\nComprobar IPs sospechosas de logs contra Spamhaus.",
         "limits": "Una IP «limpia» no es garantía — algunas listas son privadas.\nLos listados pueden estar cacheados brevemente (TTL DNSBL)."
@@ -301,11 +301,11 @@
       "title": "Decodificador JWT",
       "desc": "Inspecciona claims JWT solo en el cliente.",
       "meta_title": "Decodificador JWT — Inspecciona JSON Web Tokens",
-      "meta_description": "Pega un JWT para decodificar cabecera y payload, inspeccionar claims y verificar la expiración — completamente en tu navegador, nada se envía a servidores.",
+      "meta_description": "Pega un JWT para decodificar cabecera y payload, inspeccionar claims y verificar la caducidad — completamente en tu navegador, nada se envía a servidores.",
       "explainer": {
         "purpose": "El decodificador JWT decodifica JSON Web Tokens (cabecera + payload) y muestra claims (sub, exp, iat, iss, aud …) en forma legible. Se ejecuta enteramente en el navegador — tu token nunca sale del dispositivo y no se envía a ningún servidor.",
-        "how_it_works": "El token se divide por los dos puntos en tres segmentos base64url.\nCabecera y payload se decodifican en el cliente.\nLa expiración (exp) se compara con la hora actual y se visualiza.",
-        "when_to_use": "Inspeccionar claims mientras depuras flujos de auth en tus apps.\nAnalizar el token de un cliente sin preocupaciones de privacidad (nada sale de la página).\nComprobación rápida de si un refresh token ha expirado.",
+        "how_it_works": "El token se divide por los dos puntos en tres segmentos base64url.\nCabecera y payload se decodifican en el cliente.\nLa caducidad (exp) se compara con la hora actual y se visualiza.",
+        "when_to_use": "Inspeccionar claims mientras depuras flujos de auth en tus apps.\nAnalizar el token de un cliente sin preocupaciones de privacidad (nada sale de la página).\nComprobación rápida de si un refresh token ha caducado.",
         "limits": "NO verifica la firma — necesitas la clave pública del emisor para eso.\nSolo JWS (JWTs firmados); JWE (cifrados) no se descifra."
       }
     },
@@ -375,7 +375,7 @@
       "meta_title": "Puntuación de preparación IPv6",
       "meta_description": "Califica el despliegue IPv6 de tu dominio en apex, www, servidores de nombres y correo.",
       "explainer": {
-        "purpose": "El score de preparación IPv6 califica qué tan preparado está un dominio para IPv6 — apex (example.com), www, servidores de nombres y servidores MX se comprueban cada uno para registros AAAA. Importante para redes móviles y compliance IPv6 con gobiernos / telcos.",
+        "purpose": "La puntuación de preparación IPv6 califica cómo de preparado está un dominio para IPv6 — apex (example.com), www, servidores de nombres y servidores MX se comprueban cada uno para registros AAAA. Importante para redes móviles y compliance IPv6 con gobiernos / telcos.",
         "how_it_works": "Se comprueban cuatro capas: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nCada capa presente puntúa 25 puntos; total 0–100.\nLas capas faltantes se anotan con una pista para arreglarlas.",
         "when_to_use": "Documentar el statu quo antes de una migración IPv6.\nAuditorías gubernamentales / de compliance (BSI baseline, US Federal IPv6).\nPriorizar qué capa hacer IPv6-ready primero.",
         "limits": "Solo comprueba la existencia DNS, no la alcanzabilidad IPv6 real.\nLos AAAAs wildcard se encuentran pero no se acreditan como preparación «real»."
@@ -408,7 +408,7 @@
     "dashboard": {
       "title": "Mi IP",
       "desc": "Tu IP, ubicación, ISP, navegador, SO.",
-      "meta_title": "Dashboard de Mi IP",
+      "meta_title": "Panel de mi IP",
       "meta_description": "Tu IP, ubicación, ISP, navegador, SO, pantalla, zona horaria — todo de un vistazo."
     },
     "dkim": {
@@ -541,7 +541,7 @@
     "prefix_sample": "Muestra de prefijos"
   },
   "blacklist": {
-    "title": "Comprobación de listas negras de IP",
+    "title": "Comprobación de lista negra de IP",
     "subtitle": "Consultar 20+ DNSBLs principales en paralelo.",
     "placeholder": "Dirección IPv4",
     "clean": "Limpia",
@@ -553,7 +553,7 @@
   },
   "cdn": {
     "title": "Detector de CDN",
-    "subtitle": "Identifica el CDN o WAF delante de cualquier host.",
+    "subtitle": "Identificar el CDN o WAF delante de cualquier host.",
     "powered_by": "Impulsado por",
     "no_cdn": "No se detectó ningún CDN en las cabeceras.",
     "server_label": "servidor",
@@ -661,7 +661,7 @@
     "score": "Puntuación {score}/100",
     "http_status": "HTTP {status}",
     "security_checks": "Comprobaciones de cabeceras de seguridad",
-    "raw_headers": "Cabeceras de respuesta sin procesar",
+    "raw_headers": "Cabeceras de respuesta en bruto",
     "hsts_panel": "Política HSTS",
     "hsts_max_age": "max-age",
     "hsts_preload_eligible": "Apto para preload",
@@ -730,7 +730,7 @@
     "nxdomain_message": "No se han podido resolver registros DNS para {domain}. Probablemente el dominio no existe.",
     "nxdomain_hint_typo": "Verifica la ortografía del nombre de dominio.",
     "nxdomain_hint_scheme": "Elimina cualquier prefijo http:// o https:// — introduce solo el dominio.",
-    "nxdomain_hint_resolver": "Inténtalo de nuevo — los resolutores DNS públicos a veces devuelven respuestas inconsistentes."
+    "nxdomain_hint_resolver": "Inténtalo de nuevo — los resolvers DNS públicos a veces devuelven respuestas inconsistentes."
   },
   "jwt": {
     "title": "Decodificador JWT",
@@ -740,11 +740,11 @@
     "payload": "Payload",
     "signature": "Firma",
     "claim_issued": "Emitido",
-    "claim_expires": "Expira",
+    "claim_expires": "Caduca",
     "claim_status": "Estado",
     "claim_subject": "Asunto",
     "valid": "Válido",
-    "expired": "Expirado",
+    "expired": "Caducado",
     "not_yet": "Aún no válido",
     "sig_note": "La firma no se puede verificar en el navegador."
   },
@@ -882,7 +882,7 @@
     "field_expires": "Caduca",
     "dates": "Fechas",
     "nameservers": "Servidores de nombres",
-    "raw": "RDAP crudo"
+    "raw": "RDAP en bruto"
   },
   "explainer": {
     "about_title": "Sobre esta herramienta",
@@ -913,7 +913,7 @@
     "not_found": "No se encontró ningún registro DKIM",
     "tried_selectors": "Selectores probados:",
     "revoked": "revocada",
-    "raw_record_at": "Registro crudo en {host}",
+    "raw_record_at": "Registro en bruto en {host}",
     "key_algorithm": "Algoritmo de clave",
     "key_size": "Tamaño de clave",
     "bits": "bits",

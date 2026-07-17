@@ -74,7 +74,7 @@
     "continue_google": "Kontynuuj z Googlem"
   },
   "home": {
-    "badge": "Wszystko działa",
+    "badge": "Wszystkie systemy działają",
     "title_1": "Diagnostyka sieci,",
     "title_2": "zrobiona porządnie.",
     "subtitle": "Sprawdzanie portów, analiza IP, DNS, WHOIS, inspekcja SSL i monitoring dostępności — jedna szybka platforma, zacznij za darmo.",
@@ -102,7 +102,7 @@
       "speed_title": "Stworzone z myślą o szybkości",
       "speed_body": "Sondy edge dają odpowiedzi w milisekundach, nie w minutach.",
       "privacy_title": "Prywatność przede wszystkim",
-      "privacy_body": "Brak pikseli śledzących. Nie sprzedajemy ani nie udostępniamy Twoich zapytań.",
+      "privacy_body": "Brak pikseli śledzących. Nie sprzedajemy ani nie udostępniamy twoich zapytań.",
       "global_title": "Zasięg globalny",
       "global_body": "Sondy z wielu regionów dla realnego obrazu sieci.",
       "api_title": "Gotowe na API",
@@ -111,7 +111,7 @@
     "cta": {
       "eyebrow": "Gotowy?",
       "title": "Przypnij potrzebne narzędzia do jednego panelu.",
-      "subtitle": "Ulubione, alerty uptime, błyskawiczne udostępnianie.",
+      "subtitle": "Zapisuj ulubione, otrzymuj alerty o dostępności i udostępniaj wyniki w kilka sekund.",
       "primary": "Otwórz panel",
       "secondary": "Zobacz status"
     }
@@ -135,7 +135,7 @@
       "meta_title": "Sprawdzanie IP — Geolokalizacja, ASN, wykrywanie VPN/Proxy",
       "meta_description": "Sprawdź dowolny IP: kraj, miasto, ISP, ASN, strefa czasowa. Wykryj VPN, proxy, TOR, hosting.",
       "explainer": {
-        "purpose": "Sprawdzanie IP agreguje geolokalizację, informacje sieciowe i threat intelligence dla każdego publicznego adresu IPv4 lub IPv6. Pokazuje kraj, miasto, strefę czasową, ISP, ASN oraz czy IP należy do VPN-a, proxy, węzła wyjściowego TOR lub dostawcy hostingu.",
+        "purpose": "Sprawdzanie IP agreguje geolokalizację, informacje sieciowe i analizę zagrożeń dla każdego publicznego adresu IPv4 lub IPv6. Pokazuje kraj, miasto, strefę czasową, ISP, ASN oraz czy IP należy do VPN-a, proxy, węzła wyjściowego TOR lub dostawcy hostingu.",
         "how_it_works": "Kilka API geolokalizacyjnych jest odpytywanych równolegle; rozbieżności są uwidaczniane.\nNumer AS i wykrywanie hostingu pochodzą z danych routingowych BGP.\nWęzły wyjściowe TOR są dopasowywane do oficjalnej listy; VPN/proxy heurystycznie.",
         "when_to_use": "Ustal kontekst podejrzanych logowań lub rejestracji.\nZgrubnie weryfikuj lokalizację klienta (geo-pricing, compliance).\nPrześledź szkodliwy ruch do pul proxy lub hostingowych adresów IP.",
         "limits": "Dokładność na poziomie miasta jest niska — często to PoP ISP, a nie użytkownik końcowy.\nSieci komórkowe i CGNAT maskują rzeczywiste lokalizacje."
@@ -150,7 +150,7 @@
         "purpose": "Sprawdzanie DNS pobiera wszystkie typowe rekordy zasobów (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) dla domeny w jednym wywołaniu. Zobacz, co naprawdę zwracają serwery autorytatywne, bez instalowania `dig` lokalnie.",
         "how_it_works": "Zapytania idą przez DNS-over-HTTPS (Cloudflare 1.1.1.1) — szybkie i odporne na manipulację.\nKilka typów rekordów ładuje się równolegle.\nInformacje o TTL i serwerze autorytatywnym są wyświetlane obok.",
         "when_to_use": "Zweryfikuj, że zmiana DNS jest aktywna po edycji strefy.\nWaliduj konfigurację poczty (MX, SPF w TXT, selektory DKIM).\nSprawdź rekordy CAA przed wystawieniem certyfikatów.",
-        "limits": "Zwraca dane z jednego resolvera — dla globalnej propagacji użyj DNS Propagacja.\nOdpowiedzi Geo-DNS / anycast mogą się różnić w zależności od lokalizacji."
+        "limits": "Zwraca dane z jednego resolvera — dla globalnej propagacji użyj narzędzia Propagacja DNS.\nOdpowiedzi Geo-DNS / anycast mogą się różnić w zależności od lokalizacji."
       }
     },
     "dns-propagation": {
@@ -183,17 +183,17 @@
       "meta_title": "Detektor stosu technologicznego — Z czego zbudowana jest ta strona?",
       "meta_description": "Wykryj frameworki, CMS, analytics, e-commerce, hosting i biblioteki z publicznych danych odpowiedzi.",
       "explainer": {
-        "purpose": "Detektor tech stacku identyfikuje frameworki, CMS, analytics, e-commerce, hosting i biblioteki strony z jej publicznych danych odpowiedzi — markup HTML, nagłówki HTTP, nazwy cookies i globale JS. Popularne do badania konkurencji i kwalifikacji leadów.",
+        "purpose": "Detektor stosu technologicznego identyfikuje frameworki, CMS, analytics, e-commerce, hosting i biblioteki strony z jej publicznych danych odpowiedzi — markup HTML, nagłówki HTTP, nazwy cookies i globale JS. Popularne do badania konkurencji i kwalifikacji leadów.",
         "how_it_works": "HTML, nagłówki i cookies są dopasowywane do 200+ znanych fingerprintów.\nWskaźniki są ważone współczynnikiem pewności.\nWiele trafień w tej samej kategorii (np. 2 narzędzia analityczne) jest pokazywanych.",
-        "when_to_use": "Analizuj tech stack konkurencji przed rozmową handlową.\nKwalifikacja leadów B2B (kto używa Shopify? kto jeszcze nie?).\nAudyt przestarzałych technologii: czy ta strona działa na starym jQuery?",
+        "when_to_use": "Analizuj stos technologiczny konkurencji przed rozmową handlową.\nKwalifikacja leadów B2B (kto używa Shopify? kto jeszcze nie?).\nAudyt przestarzałych technologii: czy ta strona działa na starym jQuery?",
         "limits": "Strony z ochroną przed botami (challenge Cloudflare) nie zwracają użytecznego HTML — puste wyniki są oczekiwane.\nCzysto klienckie SPA ujawniają swój stack dopiero po wykonaniu JS."
       }
     },
     "redirects": {
       "title": "Śledzenie przekierowań",
-      "desc": "Śledź każdy przeskok, wykryj pętle i obniżenia zabezpieczeń.",
+      "desc": "Śledź każdy hop, wykryj pętle i degradacje HTTPS.",
       "meta_title": "Śledzenie łańcucha przekierowań",
-      "meta_description": "Śledź każdy przeskok w łańcuchu przekierowań URL. Wykryj pętle, obniżenia HTTPS i zbyt wiele przekierowań szkodzących SEO.",
+      "meta_description": "Śledź każdy hop w łańcuchu przekierowań URL. Wykryj pętle, degradacje HTTPS i zbyt wiele przekierowań szkodzących SEO.",
       "explainer": {
         "purpose": "Tracer przekierowań śledzi URL przez każdy hop HTTP, logując kod statusu, URL docelowy i opóźnienie. Wykrywaj pętle, degradacje HTTPS i zbyt wiele przekierowań szkodzących SEO i wydajności.",
         "how_it_works": "Serwer ręcznie podąża za każdym 3xx, aż do końcowej odpowiedzi 2xx.\nTwardy limit 20 hopów zapobiega nieskończonym pętlom.\nZmiany protokołu i hosta są wizualnie podświetlone.",
@@ -221,13 +221,13 @@
       "explainer": {
         "purpose": "Detektor CDN identyfikuje, z jakiej sieci dostarczania treści korzysta domena — Cloudflare, Fastly, Akamai, CloudFront, Vercel, Netlify i więcej. Przydatne do analizy wydajności, rekonesansu przed pentestem i badania konkurencji.",
         "how_it_works": "Łączy się wiele sygnałów: nagłówki HTTP (Server, X-Cache, Via), cel CNAME, WHOIS IP.\nKażdy CDN ma unikalne fingerprinty, które rozpoznaje nasza baza.\nWielowarstwowe konfiguracje (np. Cloudflare przed Fastly) są wykrywane.",
-        "when_to_use": "Analiza wydajności: który CDN serwuje stronę?\nPrzed pentestem: zidentyfikuj WAF (Cloudflare, Imperva).\nAnalizuj tech stack konkurencji.",
+        "when_to_use": "Analiza wydajności: który CDN serwuje stronę?\nPrzed pentestem: zidentyfikuj WAF (Cloudflare, Imperva).\nAnalizuj stos technologiczny konkurencji.",
         "limits": "Niektóre CDN-y ukrywają tożsamość (niestandardowe CNAME-y, generyczne nagłówki).\nWidoczna jest tylko najbardziej zewnętrzna warstwa — serwer origin pozostaje ukryty."
       }
     },
     "ssl-check": {
       "title": "Certyfikat SSL",
-      "desc": "Łańcuch, wygaśnięcie, szyfrowanie, wersja TLS.",
+      "desc": "Łańcuch, wygaśnięcie, szyfr, wersja TLS.",
       "meta_title": "Tester certyfikatu SSL — Inspekcja TLS",
       "meta_description": "Sprawdź certyfikaty SSL/TLS: wystawca, łańcuch, wygaśnięcie, zestaw szyfrów i wersja TLS.",
       "explainer": {
@@ -241,7 +241,7 @@
       "title": "WHOIS / RDAP",
       "desc": "Właściciel domeny i dane rejestracyjne.",
       "meta_title": "Sprawdzanie WHOIS / RDAP",
-      "meta_description": "Nowoczesne sprawdzanie rejestracji domeny oparte na RDAP: rejestrator, status, serwery nazw, daty.",
+      "meta_description": "Nowoczesne sprawdzanie rejestracji domeny oparte na RDAP: rejestrar, status, serwery nazw, daty.",
       "explainer": {
         "purpose": "WHOIS / RDAP ujawnia dane rejestracyjne domeny: rejestrar, status, serwery nazw, daty utworzenia i wygaśnięcia. Nowoczesne API RDAP zwraca ustrukturyzowany JSON zamiast starego, tekstowego formatu WHOIS.",
         "how_it_works": "Zapytanie idzie do rdap.org lub serwera RDAP właściwego dla danego TLD.\nPola takie jak status, zdarzenia czy encje są normalizowane do czytelnej formy.\nFallback do klasycznego WHOIS, gdy RDAP nie jest dostępny dla danego TLD.",
@@ -291,7 +291,7 @@
       "meta_title": "Sprawdzanie czarnej listy IP — 20+ DNSBL",
       "meta_description": "Sprawdź, czy IP jest na 20+ głównych czarnych listach antyspamowych (Spamhaus, Barracuda, SORBS). Natychmiastowe równoległe zapytania DNSBL.",
       "explainer": {
-        "purpose": "Sprawdzanie blacklist IP testuje IP wobec 20+ znanych DNSBL antyspamowych (Spamhaus, Barracuda, SORBS, SpamCop, …) równolegle. Trafienia zawierają powód wpisu. Ważne dla operatorów serwerów pocztowych i forensyki IT.",
+        "purpose": "Sprawdzanie czarnych list IP testuje IP wobec 20+ znanych DNSBL antyspamowych (Spamhaus, Barracuda, SORBS, SpamCop, …) równolegle. Trafienia zawierają powód wpisu. Ważne dla operatorów serwerów pocztowych i forensyki IT.",
         "how_it_works": "Jeden lookup DNS na listę z odwróconym IP pod domeną DNSBL.\nWszystkie listy odpytywane równolegle z timeoutem 3 s każda.\nRozwiązane odpowiedzi często niosą kod ujawniający powód wpisu.",
         "when_to_use": "Gdy twoje maile są odrzucane jako spam — sprawdź, czy IP pocztowy jest wpisany.\nPonownie sprawdź po zmianie IP u ISP / dostawcy cloud.\nSprawdź podejrzane IP z logów wobec Spamhaus.",
         "limits": "„Czysty” IP nie jest gwarancją — niektóre listy są prywatne.\nWpisy mogą być krótko cache'owane (TTL DNSBL)."
@@ -328,7 +328,7 @@
       "meta_description": "Sprawdź wdrożenie DNSSEC dla dowolnej domeny. Zobacz rekordy DS, DNSKEY i RRSIG z ostrzeżeniami.",
       "explainer": {
         "purpose": "Walidator DNSSEC sprawdza, czy domena ma DNSSEC wdrożony poprawnie — rekordy DS w strefie nadrzędnej, rekordy DNSKEY, podpisy RRSIG i łańcuch zaufania do KSK root. Chroni przed spoofingiem DNS i cache poisoning.",
-        "how_it_works": "Pełna resolucja DNSSEC z weryfikacją bitu AD.\nDS, DNSKEY i RRSIG są pobierane indywidualnie i sprawdzane wobec whitelist algorytmów.\nBrakujące lub słabe algorytmy (RSA-MD5, SHA-1) wywołują ostrzeżenia.",
+        "how_it_works": "Pełne rozwiązywanie DNSSEC z weryfikacją bitu AD.\nDS, DNSKEY i RRSIG są pobierane indywidualnie i sprawdzane wobec whitelist algorytmów.\nBrakujące lub słabe algorytmy (RSA-MD5, SHA-1) wywołują ostrzeżenia.",
         "when_to_use": "Zweryfikuj, że podpisy są ważne przed / po włączeniu DNSSEC.\nMonitoruj key rollovers — stare i nowe DNSKEY-e muszą się nakładać.\nDiagnozuj problemy ze zgłaszaniem DS po stronie rejestrara.",
         "limits": "Raportuje tylko status walidacji; naprawy wykonuje się u rejestrara.\nNIE waliduje subdomen self-signed bez DS rodzica."
       }
@@ -375,7 +375,7 @@
       "meta_title": "Ocena gotowości IPv6",
       "meta_description": "Oceń wdrożenie IPv6 swojej domeny na apex, www, serwerach nazw i poczcie.",
       "explainer": {
-        "purpose": "Score gotowości IPv6 ocenia, jak dobrze domena jest przygotowana na IPv6 — apex (example.com), www, serwery nazw i serwery MX są sprawdzane pod kątem rekordów AAAA. Ważne dla sieci komórkowych oraz zgodności z wymogami IPv6 stawianymi przez rządy / telekomy.",
+        "purpose": "Ocena gotowości IPv6 określa, jak dobrze domena jest przygotowana na IPv6 — apex (example.com), www, serwery nazw i serwery MX są sprawdzane pod kątem rekordów AAAA. Ważne dla sieci komórkowych oraz zgodności z wymogami IPv6 stawianymi przez rządy / telekomy.",
         "how_it_works": "Cztery warstwy są sprawdzane: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nKażda obecna warstwa daje 25 punktów; suma 0–100.\nBrakujące warstwy są opisane wskazówką naprawczą.",
         "when_to_use": "Udokumentuj status quo przed migracją IPv6.\nAudyty rządowe / compliance (BSI baseline, US Federal IPv6).\nUstal priorytety, którą warstwę uczynić IPv6-ready jako pierwszą.",
         "limits": "Sprawdza tylko istnienie DNS, nie rzeczywistą osiągalność IPv6.\nWildcardowe AAAA są znajdowane, ale nie zaliczane jako „prawdziwa” gotowość."
@@ -383,13 +383,13 @@
     },
     "bgp": {
       "title": "BGP / ASN",
-      "desc": "Analiza routingu przez RIPE Stat.",
+      "desc": "Analiza routingu przez RIPEstat.",
       "meta_title": "Przeglądarka BGP / ASN",
-      "meta_description": "Sprawdź prefiks BGP, ASN-y ogłaszające i trasę dowolnego IP. Lub sprawdź ogłaszane prefiksy ASN-a.",
+      "meta_description": "Sprawdź prefiks BGP, ASN-y rozgłaszające i trasę dowolnego IP. Lub sprawdź rozgłaszane prefiksy ASN-a.",
       "explainer": {
-        "purpose": "Sprawdzanie BGP odpytuje globalne tablice routingu, aby pokazać, który AS ogłasza dany IP, jakie prefiksy ma AS i z jakimi sąsiadującymi AS-ami peeruje. Dane na żywo z RIPEstat — tego samego źródła, którego inżynierowie sieci używają do diagnostyki routingu.",
-        "how_it_works": "Zapytania trafiają do stat.ripe.net (RIPE NCC), który ma pełen widok routingu.\nDla IP zwracany jest najbardziej szczegółowy ogłaszany prefix i origin AS.\nDla AS-a dostajesz każdy ogłaszany prefix i listę peeringów.",
-        "when_to_use": "Odróżnij dostawców cloud od ISP rezydencyjnych (wykrywanie hostingu).\nDiagnozuj route hijacks lub niezamierzone re-ogłoszenia.\nSprawdź globalną widoczność własnego prefiksu.",
+        "purpose": "Sprawdzanie BGP odpytuje globalne tablice routingu, aby pokazać, który AS rozgłasza dany IP, jakie prefiksy ma AS i z jakimi sąsiadującymi AS-ami peeruje. Dane na żywo z RIPEstat — tego samego źródła, którego inżynierowie sieci używają do diagnostyki routingu.",
+        "how_it_works": "Zapytania trafiają do stat.ripe.net (RIPE NCC), który ma pełen widok routingu.\nDla IP zwracany jest najbardziej szczegółowy rozgłaszany prefiks i origin AS.\nDla AS-a dostajesz każdy rozgłaszany prefiks i listę peeringów.",
+        "when_to_use": "Odróżnij dostawców cloud od ISP rezydencyjnych (wykrywanie hostingu).\nDiagnozuj route hijacks lub niezamierzone ponowne rozgłoszenia.\nSprawdź globalną widoczność własnego prefiksu.",
         "limits": "Dane routingu są snapshotowane; bardzo świeże zmiany pojawiają się z opóźnieniem minut.\nBez pełnej wizualizacji ścieżek AS (tylko bezpośredni sąsiedzi)."
       }
     },
@@ -408,7 +408,7 @@
     "dashboard": {
       "title": "Moje IP",
       "desc": "Twój IP, lokalizacja, ISP, przeglądarka, OS.",
-      "meta_title": "Dashboard Moje IP",
+      "meta_title": "Panel Moje IP",
       "meta_description": "Twój IP, lokalizacja, ISP, przeglądarka, OS, ekran, strefa czasowa — wszystko w jednym widoku."
     },
     "dkim": {
@@ -524,11 +524,11 @@
   },
   "bgp": {
     "title": "BGP / ASN",
-    "subtitle": "Dane o routingu z RIPEstat.",
+    "subtitle": "Analiza routingu przez RIPEstat.",
     "tab_ip": "IP",
     "tab_asn": "ASN",
     "field_ip": "IP",
-    "field_prefix": "Prefix",
+    "field_prefix": "Prefiks",
     "field_block": "Blok",
     "field_announced": "Rozgłoszony",
     "field_country": "Kraj",
@@ -863,7 +863,7 @@
     "lookup_action": "Szukaj →"
   },
   "tech": {
-    "title": "Detektor Tech Stack",
+    "title": "Detektor stosu technologicznego",
     "subtitle": "Wykryj frameworki, CMS, analitykę i dostawcę hostingu.",
     "detected": "Wykryto {count} technologii",
     "empty_title": "Nie wykryto żadnych technologii",

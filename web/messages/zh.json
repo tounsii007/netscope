@@ -77,7 +77,7 @@
     "badge": "所有系统运行正常",
     "title_1": "网络诊断，",
     "title_2": "专业可靠。",
-    "subtitle": "端口检查、IP 情报、DNS、WHOIS、SSL 检测和 uptime 监控 — 一个快速平台，免费开始使用。",
+    "subtitle": "端口检查、IP 情报、DNS、WHOIS、SSL 检测和运行时间监控 — 一个快速平台，免费开始使用。",
     "cta_tools": "试用工具",
     "tools_heading": "所有网络工具",
     "tools_count": "{count} 个工具 · 提供免费套餐",
@@ -111,7 +111,7 @@
     "cta": {
       "eyebrow": "准备好开始了吗？",
       "title": "把所有工具固定到一个仪表盘。",
-      "subtitle": "保存收藏、获得 uptime 提醒、快速分享。",
+      "subtitle": "保存收藏、获取运行时间提醒、快速分享。",
       "primary": "打开仪表盘",
       "secondary": "查看状态"
     }
@@ -159,15 +159,15 @@
       "meta_title": "DNS 传播检测 — 15 个全球解析器",
       "meta_description": "检查 DNS 在全球 15 多个公共解析器中的传播情况。查看您的 A、AAAA、MX 或 TXT 变更是否已在各处生效。",
       "explainer": {
-        "purpose": "DNS 传播检查并行向全球 15+ 个公共 DNS 解析器查询同一记录类型并比较结果。可查看 DNS 变更是否已传播到全球各地，还是仅覆盖部分地区。",
+        "purpose": "DNS 传播检测并行向全球 15+ 个公共 DNS 解析器查询同一记录类型并比较结果。可查看 DNS 变更是否已传播到全球各地，还是仅覆盖部分地区。",
         "how_it_works": "并行查询 Cloudflare、Google、Quad9、OpenDNS、Yandex、NextDNS 等。\n每个响应连同延迟一起列出。\n不同的应答以不同颜色标示。",
         "when_to_use": "DNS 变更后验证全球传播 (注意 TTL)。\n验证 Geo-DNS / Anycast 配置。\n发现解析器层面的 DNS 劫持 (少见但可能)。",
         "limits": "解析器缓存激进 — 高 TTL 变更需要很长时间。\n仅公共解析器 — 内部企业 DNS 不可访问。"
       }
     },
     "http-headers": {
-      "title": "HTTP 安全头部",
-      "desc": "安全头部评级 A+ 至 F。",
+      "title": "HTTP 安全标头",
+      "desc": "安全标头评级 A+ 至 F。",
       "meta_title": "HTTP 安全标头检测器",
       "meta_description": "为您站点的 HTTP 安全标头从 A+ 到 F 评级。检查 HSTS、CSP、X-Frame-Options 等。",
       "explainer": {
@@ -291,9 +291,9 @@
       "meta_title": "IP 黑名单检测 — 20+ DNSBL",
       "meta_description": "检查 IP 是否在 20 多个主要垃圾邮件黑名单(Spamhaus、Barracuda、SORBS)上。即时、并行的 DNSBL 查询。",
       "explainer": {
-        "purpose": "IP 黑名单检查并行将 IP 与 20+ 知名垃圾邮件 DNSBL (Spamhaus、Barracuda、SORBS、SpamCop 等) 比对。命中时显示原因。对邮件服务器运维和 IT 取证很重要。",
+        "purpose": "IP 黑名单检测并行将 IP 与 20+ 知名垃圾邮件 DNSBL (Spamhaus、Barracuda、SORBS、SpamCop 等) 比对。命中时显示原因。对邮件服务器运维和 IT 取证很重要。",
         "how_it_works": "每个列表对反转 IP 在 DNSBL 域下进行一次 DNS 查询。\n所有列表并行查询，每个 3 秒超时。\n解析的应答通常含有原因代码。",
-        "when_to_use": "当你的邮件被当作垃圾邮件拒收时，检查你的发信 IP 是否已被列入名单。\nISP / 云服务商更换 IP 后复查。\n将日志中的可疑 IP 与 Spamhaus 比对。",
+        "when_to_use": "当您的邮件被当作垃圾邮件拒收时，检查您的发信 IP 是否已被列入名单。\nISP / 云服务商更换 IP 后复查。\n将日志中的可疑 IP 与 Spamhaus 比对。",
         "limits": "'干净' 的 IP 并不保证安全 — 部分列表是私有的。\n由于 DNSBL TTL 缓存，列入可能延迟显示。"
       }
     },
@@ -315,7 +315,7 @@
       "meta_title": "密码泄露检测 — HIBP k-Anonymity",
       "meta_description": "检查您的密码是否出现在已知的数据泄露中。采用 Have I Been Pwned 的 k-anonymity API — 仅发送 SHA-1 哈希的前 5 个字符。",
       "explainer": {
-        "purpose": "密码泄露检查告诉您密码是否出现在已知数据泄露 (30 亿+ 条目) 中。使用 Have I Been Pwned 的 k-Anonymity API — 仅发送 SHA-1 哈希的前 5 个字符，您的密码永不离开浏览器。",
+        "purpose": "密码泄露检测告诉您密码是否出现在已知数据泄露 (30 亿+ 条目) 中。使用 Have I Been Pwned 的 k-Anonymity API — 仅发送 SHA-1 哈希的前 5 个字符，您的密码永不离开浏览器。",
         "how_it_works": "浏览器中计算密码的 SHA-1。\n仅前 5 个哈希字符发送到 api.pwnedpasswords.com。\n服务器返回该前缀下所有哈希；比较在客户端完成。",
         "when_to_use": "在采用新密码前检查。\n审计旧密码是否被泄露。\n安全意识培训 (实时演示泄露数量)。",
         "limits": "仅哈希匹配 — 变体 (Pa$$word vs password) 哈希不同。\n无零日覆盖；已报泄露可能已是数月前。"
@@ -431,7 +431,7 @@
       "explainer": {
         "purpose": "CT 日志搜索在公开的 Certificate Transparency 生态中查询某个域名曾被签发的所有 TLS 证书。可用于发现错误签发、找出攻击者可能搭建的子域名，以及审计哪些 CA 曾长期为某品牌签发证书。",
         "how_it_works": "向 crt.sh (由 Sectigo 运营) 查询与该域名匹配的所有 CT 日志条目 — 可选择通过通配符查询包含子域名。\n将每条记录规范化为颁发者、SAN、日期和计算得出的到期时间，再按最新优先排序，并汇总出颁发者概览。",
-        "when_to_use": "发现未经授权就为你的域名签发证书的 CA。\n找出攻击者针对某品牌或产品名注册的子域名。\n审计某个公开服务所使用的 CA 与密钥类型的历史。",
+        "when_to_use": "发现未经授权就为您的域名签发证书的 CA。\n找出攻击者针对某品牌或产品名注册的子域名。\n审计某个公开服务所使用的 CA 与密钥类型的历史。",
         "limits": "覆盖范围取决于 crt.sh 及其上游 CT 日志 — 最近的预证书可能尚不可见。\n结果上限为 200 条；热门根域名可能有成千上万条。"
       }
     },
@@ -443,7 +443,7 @@
       "explainer": {
         "purpose": "DoH / DoT 测试器并行向五家主流加密 DNS 提供商发送同一查询，并比较应答与延迟。可用于发现分裂视界 (split-horizon) 结果、诊断单个提供商的故障，以及确认出站 853/TCP 未被拦截。",
         "how_it_works": "对每家提供商，通过 RFC 8484 (dns-query 端点) 发起一次 DoH 查询，并在 853 端口上单独进行一次 TCP 探测 (DoT 可达性)。\n应答会被规范化并排序；若任意两家提供商结果不同，则将该结果标记为不一致。",
-        "when_to_use": "验证你的加密 DNS 解析器配置能端到端正常工作。\n诊断 DNS 故障出在本地、ISP 层面还是上游提供商侧。\n检测分裂视界 DNS — 即你收到的应答与公网不同的情况。",
+        "when_to_use": "验证您的加密 DNS 解析器配置能端到端正常工作。\n诊断 DNS 故障出在本地、ISP 层面还是上游提供商侧。\n检测分裂视界 DNS — 即您收到的应答与公网不同的情况。",
         "limits": "对 DoT 仅检查 TCP 可达性 — 不会与响应方完成完整的 TLS 握手。\n应答仅观测一次；瞬时的传播差异可能产生误报的“不一致”标记。"
       }
     },
@@ -455,7 +455,7 @@
       "explainer": {
         "purpose": "WebSocket 探测器会向目标 URL 发起一次真实的客户端 WebSocket 连接，记录握手延迟和协商出的子协议，再通过 ping/pong 测量服务器响应的 RTT。由于它真正完成了 HTTP 升级步骤，因此比单纯的 TCP 端口检查探得更深。",
         "how_it_works": "使用 JDK 21 的 WebSocket 客户端打开 ws:// 或 wss://，并对目标主机启用 SSRF 防护。\n握手后发送一次客户端 ping，并对相应的 pong 计时。\n无论探测结果如何，都以状态码 1000 (Normal Closure) 正常关闭连接。",
-        "when_to_use": "验证 WebSocket 端点能否通过你的边缘节点 / 负载均衡器 / WAF 访问。\n在客户网络之外复现“WS 连接在首帧即断开”的报告。\n在用户抱怨之前，诊断实时应用 (聊天、实时仪表盘) 的延迟。",
+        "when_to_use": "验证 WebSocket 端点能否通过您的边缘节点 / 负载均衡器 / WAF 访问。\n在客户网络之外复现“WS 连接在首帧即断开”的报告。\n在用户抱怨之前，诊断实时应用 (聊天、实时仪表盘) 的延迟。",
         "limits": "握手后不发送应用层帧 — 纯传输层探测。\n拒绝客户端发起 ping 的服务器不会返回 RTT (显示为“no pong”)。"
       }
     }
@@ -555,7 +555,7 @@
     "title": "CDN 检测",
     "subtitle": "识别任意主机前端的 CDN 或 WAF。",
     "powered_by": "由以下提供支持",
-    "no_cdn": "未通过响应头检测到 CDN。",
+    "no_cdn": "未通过响应标头检测到 CDN。",
     "server_label": "服务器",
     "detection_signals": "检测信号"
   },
@@ -656,12 +656,12 @@
     "smtp_code": "状态码"
   },
   "headers": {
-    "title": "HTTP 安全头部检测",
-    "subtitle": "分析响应头，对安全状况从 A+ 到 F 评级。",
+    "title": "HTTP 安全标头检测",
+    "subtitle": "分析响应标头，对安全状况从 A+ 到 F 评级。",
     "score": "评分 {score}/100",
     "http_status": "HTTP {status}",
-    "security_checks": "安全头部检查项",
-    "raw_headers": "原始响应头",
+    "security_checks": "安全标头检查项",
+    "raw_headers": "原始响应标头",
     "hsts_panel": "HSTS 策略",
     "hsts_max_age": "max-age",
     "hsts_preload_eligible": "可加入预加载列表",
@@ -723,7 +723,7 @@
     "row_apex_aaaa": "根域 (AAAA)",
     "row_www_a": "www (A)",
     "row_www_aaaa": "www (AAAA)",
-    "row_ns": "支持 IPv6 的域名服务器 ({with}/{total})",
+    "row_ns": "支持 IPv6 的名称服务器 ({with}/{total})",
     "row_mx": "支持 IPv6 的 MX ({with}/{total})",
     "warnings": "警告",
     "nxdomain_title": "域名未找到",
@@ -834,7 +834,7 @@
     "field_cipher": "加密套件",
     "field_valid_from": "有效期起",
     "field_valid_to": "有效期至",
-    "field_issuer": "颁发机构",
+    "field_issuer": "颁发者",
     "field_expiry": "剩余天数",
     "field_subject_alt": "主题备用名称",
     "field_pubkey": "公钥",
@@ -853,7 +853,7 @@
     "filter_match_label": "匹配",
     "count": "找到 {count} 个子域名",
     "showing_total": "{total} 个条目",
-    "showing_filtered": "{total} 中的 {shown} 个",
+    "showing_filtered": "{total} 个条目中的 {shown} 个",
     "degraded_title": "CT 日志暂时不可用",
     "degraded_message": "crt.sh 目前无法访问或正在限制我们的请求。请一分钟后重试 — 这并不表示该域名没有子域名。",
     "truncated_notice": "结果已截断 — 还有更多未返回的子域名",
@@ -881,7 +881,7 @@
     "field_updated": "更新时间",
     "field_expires": "到期时间",
     "dates": "日期信息",
-    "nameservers": "域名服务器",
+    "nameservers": "名称服务器",
     "raw": "原始 RDAP 数据"
   },
   "explainer": {
@@ -926,8 +926,8 @@
     "exclude_expired": "隐藏已过期的证书",
     "certificates_for": "{domain} 的证书",
     "certificates": "证书",
-    "issuers": "颁发机构（按数量）",
-    "issuer": "颁发机构",
+    "issuers": "颁发者（按数量）",
+    "issuer": "颁发者",
     "not_before": "有效期起",
     "not_after": "有效期至",
     "valid_for": "有效时长",
