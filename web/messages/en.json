@@ -72,7 +72,8 @@
     "shortcut_close": "Close any dialog",
     "shortcut_navigate": "Navigate options",
     "shortcut_select": "Select option",
-    "shortcut_footer": "Tip: shortcuts only fire when no input is focused."
+    "shortcut_footer": "Tip: shortcuts only fire when no input is focused.",
+    "related_tools": "Related tools"
   },
   "auth": {
     "meta_title": "Sign in",
@@ -908,7 +909,11 @@
     "about_title": "About this tool",
     "how_title": "How it works",
     "when_title": "When to use",
-    "limits_title": "Limits"
+    "limits_title": "Limits",
+    "faq_what": "What is {tool}?",
+    "faq_how": "How does {tool} work?",
+    "faq_when": "When should I use {tool}?",
+    "faq_limits": "What are the limitations of {tool}?"
   },
   "status": {
     "meta_title_fallback": "Status page",

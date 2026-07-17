@@ -72,7 +72,8 @@
     "shortcut_close": "关闭对话框",
     "shortcut_navigate": "导航选项",
     "shortcut_select": "选择",
-    "shortcut_footer": "提示：仅在没有输入框聚焦时快捷键生效。"
+    "shortcut_footer": "提示：仅在没有输入框聚焦时快捷键生效。",
+    "related_tools": "相关工具"
   },
   "auth": {
     "meta_title": "登录",
@@ -420,51 +421,51 @@
       "meta_description": "您的 IP、位置、ISP、浏览器、操作系统、屏幕、时区 — 一览无余。"
     },
     "dkim": {
-      "title": "DKIM Key Fetcher",
-      "desc": "Fetch and grade the published DKIM public key for any domain + selector.",
-      "meta_title": "DKIM Key Fetcher - Public key + algorithm + warnings",
-      "meta_description": "Look up the DKIM public key any sender publishes for a domain. Reports key algorithm, bit length, hash algorithms, and warnings for weak / revoked / SHA-1-only setups.",
+      "title": "DKIM 密钥获取器",
+      "desc": "获取并评估任意域名 + 选择器已发布的 DKIM 公钥。",
+      "meta_title": "DKIM 密钥获取器 – 公钥、算法与警告",
+      "meta_description": "查询域名的 DKIM 公钥。显示算法、密钥长度、哈希算法，并对弱密钥、已吊销或仅 SHA-1 的配置发出警告。",
       "explainer": {
-        "purpose": "The DKIM Key Fetcher resolves the TXT record at <selector>._domainkey.<domain>, parses it, and reports the public key + algorithm + size + flagged weaknesses. Distinct from the broader Email Authentication audit which only checks DKIM presence.",
-        "how_it_works": "Probes common selectors (google, selector1, k1, mail, default, ...) until one returns a DKIM record.\nDecodes the base64-encoded public key, derives bit length (RSA modulus / Ed25519 fixed 256).\nFlags revoked keys (empty p=), test mode (t=y), SHA-1-only declarations.",
-        "when_to_use": "Verify a freshly rotated DKIM key matches what your signer produced.\nDiagnose verification failures by inspecting key size and declared hash algorithms.\nAudit third-party mail senders for SHA-256 support and adequate key strength.",
-        "limits": "Cannot detect whether a key is actually being used to sign outbound mail - only that it is published in DNS.\nDoes not verify the private-key half (server-side only)."
+        "purpose": "DKIM 密钥获取器解析 <selector>._domainkey.<domain> 处的 TXT 记录，进行解析并报告公钥、算法、长度以及标记出的弱点。它不同于更全面的电子邮件认证审计——后者仅检查 DKIM 是否存在。",
+        "how_it_works": "依次尝试常见选择器（google、selector1、k1、mail、default 等），直到某个返回 DKIM 记录。\n解码 base64 编码的公钥，并推导位长度（RSA 模数 / Ed25519 固定 256）。\n标记已吊销的密钥（p= 为空）、测试模式（t=y）以及仅 SHA-1 的声明。",
+        "when_to_use": "验证刚轮换的 DKIM 密钥是否与签名器生成的一致。\n通过检查密钥长度和声明的哈希算法来诊断验证失败。\n审计第三方发件方是否支持 SHA-256 及密钥强度是否足够。",
+        "limits": "无法判断密钥是否真正用于签名外发邮件，只能确认它已在 DNS 中发布。\n不验证密钥的私钥部分（仅服务器端）。"
       }
     },
     "ct-logs": {
-      "title": "CT Log Search",
-      "desc": "Find every certificate issued for a domain via Certificate Transparency logs.",
-      "meta_title": "CT Log Search - Find every certificate issued for any domain",
-      "meta_description": "Search Certificate Transparency logs (crt.sh) for any domain. See issuer CA, SANs, validity window, and detect unauthorised certificates issued in your name.",
+      "title": "CT 日志搜索",
+      "desc": "通过证书透明度（CT）日志查找为某域名签发的每一张证书。",
+      "meta_title": "CT 日志搜索 – 域名的全部证书",
+      "meta_description": "在证书透明度日志（crt.sh）中搜索任意域名。查看签发 CA、SAN、有效期，并检测以你名义签发的未授权证书。",
       "explainer": {
-        "purpose": "CT Log Search queries the public Certificate Transparency ecosystem for every TLS certificate ever issued covering a domain. Use it to detect mis-issuance, find subdomains attackers may have stood up, and audit which CAs have signed for a brand over time.",
-        "how_it_works": "Queries crt.sh (run by Sectigo) for all CT log entries matching the domain - optionally including subdomains via a wildcard query.\nNormalises each row to issuer + SANs + dates + computed expiry, then sorts newest-first and rolls up an issuer summary.",
-        "when_to_use": "Detect a CA that issued a certificate for your domain without authorisation.\nFind subdomains an attacker registered against a brand or product name.\nAudit the history of CAs and key types deployed by a public service.",
-        "limits": "Coverage depends on crt.sh and its upstream CT logs - recent precertificates may not yet be visible.\nResults are capped at 200 entries; popular root domains may have many thousands."
+        "purpose": "CT 日志搜索会向公开的证书透明度生态查询覆盖某域名的每一张已签发 TLS 证书。可用于发现误签发、找出攻击者搭建的子域名，并审计一段时间内哪些 CA 曾为某品牌签名。",
+        "how_it_works": "向 crt.sh（由 Sectigo 运营）查询与该域名匹配的所有 CT 日志条目——可选择通过通配符查询包含子域名。\n将每一行规范化为签发者 + SAN + 日期 + 计算出的到期时间，按最新优先排序，并汇总签发者概览。",
+        "when_to_use": "发现未经授权就为你的域名签发证书的 CA。\n找出攻击者针对某品牌或产品名注册的子域名。\n审计某公共服务所使用的 CA 与密钥类型的历史。",
+        "limits": "覆盖范围取决于 crt.sh 及其上游 CT 日志——最近的预证书可能尚不可见。\n结果上限为 200 条；热门根域名可能有数千条。"
       }
     },
     "doh": {
-      "title": "DoH / DoT Tester",
-      "desc": "Resolve any name across five public encrypted-DNS providers and compare answers.",
-      "meta_title": "DoH / DoT Tester - Compare encrypted DNS resolvers",
-      "meta_description": "Test DNS-over-HTTPS and DNS-over-TLS at Cloudflare, Google, Quad9, AdGuard, NextDNS in parallel. Compare answers, latencies, and port reachability.",
+      "title": "DoH / DoT 测试器",
+      "desc": "在五家公共加密 DNS 提供商上解析同一名称并比较结果。",
+      "meta_title": "DoH / DoT 测试器 – 比较加密 DNS 解析器",
+      "meta_description": "在 Cloudflare、Google、Quad9、AdGuard、NextDNS 上并行测试 DNS-over-HTTPS 与 DNS-over-TLS。比较解析结果、延迟与端口可达性。",
       "explainer": {
-        "purpose": "The DoH / DoT Tester sends the same query to five major encrypted-DNS providers in parallel and compares answers + latency. Useful for spotting split-horizon results, diagnosing per-provider outages, and confirming outbound 853/TCP is not blocked.",
-        "how_it_works": "For each provider it runs a DoH lookup over RFC 8484 (dns-query endpoint) and a separate TCP probe on port 853 (DoT reachability).\nAnswers are normalised + sorted; if any two providers disagree, the result is flagged as inconsistent.",
-        "when_to_use": "Verify your encrypted-DNS resolver setup works end-to-end.\nDiagnose whether a DNS hiccup is local, ISP-level, or upstream provider-side.\nDetect split-horizon DNS where you receive different answers than the public Internet does.",
-        "limits": "Only checks TCP reachability for DoT - does not run a full TLS handshake against the responder.\nAnswers are observed once; transient propagation differences may produce false \"inconsistent\" flags."
+        "purpose": "DoH / DoT 测试器将同一查询并行发送给五家主流加密 DNS 提供商，并比较结果与延迟。可用于发现 split-horizon 结果、诊断单个提供商的故障，以及确认出站 853/TCP 未被封锁。",
+        "how_it_works": "对每家提供商，通过 RFC 8484（dns-query 端点）执行一次 DoH 查询，并在 853 端口单独进行 TCP 探测（DoT 可达性）。\n结果会被规范化并排序；若任意两家提供商结果不一致，则标记为不一致。",
+        "when_to_use": "验证你的加密 DNS 解析器配置端到端可用。\n判断某次 DNS 故障发生在本地、ISP 层面还是上游提供商侧。\n检测 split-horizon DNS，即你得到的结果与公网不同。",
+        "limits": "对 DoT 仅检查 TCP 可达性，不会与响应端完成完整的 TLS 握手。\n结果仅观测一次；瞬时的传播差异可能产生错误的“不一致”标记。"
       }
     },
     "websocket": {
-      "title": "WebSocket Probe",
-      "desc": "Test a WebSocket endpoint: handshake, subprotocols, ping/pong RTT.",
-      "meta_title": "WebSocket Probe - Test wss:// endpoint handshake + RTT",
-      "meta_description": "Probe a WebSocket endpoint with a real client handshake. Measures upgrade latency, captures negotiated subprotocols, runs a ping-pong RTT round trip.",
+      "title": "WebSocket 探测器",
+      "desc": "测试 WebSocket 端点：握手、子协议、ping/pong RTT。",
+      "meta_title": "WebSocket 探测器 – 测试 wss:// 握手与 RTT",
+      "meta_description": "用真实的客户端握手探测 WebSocket 端点。测量升级延迟、捕获协商的子协议，并执行一次 ping-pong RTT 往返。",
       "explainer": {
-        "purpose": "The WebSocket Probe opens a real client WebSocket connection against the target URL, captures the handshake latency and any negotiated subprotocols, then exercises ping/pong to measure server response RTT. Reaches further than a plain TCP port check because it actually completes the HTTP-upgrade step.",
-        "how_it_works": "Uses the JDK 21 WebSocket client to open ws:// or wss://, with an SSRF guard on the target host.\nSends a client ping after the handshake and times the matching pong.\nCloses cleanly with code 1000 (Normal Closure) regardless of probe outcome.",
-        "when_to_use": "Verify a WebSocket endpoint is reachable through your edge / load balancer / WAF.\nReproduce a \"WS connection drops on first frame\" report from outside the customer network.\nDiagnose latency for real-time apps (chat, live dashboards) before users complain.",
-        "limits": "Does not send application-layer frames after the handshake - pure transport-layer probe.\nServers that refuse client-initiated pings will return no RTT (which is rendered as \"no pong\")."
+        "purpose": "WebSocket 探测器会对目标 URL 打开一个真实的客户端 WebSocket 连接，捕获握手延迟和协商的子协议，然后通过 ping/pong 测量服务器响应 RTT。因为它真正完成了 HTTP 升级步骤，所以比单纯的 TCP 端口检查更进一步。",
+        "how_it_works": "使用 JDK 21 的 WebSocket 客户端打开 ws:// 或 wss://，并对目标主机启用 SSRF 防护。\n握手后发送一个客户端 ping，并对匹配的 pong 计时。\n无论探测结果如何，都以代码 1000（Normal Closure）干净关闭。",
+        "when_to_use": "验证 WebSocket 端点可通过你的边缘 / 负载均衡 / WAF 访问。\n在客户网络之外复现“WS 连接在首帧断开”的报告。\n在用户投诉前，诊断实时应用（聊天、实时仪表盘）的延迟。",
+        "limits": "握手后不发送应用层帧——纯传输层探测。\n拒绝客户端发起 ping 的服务器不会返回 RTT（显示为“无 pong”）。"
       }
     }
   },
@@ -908,7 +909,11 @@
     "about_title": "关于此工具",
     "how_title": "工作原理",
     "when_title": "何时使用",
-    "limits_title": "限制"
+    "limits_title": "限制",
+    "faq_what": "什么是 {tool}？",
+    "faq_how": "{tool} 如何工作？",
+    "faq_when": "何时使用 {tool}？",
+    "faq_limits": "{tool} 有哪些限制？"
   },
   "status": {
     "meta_title_fallback": "状态页面",

@@ -2,6 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { Info, Cog, Target, AlertCircle } from "lucide-react";
 import { ExplainerColumn } from "@/components/tool-explainer/explainer-column";
 import { safeT, splitBullets } from "@/components/tool-explainer/split-bullets";
+import { JsonLd } from "@/components/seo/json-ld";
+import { RelatedTools } from "@/components/seo/related-tools";
+import { webApplicationLd, breadcrumbLd, faqLd, type Json } from "@/lib/seo/structured-data";
+import { localizedUrl } from "@/lib/seo/site";
 
 /**
  * Per-tool explainer rendered at the bottom of every tool page.
@@ -31,17 +35,45 @@ export async function ToolExplainer({
     locale,
     namespace: `tools.${slug}.explainer`,
   });
+  const tool = await getTranslations({ locale, namespace: `tools.${slug}` });
+  const nav = await getTranslations({ locale, namespace: "nav" });
 
   // Probe for a populated namespace. next-intl returns the key itself
   // when missing, so we compare the rendered value to detect that.
-  let purpose: string;
+  let purpose = "";
   try {
     purpose = t("purpose");
   } catch {
-    return null;
+    purpose = "";
   }
   if (!purpose || purpose === "purpose" || purpose.endsWith(".purpose")) {
-    return null;
+    purpose = "";
+  }
+
+  // Structured data (WebApplication + Breadcrumb) is emitted for EVERY
+  // tool page — including the handful without explainer prose — so the
+  // per-tool schema coverage never depends on copy being written yet.
+  const name = safeT(tool, "title") || slug;
+  const description =
+    safeT(tool, "meta_description") || safeT(tool, "desc") || name;
+  const path = `/${slug}`;
+  const structured: Json[] = [
+    webApplicationLd({ name, description, path, locale }),
+    breadcrumbLd([
+      { name: safeT(nav, "home") || "Home", url: localizedUrl("/", locale) },
+      { name, url: localizedUrl(path, locale) },
+    ]),
+  ];
+
+  // Nothing more to render when the tool has no explainer copy — but the
+  // JSON-LD above and the related-tools links still ship.
+  if (!purpose) {
+    return (
+      <>
+        <JsonLd data={structured} />
+        <RelatedTools slug={slug} locale={locale} />
+      </>
+    );
   }
 
   const how = splitBullets(safeT(t, "how_it_works"));
@@ -52,7 +84,22 @@ export async function ToolExplainer({
   // to be duplicated 23 × per locale.
   const th = await getTranslations({ locale, namespace: "explainer" });
 
+  // FAQPage schema, assembled from the explainer prose already on the
+  // page. Each Q&A is only included when its answer has content, so a
+  // tool with (say) no documented limits doesn't emit an empty answer.
+  // Answers reuse the exact on-page text — the structured data never
+  // states anything the visible page doesn't.
+  const faqItems = [
+    { question: th("faq_what", { tool: name }), answer: purpose },
+    { question: th("faq_how", { tool: name }), answer: how.join(" ") },
+    { question: th("faq_when", { tool: name }), answer: when.join(" ") },
+    { question: th("faq_limits", { tool: name }), answer: limits.join(" ") },
+  ].filter((it) => it.answer.trim().length > 0);
+  if (faqItems.length > 0) structured.push(faqLd(faqItems, locale));
+
   return (
+    <>
+    <JsonLd data={structured} />
     <section
       aria-labelledby={`explainer-${slug}`}
       className="relative isolate mt-12 overflow-hidden rounded-2xl border border-border bg-bg-card/60"
@@ -105,5 +152,7 @@ export async function ToolExplainer({
         </div>
       </div>
     </section>
+    <RelatedTools slug={slug} locale={locale} />
+    </>
   );
 }

@@ -72,7 +72,8 @@
     "shortcut_close": "Dialog schließen",
     "shortcut_navigate": "Optionen navigieren",
     "shortcut_select": "Auswählen",
-    "shortcut_footer": "Tipp: Kürzel feuern nur wenn kein Input fokussiert ist."
+    "shortcut_footer": "Tipp: Kürzel feuern nur wenn kein Input fokussiert ist.",
+    "related_tools": "Verwandte Tools"
   },
   "auth": {
     "meta_title": "Anmelden",
@@ -420,51 +421,51 @@
       "meta_description": "Deine IP, Standort, ISP, Browser, OS, Bildschirm, Zeitzone — alles auf einen Blick."
     },
     "dkim": {
-      "title": "DKIM Key Fetcher",
-      "desc": "Fetch and grade the published DKIM public key for any domain + selector.",
-      "meta_title": "DKIM Key Fetcher - Public key + algorithm + warnings",
-      "meta_description": "Look up the DKIM public key any sender publishes for a domain. Reports key algorithm, bit length, hash algorithms, and warnings for weak / revoked / SHA-1-only setups.",
+      "title": "DKIM-Schlüssel-Abruf",
+      "desc": "Öffentlichen DKIM-Schlüssel für Domain + Selektor abrufen und bewerten.",
+      "meta_title": "DKIM-Schlüssel-Abruf – Public Key, Algorithmus, Warnungen",
+      "meta_description": "DKIM-Public-Key einer Domain nachschlagen. Zeigt Algorithmus, Schlüssellänge, Hash-Verfahren und Warnungen bei schwachen, widerrufenen oder SHA-1-Setups.",
       "explainer": {
-        "purpose": "The DKIM Key Fetcher resolves the TXT record at <selector>._domainkey.<domain>, parses it, and reports the public key + algorithm + size + flagged weaknesses. Distinct from the broader Email Authentication audit which only checks DKIM presence.",
-        "how_it_works": "Probes common selectors (google, selector1, k1, mail, default, ...) until one returns a DKIM record.\nDecodes the base64-encoded public key, derives bit length (RSA modulus / Ed25519 fixed 256).\nFlags revoked keys (empty p=), test mode (t=y), SHA-1-only declarations.",
-        "when_to_use": "Verify a freshly rotated DKIM key matches what your signer produced.\nDiagnose verification failures by inspecting key size and declared hash algorithms.\nAudit third-party mail senders for SHA-256 support and adequate key strength.",
-        "limits": "Cannot detect whether a key is actually being used to sign outbound mail - only that it is published in DNS.\nDoes not verify the private-key half (server-side only)."
+        "purpose": "Der DKIM-Schlüssel-Abruf löst den TXT-Eintrag unter <selector>._domainkey.<domain> auf, parst ihn und meldet den öffentlichen Schlüssel + Algorithmus + Größe + markierte Schwachstellen. Anders als das umfassendere E-Mail-Authentifizierungs-Audit, das nur das Vorhandensein von DKIM prüft.",
+        "how_it_works": "Testet gängige Selektoren (google, selector1, k1, mail, default, …), bis einer einen DKIM-Eintrag liefert.\nDekodiert den base64-kodierten öffentlichen Schlüssel und leitet die Bitlänge ab (RSA-Modulus / Ed25519 fest 256).\nMarkiert widerrufene Schlüssel (leeres p=), Testmodus (t=y) und reine SHA-1-Deklarationen.",
+        "when_to_use": "Prüfen, ob ein frisch rotierter DKIM-Schlüssel dem entspricht, was dein Signierer erzeugt hat.\nVerifizierungsfehler durch Inspektion von Schlüsselgröße und deklarierten Hash-Algorithmen diagnostizieren.\nDrittanbieter-Versender auf SHA-256-Unterstützung und ausreichende Schlüsselstärke prüfen.",
+        "limits": "Kann nicht erkennen, ob ein Schlüssel tatsächlich zum Signieren ausgehender Mail genutzt wird – nur, dass er im DNS veröffentlicht ist.\nPrüft nicht die private Schlüsselhälfte (nur serverseitig)."
       }
     },
     "ct-logs": {
-      "title": "CT Log Search",
-      "desc": "Find every certificate issued for a domain via Certificate Transparency logs.",
-      "meta_title": "CT Log Search - Find every certificate issued for any domain",
-      "meta_description": "Search Certificate Transparency logs (crt.sh) for any domain. See issuer CA, SANs, validity window, and detect unauthorised certificates issued in your name.",
+      "title": "CT-Log-Suche",
+      "desc": "Über Certificate-Transparency-Logs jedes für eine Domain ausgestellte Zertifikat finden.",
+      "meta_title": "CT-Log-Suche – alle Zertifikate einer Domain finden",
+      "meta_description": "Certificate-Transparency-Logs (crt.sh) für jede Domain durchsuchen. Zeigt ausstellende CA, SANs, Gültigkeit und erkennt unautorisiert ausgestellte Zertifikate.",
       "explainer": {
-        "purpose": "CT Log Search queries the public Certificate Transparency ecosystem for every TLS certificate ever issued covering a domain. Use it to detect mis-issuance, find subdomains attackers may have stood up, and audit which CAs have signed for a brand over time.",
-        "how_it_works": "Queries crt.sh (run by Sectigo) for all CT log entries matching the domain - optionally including subdomains via a wildcard query.\nNormalises each row to issuer + SANs + dates + computed expiry, then sorts newest-first and rolls up an issuer summary.",
-        "when_to_use": "Detect a CA that issued a certificate for your domain without authorisation.\nFind subdomains an attacker registered against a brand or product name.\nAudit the history of CAs and key types deployed by a public service.",
-        "limits": "Coverage depends on crt.sh and its upstream CT logs - recent precertificates may not yet be visible.\nResults are capped at 200 entries; popular root domains may have many thousands."
+        "purpose": "Die CT-Log-Suche fragt das öffentliche Certificate-Transparency-Ökosystem nach jedem jemals für eine Domain ausgestellten TLS-Zertifikat ab. Damit erkennst du Fehlausstellungen, findest von Angreifern angelegte Subdomains und prüfst, welche CAs im Lauf der Zeit für eine Marke signiert haben.",
+        "how_it_works": "Fragt crt.sh (betrieben von Sectigo) nach allen CT-Log-Einträgen zur Domain ab – optional inklusive Subdomains per Wildcard-Abfrage.\nNormalisiert jede Zeile auf Aussteller + SANs + Daten + berechnetes Ablaufdatum, sortiert neueste zuerst und fasst die Aussteller zusammen.",
+        "when_to_use": "Eine CA erkennen, die ohne Autorisierung ein Zertifikat für deine Domain ausgestellt hat.\nSubdomains finden, die ein Angreifer gegen einen Marken- oder Produktnamen registriert hat.\nDie Historie der CAs und Schlüsseltypen eines öffentlichen Dienstes prüfen.",
+        "limits": "Die Abdeckung hängt von crt.sh und dessen vorgelagerten CT-Logs ab – neue Precertificates sind evtl. noch nicht sichtbar.\nErgebnisse sind auf 200 Einträge begrenzt; beliebte Root-Domains können viele Tausend haben."
       }
     },
     "doh": {
-      "title": "DoH / DoT Tester",
-      "desc": "Resolve any name across five public encrypted-DNS providers and compare answers.",
-      "meta_title": "DoH / DoT Tester - Compare encrypted DNS resolvers",
-      "meta_description": "Test DNS-over-HTTPS and DNS-over-TLS at Cloudflare, Google, Quad9, AdGuard, NextDNS in parallel. Compare answers, latencies, and port reachability.",
+      "title": "DoH-/DoT-Tester",
+      "desc": "Denselben Namen über fünf öffentliche Encrypted-DNS-Anbieter auflösen und vergleichen.",
+      "meta_title": "DoH-/DoT-Tester – verschlüsselte DNS-Resolver vergleichen",
+      "meta_description": "DNS-over-HTTPS und DNS-over-TLS bei Cloudflare, Google, Quad9, AdGuard, NextDNS parallel testen. Antworten, Latenzen und Port-Erreichbarkeit vergleichen.",
       "explainer": {
-        "purpose": "The DoH / DoT Tester sends the same query to five major encrypted-DNS providers in parallel and compares answers + latency. Useful for spotting split-horizon results, diagnosing per-provider outages, and confirming outbound 853/TCP is not blocked.",
-        "how_it_works": "For each provider it runs a DoH lookup over RFC 8484 (dns-query endpoint) and a separate TCP probe on port 853 (DoT reachability).\nAnswers are normalised + sorted; if any two providers disagree, the result is flagged as inconsistent.",
-        "when_to_use": "Verify your encrypted-DNS resolver setup works end-to-end.\nDiagnose whether a DNS hiccup is local, ISP-level, or upstream provider-side.\nDetect split-horizon DNS where you receive different answers than the public Internet does.",
-        "limits": "Only checks TCP reachability for DoT - does not run a full TLS handshake against the responder.\nAnswers are observed once; transient propagation differences may produce false \"inconsistent\" flags."
+        "purpose": "Der DoH-/DoT-Tester schickt dieselbe Anfrage parallel an fünf große Encrypted-DNS-Anbieter und vergleicht Antworten + Latenz. Nützlich, um Split-Horizon-Ergebnisse zu erkennen, anbieterspezifische Ausfälle zu diagnostizieren und zu bestätigen, dass ausgehend 853/TCP nicht blockiert ist.",
+        "how_it_works": "Für jeden Anbieter führt er eine DoH-Abfrage über RFC 8484 (dns-query-Endpunkt) und eine separate TCP-Prüfung auf Port 853 (DoT-Erreichbarkeit) aus.\nAntworten werden normalisiert + sortiert; widersprechen sich zwei Anbieter, wird das Ergebnis als inkonsistent markiert.",
+        "when_to_use": "Prüfen, dass dein Encrypted-DNS-Resolver-Setup durchgängig funktioniert.\nDiagnostizieren, ob ein DNS-Aussetzer lokal, beim ISP oder beim Upstream-Anbieter liegt.\nSplit-Horizon-DNS erkennen, bei dem du andere Antworten als das öffentliche Internet erhältst.",
+        "limits": "Prüft für DoT nur die TCP-Erreichbarkeit – kein vollständiger TLS-Handshake gegen den Responder.\nAntworten werden einmalig beobachtet; kurzzeitige Propagierungsunterschiede können falsche „inkonsistent“-Markierungen erzeugen."
       }
     },
     "websocket": {
-      "title": "WebSocket Probe",
-      "desc": "Test a WebSocket endpoint: handshake, subprotocols, ping/pong RTT.",
-      "meta_title": "WebSocket Probe - Test wss:// endpoint handshake + RTT",
-      "meta_description": "Probe a WebSocket endpoint with a real client handshake. Measures upgrade latency, captures negotiated subprotocols, runs a ping-pong RTT round trip.",
+      "title": "WebSocket-Sonde",
+      "desc": "Einen WebSocket-Endpunkt testen: Handshake, Subprotokolle, Ping/Pong-RTT.",
+      "meta_title": "WebSocket-Sonde – wss://-Handshake + RTT testen",
+      "meta_description": "Einen WebSocket-Endpunkt mit echtem Client-Handshake prüfen. Misst Upgrade-Latenz, erfasst ausgehandelte Subprotokolle und führt einen Ping-Pong-RTT durch.",
       "explainer": {
-        "purpose": "The WebSocket Probe opens a real client WebSocket connection against the target URL, captures the handshake latency and any negotiated subprotocols, then exercises ping/pong to measure server response RTT. Reaches further than a plain TCP port check because it actually completes the HTTP-upgrade step.",
-        "how_it_works": "Uses the JDK 21 WebSocket client to open ws:// or wss://, with an SSRF guard on the target host.\nSends a client ping after the handshake and times the matching pong.\nCloses cleanly with code 1000 (Normal Closure) regardless of probe outcome.",
-        "when_to_use": "Verify a WebSocket endpoint is reachable through your edge / load balancer / WAF.\nReproduce a \"WS connection drops on first frame\" report from outside the customer network.\nDiagnose latency for real-time apps (chat, live dashboards) before users complain.",
-        "limits": "Does not send application-layer frames after the handshake - pure transport-layer probe.\nServers that refuse client-initiated pings will return no RTT (which is rendered as \"no pong\")."
+        "purpose": "Die WebSocket-Sonde öffnet eine echte Client-WebSocket-Verbindung zur Ziel-URL, erfasst die Handshake-Latenz und ausgehandelte Subprotokolle und misst per Ping/Pong die Server-Antwort-RTT. Sie reicht weiter als eine reine TCP-Port-Prüfung, weil sie den HTTP-Upgrade-Schritt tatsächlich abschließt.",
+        "how_it_works": "Nutzt den JDK-21-WebSocket-Client, um ws:// oder wss:// zu öffnen, mit SSRF-Schutz für den Ziel-Host.\nSendet nach dem Handshake einen Client-Ping und misst das passende Pong.\nSchließt sauber mit Code 1000 (Normal Closure), unabhängig vom Ergebnis der Sonde.",
+        "when_to_use": "Prüfen, ob ein WebSocket-Endpunkt durch Edge / Load Balancer / WAF erreichbar ist.\nEinen „WS-Verbindung bricht beim ersten Frame ab“-Report von außerhalb des Kundennetzes reproduzieren.\nLatenz für Echtzeit-Apps (Chat, Live-Dashboards) diagnostizieren, bevor Nutzer sich beschweren.",
+        "limits": "Sendet nach dem Handshake keine Anwendungs-Frames – reine Transport-Schicht-Sonde.\nServer, die client-initiierte Pings ablehnen, liefern keine RTT (wird als „kein Pong“ dargestellt)."
       }
     }
   },
@@ -908,7 +909,11 @@
     "about_title": "Über dieses Tool",
     "how_title": "So funktioniert es",
     "when_title": "Wann nutzen",
-    "limits_title": "Grenzen"
+    "limits_title": "Grenzen",
+    "faq_what": "Was ist {tool}?",
+    "faq_how": "Wie funktioniert {tool}?",
+    "faq_when": "Wann sollte ich {tool} verwenden?",
+    "faq_limits": "Was sind die Grenzen von {tool}?"
   },
   "status": {
     "meta_title_fallback": "Status-Seite",

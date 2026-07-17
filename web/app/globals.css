@@ -234,9 +234,13 @@ html { scroll-behavior: smooth; }
   /* Buttons match input min-height so input + button rows align without
      manual sizing.  flex-shrink-0 stops the button from collapsing when
      the adjacent input is wider than the row. */
+  /* Label is near-black (text-bg) rather than white: white on the
+     #f97316 brand fill is only 2.8:1 (fails WCAG AA for a 14px label),
+     whereas #0a0a0a on the same orange is ~7:1. Dark-on-orange is also
+     the more legible, deliberate look for a warm accent button. */
   .btn {
     @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-lg
-           bg-brand px-4 py-2 min-h-[44px] text-sm font-medium text-white transition
+           bg-brand px-4 py-2 min-h-[44px] text-sm font-medium text-bg transition
            hover:bg-brand-hover disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn-primary {
