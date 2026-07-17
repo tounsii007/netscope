@@ -58,7 +58,7 @@
       "doh": "DoH / DoT Tester",
       "websocket": "WebSocket Probe"
     },
-    "open_search": "Otwórz wyszukiwarkę",
+    "open_search": "Otwórz wyszukiwanie",
     "search_tools": "Szukaj narzędzi",
     "search_placeholder": "Szukaj narzędzi…",
     "search_empty": "Brak pasujących narzędzi.",
@@ -77,7 +77,7 @@
     "badge": "Wszystko działa",
     "title_1": "Diagnostyka sieci,",
     "title_2": "zrobiona porządnie.",
-    "subtitle": "Sprawdzanie portów, analiza IP, DNS, WHOIS, inspekcja SSL i monitoring dostępności — jedna szybka platforma — zacznij za darmo.",
+    "subtitle": "Sprawdzanie portów, analiza IP, DNS, WHOIS, inspekcja SSL i monitoring dostępności — jedna szybka platforma, zacznij za darmo.",
     "cta_tools": "Wypróbuj narzędzia",
     "tools_heading": "Wszystkie narzędzia sieciowe",
     "tools_count": "{count} narzędzi · z darmowym planem",
@@ -87,7 +87,7 @@
     "stat_langs": "Języki",
     "stat_price": "Darmowy plan",
     "cat_dns_title": "DNS i domena",
-    "cat_dns_caption": "Rozwiązywanie, propagacja, bezpieczeństwo.",
+    "cat_dns_caption": "Rozwiązywanie, propagacja, zabezpieczanie, właściciel.",
     "cat_network_title": "Sieć",
     "cat_network_caption": "Porty, IP, routing, dostępność.",
     "cat_security_title": "Bezpieczeństwo",
@@ -99,18 +99,18 @@
     "features": {
       "title": "Stworzone dla inżynierów, gotowe dla wszystkich",
       "subtitle": "Szybkie i prywatne narzędzia sieciowe w przeglądarce.",
-      "speed_title": "Stworzone dla szybkości",
-      "speed_body": "Sondy edge — odpowiedzi w milisekundach.",
+      "speed_title": "Stworzone z myślą o szybkości",
+      "speed_body": "Sondy edge dają odpowiedzi w milisekundach, nie w minutach.",
       "privacy_title": "Prywatność przede wszystkim",
-      "privacy_body": "Brak pikseli śledzących. Twoje zapytania są prywatne.",
+      "privacy_body": "Brak pikseli śledzących. Nie sprzedajemy ani nie udostępniamy Twoich zapytań.",
       "global_title": "Zasięg globalny",
       "global_body": "Sondy z wielu regionów dla realnego obrazu sieci.",
-      "api_title": "API-ready",
+      "api_title": "Gotowe na API",
       "api_body": "Każde narzędzie ma udokumentowany endpoint REST."
     },
     "cta": {
       "eyebrow": "Gotowy?",
-      "title": "Wszystkie narzędzia na jednym panelu.",
+      "title": "Przypnij potrzebne narzędzia do jednego panelu.",
       "subtitle": "Ulubione, alerty uptime, błyskawiczne udostępnianie.",
       "primary": "Otwórz panel",
       "secondary": "Zobacz status"
@@ -121,12 +121,12 @@
       "title": "Tester portów",
       "desc": "Sprawdź porty TCP/UDP, skanuj zakresy, wykrywaj usługi.",
       "meta_title": "Tester portów — Skanuj porty TCP online",
-      "meta_description": "Sprawdź czy port jest otwarty na dowolnym serwerze. Skanuj pojedyncze porty, zakresy lub popularne porty z opóźnieniem i wykrywaniem usług.",
+      "meta_description": "Sprawdź, czy port jest otwarty na dowolnym serwerze. Skanuj pojedyncze porty, zakresy lub popularne porty z pomiarem opóźnienia i wykrywaniem usług.",
       "explainer": {
         "purpose": "Tester portów sprawdza, czy port TCP na zdalnym hoście jest osiągalny z publicznego Internetu. Użyj go do walidacji reguł firewalla, security groups w chmurze, usług lokalnych za NAT-em i routingu dostawcy — bez SSH i nmapa na twojej maszynie.",
         "how_it_works": "Serwer otwiera połączenie TCP do celu i raportuje otwarty / zamknięty / timeout.\nOpóźnienie mierzone jest w milisekundach, więc widać wolne hopy sieciowe.\nPopularne porty (21, 22, 80, 443, 3306, …) są opisane podpowiedzią usługi.",
         "when_to_use": "Weryfikuj reguły firewalla po provisioningu nowego serwera.\nReprodukuj zgłoszenie klienta „nie mogę się połączyć” bez dostępu do jego sieci.\nSprawdź z zewnątrz, czy usługa jest publicznie wystawiona (przed pentestem).",
-        "limits": "Tylko TCP — usługi UDP jak DNS, NTP, WireGuard nie da się sondować.\nBez szerokich skanów zakresów (prawnie ryzykowne i prawdopodobnie blokowane)."
+        "limits": "Tylko TCP — usług UDP takich jak DNS, NTP czy WireGuard nie da się sondować.\nBez szerokich skanów zakresów portów (prawnie ryzykowne i prawdopodobnie blokowane)."
       }
     },
     "ip-lookup": {
@@ -137,8 +137,8 @@
       "explainer": {
         "purpose": "Sprawdzanie IP agreguje geolokalizację, informacje sieciowe i threat intelligence dla każdego publicznego adresu IPv4 lub IPv6. Pokazuje kraj, miasto, strefę czasową, ISP, ASN oraz czy IP należy do VPN-a, proxy, węzła wyjściowego TOR lub dostawcy hostingu.",
         "how_it_works": "Kilka API geolokalizacyjnych jest odpytywanych równolegle; rozbieżności są uwidaczniane.\nNumer AS i wykrywanie hostingu pochodzą z danych routingowych BGP.\nWęzły wyjściowe TOR są dopasowywane do oficjalnej listy; VPN/proxy heurystycznie.",
-        "when_to_use": "Kontekstualizuj podejrzane logowania lub rejestracje.\nZgrubnie weryfikuj lokalizację klienta (geo-pricing, compliance).\nŚledź nadużyciowy ruch do pul proxy lub IP hostingowych.",
-        "limits": "Dokładność na poziomie miasta jest niedokładna — często to PoP ISP, nie użytkownik końcowy.\nSieci komórkowe i CGNAT maskują rzeczywiste lokalizacje."
+        "when_to_use": "Ustal kontekst podejrzanych logowań lub rejestracji.\nZgrubnie weryfikuj lokalizację klienta (geo-pricing, compliance).\nPrześledź szkodliwy ruch do pul proxy lub hostingowych adresów IP.",
+        "limits": "Dokładność na poziomie miasta jest niska — często to PoP ISP, a nie użytkownik końcowy.\nSieci komórkowe i CGNAT maskują rzeczywiste lokalizacje."
       }
     },
     "dns-lookup": {
@@ -148,7 +148,7 @@
       "meta_description": "Szybkie sprawdzanie DNS dla dowolnej domeny. Wyświetl rekordy A, AAAA, MX, TXT, CNAME, NS i CAA.",
       "explainer": {
         "purpose": "Sprawdzanie DNS pobiera wszystkie typowe rekordy zasobów (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) dla domeny w jednym wywołaniu. Zobacz, co naprawdę zwracają serwery autorytatywne, bez instalowania `dig` lokalnie.",
-        "how_it_works": "Zapytania idą przez DNS-over-HTTPS (Cloudflare 1.1.1.1) — szybko i odpornie na manipulację.\nKilka typów rekordów ładuje się równolegle.\nInformacje TTL i autorytetu są wyświetlane obok.",
+        "how_it_works": "Zapytania idą przez DNS-over-HTTPS (Cloudflare 1.1.1.1) — szybkie i odporne na manipulację.\nKilka typów rekordów ładuje się równolegle.\nInformacje o TTL i serwerze autorytatywnym są wyświetlane obok.",
         "when_to_use": "Zweryfikuj, że zmiana DNS jest aktywna po edycji strefy.\nWaliduj konfigurację poczty (MX, SPF w TXT, selektory DKIM).\nSprawdź rekordy CAA przed wystawieniem certyfikatów.",
         "limits": "Zwraca dane z jednego resolvera — dla globalnej propagacji użyj DNS Propagacja.\nOdpowiedzi Geo-DNS / anycast mogą się różnić w zależności od lokalizacji."
       }
@@ -160,7 +160,7 @@
       "meta_description": "Sprawdź propagację DNS w 15+ publicznych resolverach na świecie. Zobacz, czy twoja zmiana A, AAAA, MX lub TXT jest aktywna wszędzie.",
       "explainer": {
         "purpose": "Tester propagacji DNS odpytuje 15+ publicznych resolverów DNS na całym świecie równolegle dla tego samego typu rekordu i porównuje odpowiedzi. Użyj go, aby sprawdzić, czy twoja zmiana DNS dotarła do każdego zakątka Internetu, czy tylko do niektórych regionów.",
-        "how_it_works": "Równoległe zapytania do Cloudflare, Google, Quad9, OpenDNS, Yandex, NextDNS i innych.\nKażda odpowiedź jest tabelaryzowana z opóźnieniem.\nRozbieżne odpowiedzi są podświetlone kolorem.",
+        "how_it_works": "Równoległe zapytania do Cloudflare, Google, Quad9, OpenDNS, Yandex, NextDNS i innych.\nKażda odpowiedź jest zestawiona w tabeli wraz z jej opóźnieniem.\nRozbieżne odpowiedzi są podświetlone kolorem.",
         "when_to_use": "Po zmianie DNS zweryfikuj, że propagowała się globalnie (uwzględnij TTL).\nWaliduj konfigurację geo-DNS / anycast.\nWykryj porwanie DNS na poziomie resolvera (rzadkie, ale możliwe).",
         "limits": "Resolvery cache'ują agresywnie — zmiany z wysokim TTL trwają długo.\nTylko publiczne resolvery — wewnętrzny DNS firmowy nie jest dostępny."
       }
@@ -171,8 +171,8 @@
       "meta_title": "Inspektor nagłówków bezpieczeństwa HTTP",
       "meta_description": "Oceń nagłówki bezpieczeństwa HTTP swojej strony od A+ do F. Sprawdź HSTS, CSP, X-Frame-Options i więcej.",
       "explainer": {
-        "purpose": "Inspektor nagłówków HTTP pobiera URL i ocenia jego nagłówki bezpieczeństwa (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) od A+ do F. Zobacz w sekundach, czy strona jest utwardzona przeciw XSS, clickjackingowi i atakom mixed-content.",
-        "how_it_works": "Serwer wysyła żądanie HEAD i parsuje nagłówki odpowiedzi.\nKażdy nagłówek jest oceniany według aktualnych best practice (OWASP).\nNagłówki niebezpieczeństwowe jak Server i X-Powered-By też są pokazywane.",
+        "purpose": "Inspektor nagłówków HTTP pobiera URL i ocenia jego nagłówki bezpieczeństwa (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) od A+ do F. Zobacz w kilka sekund, czy strona jest zabezpieczona przed XSS, clickjackingiem i atakami mixed-content.",
+        "how_it_works": "Serwer wysyła żądanie HEAD i parsuje nagłówki odpowiedzi.\nKażdy nagłówek jest oceniany według aktualnych best practices (OWASP).\nNagłówki niezwiązane z bezpieczeństwem, jak Server czy X-Powered-By, również są pokazywane.",
         "when_to_use": "Waliduj konfigurację nagłówków przed wejściem na produkcję.\nAudyt bezpieczeństwa własnej lub cudzej aplikacji webowej.\nZnajdź braki HSTS lub luki CSP przed pentestem.",
         "limits": "Ocenia tylko standardowe nagłówki — niestandardowe nagłówki bezpieczeństwa nie są zaliczane.\nRaporty CSP i polityki nonce-based nie są aktywnie testowane."
       }
@@ -180,32 +180,32 @@
     "tech-stack": {
       "title": "Stos technologiczny",
       "desc": "Wykryj frameworki, CMS, analytics, hosting.",
-      "meta_title": "Detektor Tech Stack — Z czego zbudowana jest ta strona?",
+      "meta_title": "Detektor stosu technologicznego — Z czego zbudowana jest ta strona?",
       "meta_description": "Wykryj frameworki, CMS, analytics, e-commerce, hosting i biblioteki z publicznych danych odpowiedzi.",
       "explainer": {
         "purpose": "Detektor tech stacku identyfikuje frameworki, CMS, analytics, e-commerce, hosting i biblioteki strony z jej publicznych danych odpowiedzi — markup HTML, nagłówki HTTP, nazwy cookies i globale JS. Popularne do badania konkurencji i kwalifikacji leadów.",
-        "how_it_works": "HTML, nagłówki i cookies są dopasowywane do 200+ znanych fingerprintów.\nWskaźniki są ważone score'em pewności.\nWiele trafień w tej samej kategorii (np. 2 analytics) jest pokazywanych.",
-        "when_to_use": "Analizuj tech stack konkurencji przed rozmową handlową.\nKwalifikacja leadów B2B (kto używa Shopify? kto jeszcze nie?).\nAudyt deprekacji: czy ta strona działa na starym jQuery?",
-        "limits": "Strony chronione botem (challenge Cloudflare) nie zwracają użytecznego HTML — puste wyniki są oczekiwane.\nSPA tylko-kliencki ujawnia stack dopiero po wykonaniu JS."
+        "how_it_works": "HTML, nagłówki i cookies są dopasowywane do 200+ znanych fingerprintów.\nWskaźniki są ważone współczynnikiem pewności.\nWiele trafień w tej samej kategorii (np. 2 narzędzia analityczne) jest pokazywanych.",
+        "when_to_use": "Analizuj tech stack konkurencji przed rozmową handlową.\nKwalifikacja leadów B2B (kto używa Shopify? kto jeszcze nie?).\nAudyt przestarzałych technologii: czy ta strona działa na starym jQuery?",
+        "limits": "Strony z ochroną przed botami (challenge Cloudflare) nie zwracają użytecznego HTML — puste wyniki są oczekiwane.\nCzysto klienckie SPA ujawniają swój stack dopiero po wykonaniu JS."
       }
     },
     "redirects": {
-      "title": "Tracer przekierowań",
-      "desc": "Śledź każdy hop, wykryj pętle i degradacje.",
-      "meta_title": "Tracer łańcucha przekierowań",
-      "meta_description": "Śledź każdy hop łańcucha przekierowań URL. Wykryj pętle, degradacje HTTPS i zbyt wiele przekierowań szkodzących SEO.",
+      "title": "Śledzenie przekierowań",
+      "desc": "Śledź każdy przeskok, wykryj pętle i obniżenia zabezpieczeń.",
+      "meta_title": "Śledzenie łańcucha przekierowań",
+      "meta_description": "Śledź każdy przeskok w łańcuchu przekierowań URL. Wykryj pętle, obniżenia HTTPS i zbyt wiele przekierowań szkodzących SEO.",
       "explainer": {
         "purpose": "Tracer przekierowań śledzi URL przez każdy hop HTTP, logując kod statusu, URL docelowy i opóźnienie. Wykrywaj pętle, degradacje HTTPS i zbyt wiele przekierowań szkodzących SEO i wydajności.",
         "how_it_works": "Serwer ręcznie podąża za każdym 3xx, aż do końcowej odpowiedzi 2xx.\nTwardy limit 20 hopów zapobiega nieskończonym pętlom.\nZmiany protokołu i hosta są wizualnie podświetlone.",
         "when_to_use": "Migracja strony: zweryfikuj, że stare URL-e przekierowują poprawnie do nowej struktury.\nAudyt SEO: Google karze łańcuchy z 4+ hopami.\nAudyt bezpieczeństwa: wykryj degradacje HTTP→HTTPS jako wektor XSS.",
-        "limits": "Podąża tylko za 3xx serwera — przekierowania JS (window.location) lub meta-refresh nie są wykrywane.\nPrzekierowania bramkowane cookie (login walls) odbijają się od ściany."
+        "limits": "Podąża tylko za 3xx serwera — przekierowania JS (window.location) lub meta-refresh nie są wykrywane.\nPrzekierowań bramkowanych przez cookie (login walls) nie da się prześledzić."
       }
     },
     "subdomains": {
       "title": "Wyszukiwarka subdomen",
       "desc": "Pasywna enumeracja przez logi CT.",
       "meta_title": "Wyszukiwarka subdomen — Certificate Transparency",
-      "meta_description": "Enumeruj subdomeny z publicznych logów Certificate Transparency. Szybko, pasywnie, bez skanowania.",
+      "meta_description": "Zbierz subdomeny z publicznych logów Certificate Transparency. Szybko, pasywnie, bez skanowania.",
       "explainer": {
         "purpose": "Wyszukiwarka subdomen enumeruje subdomeny domeny z publicznych logów Certificate Transparency (CT). Ponieważ każdy wystawiony certyfikat SSL jest logowany w CT, te logi ujawniają niemal każdą subdomenę, która kiedykolwiek istniała — całkowicie pasywnie, bez skanowania.",
         "how_it_works": "crt.sh jest odpytywany jako główne źródło CT.\nGdy crt.sh nie działa, CertSpotter (SSLMate) służy jako niezawodny backup.\nWyniki są deduplikowane i grupowane według głębokości pod apexem.",
@@ -229,9 +229,9 @@
       "title": "Certyfikat SSL",
       "desc": "Łańcuch, wygaśnięcie, szyfrowanie, wersja TLS.",
       "meta_title": "Tester certyfikatu SSL — Inspekcja TLS",
-      "meta_description": "Sprawdź certyfikaty SSL/TLS: wystawca, łańcuch, wygaśnięcie, suite szyfrowania i wersja TLS.",
+      "meta_description": "Sprawdź certyfikaty SSL/TLS: wystawca, łańcuch, wygaśnięcie, zestaw szyfrów i wersja TLS.",
       "explainer": {
-        "purpose": "Sprawdzanie certyfikatu SSL pobiera certyfikat z hosta TLS i pokazuje wystawcę, łańcuch, ważność, listę SAN, suite szyfrowania i wynegocjowaną wersję TLS. Użyj do wykrywania błędnych konfiguracji, wygasłych certyfikatów i brakujących certyfikatów pośrednich.",
+        "purpose": "Sprawdzanie certyfikatu SSL pobiera certyfikat z hosta TLS i pokazuje wystawcę, łańcuch, ważność, listę SAN, zestaw szyfrów i wynegocjowaną wersję TLS. Użyj do wykrywania błędnych konfiguracji, wygasłych certyfikatów i brakujących certyfikatów pośrednich.",
         "how_it_works": "Handshake TLS na porcie 443 (lub niestandardowym) zwraca certyfikat serwera.\nPełny łańcuch aż do CA root jest przechodzony i walidowany.\nOdciski (SHA-1/SHA-256) i typ klucza publicznego są raportowane.",
         "when_to_use": "Zweryfikuj pokrycie wildcard lub SAN przed wdrożeniem.\nProaktywnie ostrzegaj przed wygaśnięciem (zautomatyzuj monitoringiem).\nReprodukuj ostrzeżenia przeglądarki (hostname mismatch, self-signed).",
         "limits": "Działa tylko z hostami TCP na standardowych portach TLS.\nUwierzytelnianie klienta (mTLS) nie jest wykonywane."
@@ -241,12 +241,12 @@
       "title": "WHOIS / RDAP",
       "desc": "Właściciel domeny i dane rejestracyjne.",
       "meta_title": "Sprawdzanie WHOIS / RDAP",
-      "meta_description": "Nowoczesne sprawdzanie rejestracji domeny oparte na RDAP: rejestrar, status, serwery nazw, daty.",
+      "meta_description": "Nowoczesne sprawdzanie rejestracji domeny oparte na RDAP: rejestrator, status, serwery nazw, daty.",
       "explainer": {
-        "purpose": "WHOIS / RDAP ujawnia dane rejestracyjne domeny: rejestrar, status, serwery nazw, daty utworzenia i wygaśnięcia. Nowoczesne API RDAP zwraca strukturyzowany JSON zamiast starego formatu wolnego tekstu WHOIS.",
-        "how_it_works": "Zapytanie idzie do rdap.org lub serwera RDAP specyficznego dla TLD.\nPola jak status, eventy, encje są normalizowane do czytelnej formy.\nFallback do klasycznego WHOIS, gdy RDAP nie jest dostępny dla TLD.",
-        "when_to_use": "Zidentyfikuj właściciela domeny dla outreachu lub akwizycji.\nWyprzedź wygaśnięcie domeny, od której zależysz.\nZgłoś nadużyciową domenę, znajdując kontakt abuse.",
-        "limits": "Usługi prywatności ukrywają właściciela — zobaczysz tylko proxy.\nDane WHOIS nie są gwarantowane jako aktualne ani dokładne (RODO/GDPR)."
+        "purpose": "WHOIS / RDAP ujawnia dane rejestracyjne domeny: rejestrar, status, serwery nazw, daty utworzenia i wygaśnięcia. Nowoczesne API RDAP zwraca ustrukturyzowany JSON zamiast starego, tekstowego formatu WHOIS.",
+        "how_it_works": "Zapytanie idzie do rdap.org lub serwera RDAP właściwego dla danego TLD.\nPola takie jak status, zdarzenia czy encje są normalizowane do czytelnej formy.\nFallback do klasycznego WHOIS, gdy RDAP nie jest dostępny dla danego TLD.",
+        "when_to_use": "Zidentyfikuj właściciela domeny na potrzeby kontaktu lub przejęcia.\nWyprzedź wygaśnięcie domeny, od której zależysz.\nZgłoś złośliwą domenę, znajdując kontakt abuse.",
+        "limits": "Usługi prywatności ukrywają właściciela — zobaczysz tylko proxy.\nNie ma gwarancji, że dane WHOIS są aktualne ani dokładne (RODO)."
       }
     },
     "reachability": {
@@ -255,7 +255,7 @@
       "meta_title": "Test osiągalności serwera",
       "meta_description": "Testuj osiągalność HTTP, TCP i ping do dowolnego serwera, z czasem odpowiedzi.",
       "explainer": {
-        "purpose": "Test osiągalności sonduje trzy warstwy równolegle: odpowiedź HTTP, połączenie TCP i ping ICMP. Można poznać, czy serwer jest całkowicie offline, czy tylko usługa webowa jest down, czy firewall filtruje ICMP.",
+        "purpose": "Test osiągalności sonduje trzy warstwy równolegle: odpowiedź HTTP, połączenie TCP i ping ICMP. Pozwala rozpoznać, czy serwer jest całkowicie offline, czy nie działa tylko usługa webowa, czy też firewall filtruje ICMP.",
         "how_it_works": "Trzy równoległe sondy z serwera: ping, TCP connect, GET HTTP.\nOpóźnienie mierzone na warstwę.\nKrótkie kody statusu (błąd DNS, timeout, refused) są tłumaczone na polski.",
         "when_to_use": "Szybka diagnoza dostępności bez SSH do data center.\nOdróżnij „routing internetowy popsuty” od „tylko aplikacja down”.\nWykryj filtrowanie ICMP — wielu dostawców cloud blokuje pingi.",
         "limits": "Testowane z jednej lokalizacji serwera — dla globalnego widoku potrzeba wielu sond.\nBez ciągłej obserwacji; tylko zrzut chwilowy."
@@ -268,7 +268,7 @@
       "meta_description": "Zweryfikuj dowolny adres e-mail: składnia, rekordy MX, sprawdzanie dostawcy jednorazowego, opcjonalny handshake SMTP.",
       "explainer": {
         "purpose": "Weryfikator e-mail testuje, czy adres e-mail jest prawidłowy i dostarczalny — składnia, rekordy MX, dostawca jednorazowy oraz opcjonalny handshake SMTP. Zapobiega nieprawidłowym rejestracjom i odbiciom newsletterów.",
-        "how_it_works": "Składnia jest sprawdzana wg RFC 5322.\nRekordy MX domeny są resolvowane — brak oznacza, że adres jest niedoręczalny.\nDostawcy jednorazowi są dopasowywani do kuratorowanej listy; sonda SMTP potwierdza dostarczalność.",
+        "how_it_works": "Składnia jest sprawdzana wg RFC 5322.\nRekordy MX domeny są rozwiązywane — brak oznacza, że adres jest niedoręczalny.\nDostawcy jednorazowi są dopasowywani do wyselekcjonowanej listy; sonda SMTP potwierdza dostarczalność.",
         "when_to_use": "Waliduj rejestracje newslettera bezpośrednio na formularzu.\nWyczyść stare listy mailingowe przed kampanią.\nZablokuj jednorazowe adresy przy rejestracji.",
         "limits": "Sondy SMTP są coraz częściej blokowane przez serwery pocztowe.\nDomeny catch-all akceptują każdy adres — werdykt dla nich nie jest rozstrzygający."
       }
@@ -277,19 +277,19 @@
       "title": "SPF / DMARC / DKIM",
       "desc": "Oceń konfigurację uwierzytelniania poczty.",
       "meta_title": "Analizator SPF / DKIM / DMARC",
-      "meta_description": "Sprawdź rekordy uwierzytelniania poczty dla dowolnej domeny. Zobacz politykę SPF, enforcement DMARC i konfigurację DKIM z ostrzeżeniami.",
+      "meta_description": "Sprawdź rekordy uwierzytelniania poczty dla dowolnej domeny. Zobacz politykę SPF, wymuszanie DMARC i konfigurację DKIM z ostrzeżeniami.",
       "explainer": {
         "purpose": "Analizator SPF / DKIM / DMARC audytuje uwierzytelnianie poczty domeny — trzy standardy, które razem zapobiegają wysyłaniu maili przez atakujących w twoim imieniu (spoofing, phishing). Wystawia ocenę z konkretnymi sugestiami poprawy.",
         "how_it_works": "Czyta rekordy TXT: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF jest sprawdzany wobec limitu 10 lookupów; DMARC dla p= i rua=.\nSelektory DKIM są sondowane typowymi nazwami (default, google, mail).",
-        "when_to_use": "Audytuj własne uwierzytelnianie poczty przed krytyczną kampanią newsletterową.\nZweryfikuj, że enforcement DMARC (p=quarantine/reject) działa po konfiguracji.\nDiagnozuj problemy ze spoofingiem na domenach klientów.",
+        "when_to_use": "Audytuj własne uwierzytelnianie poczty przed krytyczną kampanią newsletterową.\nZweryfikuj, że egzekwowanie DMARC (p=quarantine/reject) działa po konfiguracji.\nDiagnozuj problemy ze spoofingiem na domenach klientów.",
         "limits": "Wykrywanie selektora DKIM jest heurystyczne; niestandardowe selektory mogą zostać pominięte.\nNie testuje rzeczywistych ścieżek wysyłki — oceniana jest tylko konfiguracja."
       }
     },
     "blacklist": {
-      "title": "Blacklist IP",
+      "title": "Czarna lista IP",
       "desc": "Sprawdź IP na 20+ DNSBL antyspamowych.",
-      "meta_title": "Sprawdzanie blacklist IP — 20+ DNSBL",
-      "meta_description": "Sprawdź, czy IP jest na 20+ głównych blacklistach antyspamowych (Spamhaus, Barracuda, SORBS). Natychmiastowe równoległe zapytania DNSBL.",
+      "meta_title": "Sprawdzanie czarnej listy IP — 20+ DNSBL",
+      "meta_description": "Sprawdź, czy IP jest na 20+ głównych czarnych listach antyspamowych (Spamhaus, Barracuda, SORBS). Natychmiastowe równoległe zapytania DNSBL.",
       "explainer": {
         "purpose": "Sprawdzanie blacklist IP testuje IP wobec 20+ znanych DNSBL antyspamowych (Spamhaus, Barracuda, SORBS, SpamCop, …) równolegle. Trafienia zawierają powód wpisu. Ważne dla operatorów serwerów pocztowych i forensyki IT.",
         "how_it_works": "Jeden lookup DNS na listę z odwróconym IP pod domeną DNSBL.\nWszystkie listy odpytywane równolegle z timeoutem 3 s każda.\nRozwiązane odpowiedzi często niosą kod ujawniający powód wpisu.",
@@ -313,7 +313,7 @@
       "title": "Wyciek hasła",
       "desc": "Sprawdzanie HIBP z k-anonymity — nigdy nie opuszcza przeglądarki.",
       "meta_title": "Sprawdzanie wycieku hasła — HIBP k-Anonymity",
-      "meta_description": "Sprawdź, czy twoje hasło pojawia się w znanych wyciekach. Używa API k-anonymity Have I Been Pwned — wysyłane są tylko pierwsze 5 znaków SHA-1.",
+      "meta_description": "Sprawdź, czy twoje hasło pojawia się w znanych wyciekach. Używa API k-anonymity Have I Been Pwned — wysyłane jest tylko pierwsze 5 znaków SHA-1.",
       "explainer": {
         "purpose": "Sprawdzanie wycieku hasła mówi, czy twoje hasło pojawia się w znanych wyciekach (3 mld+ wpisów). Używa API k-anonymity Have I Been Pwned — wysyłane jest tylko pierwsze 5 znaków hasha SHA-1, twoje hasło nigdy nie opuszcza przeglądarki.",
         "how_it_works": "SHA-1 hasła jest liczony w przeglądarce.\nTylko pierwsze 5 znaków hasha jest wysyłane do api.pwnedpasswords.com.\nSerwer zwraca WSZYSTKIE hashe z tym prefiksem; porównanie odbywa się po stronie klienta.",
@@ -337,10 +337,10 @@
       "title": "Cookie / RODO",
       "desc": "Flagi cookies + wykrywanie trackerów stron trzecich.",
       "meta_title": "Analizator Cookie i RODO",
-      "meta_description": "Sprawdź flagi Set-Cookie i trackery stron trzecich załadowane na dowolnej stronie. Score ryzyka RODO.",
+      "meta_description": "Sprawdź flagi Set-Cookie i trackery stron trzecich załadowane na dowolnej stronie. Ocena ryzyka RODO.",
       "explainer": {
         "purpose": "Analizator Cookie i RODO ładuje URL i listuje każdy ustawiony cookie, w tym flagi bezpieczeństwa (Secure, HttpOnly, SameSite, Max-Age) plus wykryte trackery stron trzecich. Pomaga z compliance RODO i audytami prywatności.",
-        "how_it_works": "Browser-like fetch zbiera każdy nagłówek Set-Cookie z odpowiedzi.\nDomeny stron trzecich są mapowane na kuratorowaną listę trackerów / reklam / analytics.\nBrakujące flagi bezpieczeństwa są raportowane z powodem ich znaczenia.",
+        "how_it_works": "Pobieranie w trybie zbliżonym do przeglądarki zbiera każdy nagłówek Set-Cookie z odpowiedzi.\nDomeny stron trzecich są mapowane na wyselekcjonowaną listę trackerów / reklam / analytics.\nBrakujące flagi bezpieczeństwa są raportowane wraz z powodem, dla którego mają znaczenie.",
         "when_to_use": "Audyt RODO własnej strony przed przeglądem prawnym.\nWykryj podejrzane trackery na stronach konkurencji.\nZnajdź błędną konfigurację (brak HttpOnly, SameSite=None bez Secure).",
         "limits": "Cookies ustawiane dopiero po interakcji użytkownika (banner zgody) są pomijane.\nTo nie pełna przeglądarka — złożone trackery JS mogą się prześlizgnąć."
       }
@@ -372,10 +372,10 @@
     "ipv6": {
       "title": "Gotowość IPv6",
       "desc": "Oceń pokrycie AAAA na apex/www/NS/MX.",
-      "meta_title": "Score gotowości IPv6",
+      "meta_title": "Ocena gotowości IPv6",
       "meta_description": "Oceń wdrożenie IPv6 swojej domeny na apex, www, serwerach nazw i poczcie.",
       "explainer": {
-        "purpose": "Score gotowości IPv6 ocenia, jak dobrze domena jest przygotowana na IPv6 — apex (example.com), www, serwery nazw i serwery MX są sprawdzane pod kątem rekordów AAAA. Ważne dla sieci komórkowych i compliance IPv6 z rządami / telekomami.",
+        "purpose": "Score gotowości IPv6 ocenia, jak dobrze domena jest przygotowana na IPv6 — apex (example.com), www, serwery nazw i serwery MX są sprawdzane pod kątem rekordów AAAA. Ważne dla sieci komórkowych oraz zgodności z wymogami IPv6 stawianymi przez rządy / telekomy.",
         "how_it_works": "Cztery warstwy są sprawdzane: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nKażda obecna warstwa daje 25 punktów; suma 0–100.\nBrakujące warstwy są opisane wskazówką naprawczą.",
         "when_to_use": "Udokumentuj status quo przed migracją IPv6.\nAudyty rządowe / compliance (BSI baseline, US Federal IPv6).\nUstal priorytety, którą warstwę uczynić IPv6-ready jako pierwszą.",
         "limits": "Sprawdza tylko istnienie DNS, nie rzeczywistą osiągalność IPv6.\nWildcardowe AAAA są znajdowane, ale nie zaliczane jako „prawdziwa” gotowość."
@@ -383,9 +383,9 @@
     },
     "bgp": {
       "title": "BGP / ASN",
-      "desc": "Inteligencja routingu przez RIPE Stat.",
+      "desc": "Analiza routingu przez RIPE Stat.",
       "meta_title": "Przeglądarka BGP / ASN",
-      "meta_description": "Sprawdź prefix BGP, ASN-y ogłaszające i trasę dowolnego IP. Lub sprawdź ogłaszane prefiksy ASN-a.",
+      "meta_description": "Sprawdź prefiks BGP, ASN-y ogłaszające i trasę dowolnego IP. Lub sprawdź ogłaszane prefiksy ASN-a.",
       "explainer": {
         "purpose": "Sprawdzanie BGP odpytuje globalne tablice routingu, aby pokazać, który AS ogłasza dany IP, jakie prefiksy ma AS i z jakimi sąsiadującymi AS-ami peeruje. Dane na żywo z RIPEstat — tego samego źródła, którego inżynierowie sieci używają do diagnostyki routingu.",
         "how_it_works": "Zapytania trafiają do stat.ripe.net (RIPE NCC), który ma pełen widok routingu.\nDla IP zwracany jest najbardziej szczegółowy ogłaszany prefix i origin AS.\nDla AS-a dostajesz każdy ogłaszany prefix i listę peeringów.",
@@ -396,7 +396,7 @@
     "mixed-content": {
       "title": "Treść mieszana",
       "desc": "Znajdź zasoby http:// na stronach HTTPS.",
-      "meta_title": "Skaner Mixed Content",
+      "meta_title": "Skaner treści mieszanej",
       "meta_description": "Znajdź niezabezpieczone zasoby http:// na swoich stronach HTTPS, które przeglądarki blokują lub o nich ostrzegają.",
       "explainer": {
         "purpose": "Skanowanie Mixed Content znajduje zasoby http:// osadzone na stronie HTTPS (obrazy, skrypty, iframe'y, fonty) — które przeglądarki albo wprost blokują, albo o nich ostrzegają. Powodują zepsute layouty, brakujące obrazy i ostrzeżenia bezpieczeństwa.",
@@ -412,51 +412,51 @@
       "meta_description": "Twój IP, lokalizacja, ISP, przeglądarka, OS, ekran, strefa czasowa — wszystko w jednym widoku."
     },
     "dkim": {
-      "title": "DKIM Key Fetcher",
-      "desc": "Fetch and grade the published DKIM public key for any domain + selector.",
-      "meta_title": "DKIM Key Fetcher - Public key + algorithm + warnings",
-      "meta_description": "Look up the DKIM public key any sender publishes for a domain. Reports key algorithm, bit length, hash algorithms, and warnings for weak / revoked / SHA-1-only setups.",
+      "title": "Pobieranie klucza DKIM",
+      "desc": "Pobierz i oceń opublikowany klucz publiczny DKIM dla dowolnej domeny i selektora.",
+      "meta_title": "Pobieranie klucza DKIM — klucz publiczny, algorytm, ostrzeżenia",
+      "meta_description": "Sprawdź klucz publiczny DKIM publikowany przez dowolnego nadawcę dla domeny. Pokazuje algorytm klucza, długość w bitach, algorytmy skrótu oraz ostrzeżenia o konfiguracjach słabych, unieważnionych lub opartych wyłącznie na SHA-1.",
       "explainer": {
-        "purpose": "The DKIM Key Fetcher resolves the TXT record at <selector>._domainkey.<domain>, parses it, and reports the public key + algorithm + size + flagged weaknesses. Distinct from the broader Email Authentication audit which only checks DKIM presence.",
-        "how_it_works": "Probes common selectors (google, selector1, k1, mail, default, ...) until one returns a DKIM record.\nDecodes the base64-encoded public key, derives bit length (RSA modulus / Ed25519 fixed 256).\nFlags revoked keys (empty p=), test mode (t=y), SHA-1-only declarations.",
-        "when_to_use": "Verify a freshly rotated DKIM key matches what your signer produced.\nDiagnose verification failures by inspecting key size and declared hash algorithms.\nAudit third-party mail senders for SHA-256 support and adequate key strength.",
-        "limits": "Cannot detect whether a key is actually being used to sign outbound mail - only that it is published in DNS.\nDoes not verify the private-key half (server-side only)."
+        "purpose": "Pobieracz kluczy DKIM rozwiązuje rekord TXT pod <selector>._domainkey.<domain>, parsuje go i raportuje klucz publiczny + algorytm + rozmiar + oznaczone słabości. W odróżnieniu od szerszego audytu uwierzytelniania poczty, który sprawdza jedynie obecność DKIM.",
+        "how_it_works": "Sonduje typowe selektory (google, selector1, k1, mail, default, ...), aż któryś zwróci rekord DKIM.\nDekoduje klucz publiczny zakodowany w base64, wyznacza długość w bitach (moduł RSA / Ed25519 stałe 256).\nOznacza klucze unieważnione (puste p=), tryb testowy (t=y) i deklaracje wyłącznie SHA-1.",
+        "when_to_use": "Sprawdź, czy świeżo zrotowany klucz DKIM odpowiada temu, co wygenerował twój system podpisujący.\nDiagnozuj błędy weryfikacji, analizując rozmiar klucza i zadeklarowane algorytmy skrótu.\nAudytuj zewnętrznych nadawców poczty pod kątem obsługi SHA-256 i odpowiedniej siły klucza.",
+        "limits": "Nie wykrywa, czy klucz jest faktycznie używany do podpisywania wychodzącej poczty — jedynie to, że jest opublikowany w DNS.\nNie weryfikuje prywatnej połowy klucza (tylko po stronie serwera)."
       }
     },
     "ct-logs": {
-      "title": "CT Log Search",
-      "desc": "Find every certificate issued for a domain via Certificate Transparency logs.",
-      "meta_title": "CT Log Search - Find every certificate issued for any domain",
-      "meta_description": "Search Certificate Transparency logs (crt.sh) for any domain. See issuer CA, SANs, validity window, and detect unauthorised certificates issued in your name.",
+      "title": "Wyszukiwanie w logach CT",
+      "desc": "Znajdź każdy certyfikat wystawiony dla domeny w logach Certificate Transparency.",
+      "meta_title": "Wyszukiwanie w logach CT — znajdź każdy certyfikat wystawiony dla dowolnej domeny",
+      "meta_description": "Przeszukaj logi Certificate Transparency (crt.sh) dla dowolnej domeny. Zobacz CA wystawcy, wpisy SAN, okno ważności i wykryj nieautoryzowane certyfikaty wystawione w twoim imieniu.",
       "explainer": {
-        "purpose": "CT Log Search queries the public Certificate Transparency ecosystem for every TLS certificate ever issued covering a domain. Use it to detect mis-issuance, find subdomains attackers may have stood up, and audit which CAs have signed for a brand over time.",
-        "how_it_works": "Queries crt.sh (run by Sectigo) for all CT log entries matching the domain - optionally including subdomains via a wildcard query.\nNormalises each row to issuer + SANs + dates + computed expiry, then sorts newest-first and rolls up an issuer summary.",
-        "when_to_use": "Detect a CA that issued a certificate for your domain without authorisation.\nFind subdomains an attacker registered against a brand or product name.\nAudit the history of CAs and key types deployed by a public service.",
-        "limits": "Coverage depends on crt.sh and its upstream CT logs - recent precertificates may not yet be visible.\nResults are capped at 200 entries; popular root domains may have many thousands."
+        "purpose": "Wyszukiwarka logów CT odpytuje publiczny ekosystem Certificate Transparency o każdy wystawiony kiedykolwiek certyfikat TLS obejmujący domenę. Użyj jej do wykrywania błędnie wystawionych certyfikatów, znajdowania subdomen, które mogli postawić atakujący, oraz audytu, które CA podpisywały certyfikaty dla marki na przestrzeni czasu.",
+        "how_it_works": "Odpytuje crt.sh (prowadzony przez Sectigo) o wszystkie wpisy w logach CT pasujące do domeny — opcjonalnie z subdomenami dzięki zapytaniu z wildcardem.\nNormalizuje każdy wiersz do postaci wystawca + SAN-y + daty + wyliczona data wygaśnięcia, następnie sortuje od najnowszych i zestawia podsumowanie wystawców.",
+        "when_to_use": "Wykryj CA, które wystawiło certyfikat dla twojej domeny bez autoryzacji.\nZnajdź subdomeny zarejestrowane przez atakującego pod marką lub nazwą produktu.\nZbadaj historię CA i typów kluczy stosowanych przez usługę publiczną.",
+        "limits": "Zasięg zależy od crt.sh i jego nadrzędnych logów CT — najnowsze precertyfikaty mogą jeszcze nie być widoczne.\nWyniki są ograniczone do 200 wpisów; popularne domeny główne mogą ich mieć wiele tysięcy."
       }
     },
     "doh": {
-      "title": "DoH / DoT Tester",
-      "desc": "Resolve any name across five public encrypted-DNS providers and compare answers.",
-      "meta_title": "DoH / DoT Tester - Compare encrypted DNS resolvers",
-      "meta_description": "Test DNS-over-HTTPS and DNS-over-TLS at Cloudflare, Google, Quad9, AdGuard, NextDNS in parallel. Compare answers, latencies, and port reachability.",
+      "title": "Tester DoH / DoT",
+      "desc": "Rozwiąż dowolną nazwę u pięciu publicznych dostawców szyfrowanego DNS i porównaj odpowiedzi.",
+      "meta_title": "Tester DoH / DoT — porównaj resolvery szyfrowanego DNS",
+      "meta_description": "Testuj DNS-over-HTTPS i DNS-over-TLS w Cloudflare, Google, Quad9, AdGuard, NextDNS równolegle. Porównaj odpowiedzi, opóźnienia i osiągalność portów.",
       "explainer": {
-        "purpose": "The DoH / DoT Tester sends the same query to five major encrypted-DNS providers in parallel and compares answers + latency. Useful for spotting split-horizon results, diagnosing per-provider outages, and confirming outbound 853/TCP is not blocked.",
-        "how_it_works": "For each provider it runs a DoH lookup over RFC 8484 (dns-query endpoint) and a separate TCP probe on port 853 (DoT reachability).\nAnswers are normalised + sorted; if any two providers disagree, the result is flagged as inconsistent.",
-        "when_to_use": "Verify your encrypted-DNS resolver setup works end-to-end.\nDiagnose whether a DNS hiccup is local, ISP-level, or upstream provider-side.\nDetect split-horizon DNS where you receive different answers than the public Internet does.",
-        "limits": "Only checks TCP reachability for DoT - does not run a full TLS handshake against the responder.\nAnswers are observed once; transient propagation differences may produce false \"inconsistent\" flags."
+        "purpose": "Tester DoH / DoT wysyła to samo zapytanie równolegle do pięciu głównych dostawców szyfrowanego DNS i porównuje odpowiedzi + opóźnienia. Przydatny do wykrywania wyników split-horizon, diagnozowania awarii u poszczególnych dostawców i potwierdzania, że wychodzący ruch 853/TCP nie jest blokowany.",
+        "how_it_works": "Dla każdego dostawcy wykonuje zapytanie DoH zgodne z RFC 8484 (endpoint dns-query) oraz osobną sondę TCP na porcie 853 (osiągalność DoT).\nOdpowiedzi są normalizowane + sortowane; jeśli którzykolwiek dwaj dostawcy się różnią, wynik jest oznaczany jako niespójny.",
+        "when_to_use": "Sprawdź, że konfiguracja twojego resolvera szyfrowanego DNS działa od początku do końca.\nZdiagnozuj, czy zakłócenie DNS jest lokalne, na poziomie ISP, czy po stronie nadrzędnego dostawcy.\nWykryj split-horizon DNS, gdy otrzymujesz inne odpowiedzi niż publiczny Internet.",
+        "limits": "Sprawdza tylko osiągalność TCP dla DoT — nie wykonuje pełnego handshake'u TLS wobec respondera.\nOdpowiedzi są obserwowane jednorazowo; przejściowe różnice w propagacji mogą powodować fałszywe oznaczenia „niespójny”."
       }
     },
     "websocket": {
-      "title": "WebSocket Probe",
-      "desc": "Test a WebSocket endpoint: handshake, subprotocols, ping/pong RTT.",
-      "meta_title": "WebSocket Probe - Test wss:// endpoint handshake + RTT",
-      "meta_description": "Probe a WebSocket endpoint with a real client handshake. Measures upgrade latency, captures negotiated subprotocols, runs a ping-pong RTT round trip.",
+      "title": "Sonda WebSocket",
+      "desc": "Przetestuj endpoint WebSocket: handshake, podprotokoły, RTT ping/pong.",
+      "meta_title": "Sonda WebSocket — test handshake i RTT endpointu wss://",
+      "meta_description": "Zbadaj endpoint WebSocket prawdziwym handshakiem klienta. Mierzy opóźnienie upgrade'u, przechwytuje wynegocjowane podprotokoły i wykonuje pełny cykl RTT ping-pong.",
       "explainer": {
-        "purpose": "The WebSocket Probe opens a real client WebSocket connection against the target URL, captures the handshake latency and any negotiated subprotocols, then exercises ping/pong to measure server response RTT. Reaches further than a plain TCP port check because it actually completes the HTTP-upgrade step.",
-        "how_it_works": "Uses the JDK 21 WebSocket client to open ws:// or wss://, with an SSRF guard on the target host.\nSends a client ping after the handshake and times the matching pong.\nCloses cleanly with code 1000 (Normal Closure) regardless of probe outcome.",
-        "when_to_use": "Verify a WebSocket endpoint is reachable through your edge / load balancer / WAF.\nReproduce a \"WS connection drops on first frame\" report from outside the customer network.\nDiagnose latency for real-time apps (chat, live dashboards) before users complain.",
-        "limits": "Does not send application-layer frames after the handshake - pure transport-layer probe.\nServers that refuse client-initiated pings will return no RTT (which is rendered as \"no pong\")."
+        "purpose": "Sonda WebSocket otwiera prawdziwe klienckie połączenie WebSocket z docelowym URL-em, mierzy opóźnienie handshake'u i wynegocjowane podprotokoły, a następnie wykorzystuje ping/pong do zmierzenia RTT odpowiedzi serwera. Sięga dalej niż zwykłe sprawdzenie portu TCP, bo faktycznie kończy krok HTTP-upgrade.",
+        "how_it_works": "Używa klienta WebSocket z JDK 21 do otwarcia ws:// lub wss://, z zabezpieczeniem SSRF na docelowym hoście.\nPo handshake'u wysyła klienckie ping i mierzy czas nadejścia odpowiadającego pong.\nZamyka połączenie czysto z kodem 1000 (Normal Closure) niezależnie od wyniku sondy.",
+        "when_to_use": "Sprawdź, że endpoint WebSocket jest osiągalny przez twój edge / load balancer / WAF.\nOdtwórz zgłoszenie „połączenie WS zrywa się na pierwszej ramce” spoza sieci klienta.\nDiagnozuj opóźnienia aplikacji czasu rzeczywistego (czat, dashboardy na żywo), zanim poskarżą się użytkownicy.",
+        "limits": "Nie wysyła ramek warstwy aplikacji po handshake'u — czysta sonda warstwy transportowej.\nSerwery odrzucające ping inicjowany przez klienta nie zwrócą RTT (co jest pokazywane jako „brak pong”)."
       }
     }
   },
@@ -468,7 +468,7 @@
     "copyright": "© {year} Traceronix."
   },
   "guard": {
-    "blocked_localhost": "Localhost i adresy zwrotne są niedozwolone. Użyj publicznego hosta lub adresu IP.",
+    "blocked_localhost": "Localhost i adresy pętli zwrotnej są niedozwolone. Użyj publicznego hosta lub adresu IP.",
     "blocked_private": "Prywatne adresy sieciowe (RFC 1918) nie mogą być diagnozowane przez publiczne narzędzie.",
     "blocked_link_local": "Adresy link-local nie są osiągalne z poziomu publicznego narzędzia diagnostycznego.",
     "blocked_metadata": "Endpointy metadanych chmury są zablokowane ze względów bezpieczeństwa.",
@@ -478,7 +478,7 @@
   "common": {
     "loading": "Ładowanie…",
     "error": "Coś poszło nie tak. Spróbuj jeszcze raz.",
-    "input_required": "Wypełnij to pole przed wysyłką.",
+    "input_required": "Wypełnij to pole przed wysłaniem.",
     "lookup": "Sprawdź",
     "check": "Sprawdź",
     "analyze": "Analizuj",
@@ -490,7 +490,7 @@
     "enumerate": "Enumeruj",
     "preview": "Podgląd",
     "score": "Oceń",
-    "enter_host": "Wpisz hostname lub IP",
+    "enter_host": "Wpisz nazwę hosta lub IP",
     "enter_domain": "Wpisz domenę",
     "enter_url": "Wpisz URL",
     "enter_ip": "Wpisz adres IPv4",
@@ -513,7 +513,7 @@
   },
   "not_found": {
     "code": "404",
-    "title": "Strona nie znaleziona",
+    "title": "Nie znaleziono strony",
     "desc": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
     "hint": "Sprawdź adres URL albo wróć na stronę główną.",
     "back": "Wróć na stronę główną",
@@ -524,24 +524,24 @@
   },
   "bgp": {
     "title": "BGP / ASN",
-    "subtitle": "Routing na żywo z RIPEstat.",
+    "subtitle": "Dane o routingu z RIPEstat.",
     "tab_ip": "IP",
     "tab_asn": "ASN",
     "field_ip": "IP",
     "field_prefix": "Prefix",
     "field_block": "Blok",
-    "field_announced": "Ogłoszony",
+    "field_announced": "Rozgłoszony",
     "field_country": "Kraj",
     "field_city": "Miasto",
     "field_asn": "ASN",
     "field_holder": "Posiadacz",
-    "field_announced_prefixes": "Ogłaszane prefiksy",
+    "field_announced_prefixes": "Rozgłaszane prefiksy",
     "field_neighbours": "Sąsiedzi",
-    "announcing_asns": "Ogłaszające ASN-y",
+    "announcing_asns": "Rozgłaszające ASN-y",
     "prefix_sample": "Próbka prefiksów"
   },
   "blacklist": {
-    "title": "Sprawdzanie blacklist IP",
+    "title": "Sprawdzanie czarnych list IP",
     "subtitle": "Odpytaj 20+ głównych DNSBL-i równolegle.",
     "placeholder": "Adres IPv4",
     "clean": "Czysty",
@@ -555,14 +555,14 @@
     "title": "Detektor CDN",
     "subtitle": "Identyfikuj CDN lub WAF przed dowolnym hostem.",
     "powered_by": "Napędzane przez",
-    "no_cdn": "Nie wykryto CDN-a poprzez nagłówki.",
+    "no_cdn": "Nie wykryto CDN-a na podstawie nagłówków.",
     "server_label": "serwer",
     "detection_signals": "Sygnały wykrycia"
   },
   "cookies": {
     "title": "Analizator Cookie i RODO",
     "subtitle": "Flagi cookies + wykrywanie trackerów stron trzecich.",
-    "gdpr_score": "Score ryzyka RODO",
+    "gdpr_score": "Wynik ryzyka RODO",
     "summary": "{cookies} cookies, {trackers} trackerów, {hosts} hostów stron trzecich",
     "col_name": "Nazwa",
     "col_secure": "Secure",
@@ -572,7 +572,7 @@
     "section_trackers": "Trackery stron trzecich"
   },
   "dashboard": {
-    "title": "Dashboard Moje IP",
+    "title": "Panel Moje IP",
     "subtitle": "Wszystko, co możemy wykryć o twoim połączeniu.",
     "detecting": "Wykrywanie twojego połączenia…",
     "section_connection": "Połączenie",
@@ -615,7 +615,7 @@
     "stat_unique": "Unikalne odpowiedzi",
     "stat_status": "Status",
     "propagated": "Propagowane",
-    "propagating": "Propaguje",
+    "propagating": "Propaguje się",
     "col_resolver": "Resolver",
     "col_region": "Region",
     "col_answer": "Odpowiedź",
@@ -637,18 +637,18 @@
     "subtitle": "Parsuj i oceń uwierzytelnianie poczty dla dowolnej domeny.",
     "placeholder_domain": "przyklad.pl",
     "placeholder_selector": "Selektor DKIM (opcjonalny)",
-    "score_label": "Score uwierzytelniania poczty"
+    "score_label": "Wynik uwierzytelniania poczty"
   },
   "email_verify": {
     "title": "Weryfikator e-mail",
     "subtitle": "Składnia + MX + wykrywanie jednorazowych + opcjonalna sonda SMTP.",
-    "smtp_label": "Wykonaj sondę SMTP RCPT (wolniej, może wyzwolić filtry antyspamowe)",
+    "smtp_label": "Wykonaj sondę SMTP RCPT (wolniej, może wyzwolić filtry antyspamowe na serwerze docelowym)",
     "deliverable": "Prawdopodobnie doręczalny",
     "problematic": "Problematyczny",
     "flag_syntax": "Prawidłowa składnia",
     "flag_mx": "Ma rekordy MX",
     "flag_not_disposable": "Niejednorazowy",
-    "flag_not_role": "Nie konto rolowe",
+    "flag_not_role": "Nie jest kontem funkcyjnym",
     "mx_records": "Rekordy MX",
     "no_mx": "Brak rekordów MX — domena nie może odbierać poczty.",
     "smtp_probe": "Sonda SMTP",
@@ -657,7 +657,7 @@
   },
   "headers": {
     "title": "Nagłówki bezpieczeństwa HTTP",
-    "subtitle": "Analizuj nagłówki odpowiedzi i oceń postawę bezpieczeństwa od A+ do F.",
+    "subtitle": "Analizuj nagłówki odpowiedzi i oceń poziom bezpieczeństwa od A+ do F.",
     "score": "Wynik {score}/100",
     "http_status": "HTTP {status}",
     "security_checks": "Sprawdzenia nagłówków bezpieczeństwa",
@@ -687,7 +687,7 @@
     "field_reverse_dns": "Odwrotny DNS (PTR)",
     "class_label": "Klasa",
     "multi_title": "Porównaj między dostawcami",
-    "multi_subtitle": "Ten sam IP odpytany równolegle wobec wielu API geolokalizacyjnych — rozbieżności ujawniają różnice między źródłami danych.",
+    "multi_subtitle": "Ten sam IP odpytywany równolegle w wielu API geolokalizacyjnych — rozbieżności ujawniają różnice między źródłami danych.",
     "multi_loading": "Odpytywanie dostawców równolegle…",
     "multi_summary": "{ok} z {total} źródeł powiodło się",
     "multi_cached": "z cache",
@@ -774,11 +774,11 @@
     "found": "Znaleziono {count} razy",
     "safe_note": "Ten hash hasła nie jest na liście HIBP — ale to nie gwarantuje, że hasło jest mocne.",
     "unsafe_note": "Zmień to hasło wszędzie, gdzie go używasz. Atakujący znają dokładnie to hasło.",
-    "privacy_note": "SHA-1 dzieje się w twojej przeglądarce. Tylko pierwsze 5 znaków hasha jest wysyłane do HIBP."
+    "privacy_note": "SHA-1 jest obliczane w twojej przeglądarce. Do HIBP wysyłanych jest tylko pierwszych 5 znaków hasha."
   },
   "ports": {
     "title": "Tester portów",
-    "subtitle": "Sprawdź osiągalność portu TCP, skanuj popularne porty lub przejdź zakres.",
+    "subtitle": "Sprawdź osiągalność portu TCP, skanuj popularne porty lub przeskanuj zakres.",
     "mode_single": "Pojedynczy port",
     "mode_common": "Popularne porty",
     "mode_range": "Zakres portów",
@@ -827,18 +827,18 @@
   },
   "ssl": {
     "title": "Inspektor certyfikatu SSL",
-    "subtitle": "Łańcuch TLS, wygaśnięcie, suite szyfrowania i ocena.",
+    "subtitle": "Łańcuch TLS, wygaśnięcie, zestaw szyfrów i ocena.",
     "valid": "Ważny",
     "invalid": "Nieważny / Wygasły",
     "field_tls": "TLS",
-    "field_cipher": "Szyfrowanie",
+    "field_cipher": "Szyfr",
     "field_valid_from": "Ważny od",
     "field_valid_to": "Ważny do",
     "field_issuer": "Wystawca",
     "field_expiry": "Dni do wygaśnięcia",
     "field_subject_alt": "Nazwy alternatywne (SAN)",
     "field_pubkey": "Klucz publiczny",
-    "warn_self_signed": "Certyfikat jest podpisany samodzielnie.",
+    "warn_self_signed": "Certyfikat jest samopodpisany.",
     "warn_self_signed_short": "samopodpisany",
     "grade": "Ocena",
     "chain": "Łańcuch certyfikatów"
@@ -851,7 +851,7 @@
     "query_as": "Zapytanie: {domain}",
     "filter_placeholder": "Filtruj subdomeny…",
     "filter_match_label": "dopasowanie",
-    "count": "{count} znalezionych subdomen",
+    "count": "Znaleziono {count} subdomen",
     "showing_total": "{total} wpisów",
     "showing_filtered": "{shown} z {total} wpisów",
     "degraded_title": "Log CT chwilowo niedostępny",
@@ -864,10 +864,10 @@
   },
   "tech": {
     "title": "Detektor Tech Stack",
-    "subtitle": "Wykryj frameworki, CMS, analytics i dostawcę hostingu.",
+    "subtitle": "Wykryj frameworki, CMS, analitykę i dostawcę hostingu.",
     "detected": "Wykryto {count} technologii",
     "empty_title": "Nie wykryto żadnych technologii",
-    "empty_reasons": "Strona prawdopodobnie ma ochronę bota (challenge Cloudflare, captcha) lub zwróciła minimalną stronę HTML (login wall, shell SPA). To NIE oznacza, że strona nie używa technologii — wypróbuj publiczną stronę marketingową zamiast URL-a aplikacji/logowania."
+    "empty_reasons": "Strona prawdopodobnie ma zabezpieczenia przed botami (challenge Cloudflare, captcha) lub zwróciła minimalną stronę HTML (ekran logowania, powłoka SPA). To NIE oznacza, że strona nie używa technologii — wypróbuj publiczną stronę marketingową zamiast URL-a aplikacji/logowania."
   },
   "whois": {
     "title": "WHOIS / RDAP",
@@ -886,7 +886,7 @@
   },
   "explainer": {
     "about_title": "O tym narzędziu",
-    "how_title": "Jak działa",
+    "how_title": "Jak to działa",
     "when_title": "Kiedy używać",
     "limits_title": "Ograniczenia"
   },
@@ -907,57 +907,57 @@
   },
   "dkim": {
     "placeholder_domain": "example.com",
-    "placeholder_selector": "DKIM selector (optional)",
-    "selector_hint": "Leave blank to probe common selectors: google, selector1, k1, mail, default ...",
-    "found_at_selector": "DKIM key found at selector \"{selector}\"",
-    "not_found": "No DKIM record found",
-    "tried_selectors": "Tried selectors:",
-    "revoked": "revoked",
-    "raw_record_at": "Raw record at {host}",
-    "key_algorithm": "Key algorithm",
-    "key_size": "Key size",
-    "bits": "bits",
-    "hash_algorithms": "Hash algorithms",
-    "service_type": "Service type"
+    "placeholder_selector": "selektor DKIM (opcjonalnie)",
+    "selector_hint": "Pozostaw puste, aby sprawdzić popularne selektory: google, selector1, k1, mail, default ...",
+    "found_at_selector": "Znaleziono klucz DKIM dla selektora „{selector}”",
+    "not_found": "Nie znaleziono rekordu DKIM",
+    "tried_selectors": "Sprawdzone selektory:",
+    "revoked": "unieważniony",
+    "raw_record_at": "Surowy rekord w {host}",
+    "key_algorithm": "Algorytm klucza",
+    "key_size": "Rozmiar klucza",
+    "bits": "bitów",
+    "hash_algorithms": "Algorytmy skrótu",
+    "service_type": "Typ usługi"
   },
   "ct_logs": {
     "placeholder_domain": "github.com",
-    "include_subdomains": "Include subdomains",
-    "exclude_expired": "Hide expired certificates",
-    "certificates_for": "certificates for {domain}",
-    "certificates": "Certificates",
-    "issuers": "Issuers by count",
-    "issuer": "Issuer",
-    "not_before": "Valid from",
-    "not_after": "Valid to",
-    "valid_for": "Valid for",
-    "days": "days",
-    "n_sans": "{n} SANs (click to expand)",
-    "truncated": "truncated",
-    "expires_in_n_days": "expires in {n} days",
-    "expired_n_days_ago": "expired {n} days ago"
+    "include_subdomains": "Uwzględnij subdomeny",
+    "exclude_expired": "Ukryj wygasłe certyfikaty",
+    "certificates_for": "certyfikaty dla {domain}",
+    "certificates": "Certyfikaty",
+    "issuers": "Wystawcy według liczby",
+    "issuer": "Wystawca",
+    "not_before": "Ważny od",
+    "not_after": "Ważny do",
+    "valid_for": "Ważny przez",
+    "days": "dni",
+    "n_sans": "{n} SAN (kliknij, aby rozwinąć)",
+    "truncated": "skrócono",
+    "expires_in_n_days": "wygasa za {n} dni",
+    "expired_n_days_ago": "wygasł {n} dni temu"
   },
   "doh": {
     "placeholder_domain": "cloudflare.com",
-    "answers_consistent": "All resolvers returned the same answer set",
-    "answers_diverge": "Resolvers returned {count} distinct answer sets - investigate",
+    "answers_consistent": "Wszystkie resolvery zwróciły ten sam zestaw odpowiedzi",
+    "answers_diverge": "Resolvery zwróciły {count} różnych zestawów odpowiedzi — sprawdź",
     "ok": "OK",
-    "failed": "failed",
-    "port_reachable": "port reachable",
-    "blocked": "blocked"
+    "failed": "błąd",
+    "port_reachable": "port osiągalny",
+    "blocked": "zablokowany"
   },
   "websocket": {
     "placeholder_url": "wss://echo.websocket.events",
-    "placeholder_subprotocol": "subprotocol (optional)",
-    "subprotocol_hint": "Optional Sec-WebSocket-Protocol token, e.g. \"mqtt\" or \"graphql-ws\".",
-    "handshake_ok": "Handshake succeeded",
-    "handshake_failed": "Handshake failed",
+    "placeholder_subprotocol": "podprotokół (opcjonalnie)",
+    "subprotocol_hint": "Opcjonalny token Sec-WebSocket-Protocol, np. „mqtt” lub „graphql-ws”.",
+    "handshake_ok": "Handshake udany",
+    "handshake_failed": "Handshake nieudany",
     "host": "Host",
-    "scheme": "Scheme",
-    "handshake_latency": "Handshake latency",
+    "scheme": "Schemat",
+    "handshake_latency": "Opóźnienie handshake",
     "ping_rtt": "Ping RTT",
-    "no_pong": "no pong (server did not respond)",
-    "subprotocol_negotiated": "Subprotocol",
-    "close_status": "Close status"
+    "no_pong": "brak pong (serwer nie odpowiedział)",
+    "subprotocol_negotiated": "Podprotokół",
+    "close_status": "Status zamknięcia"
   }
 }

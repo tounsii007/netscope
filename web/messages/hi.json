@@ -93,24 +93,24 @@
     "cat_security_title": "सुरक्षा",
     "cat_security_caption": "TLS, ब्लैकलिस्ट, सीक्रेट, लीक।",
     "cat_email_title": "ईमेल",
-    "cat_email_caption": "डिलिवरी और प्रमाणीकरण।",
+    "cat_email_caption": "डिलिवरेबिलिटी और प्रमाणीकरण सत्यापित करें।",
     "cat_web_title": "वेब",
     "cat_web_caption": "हेडर, स्टैक, सामग्री, मेटाडेटा।",
     "features": {
       "title": "इंजीनियरों के लिए बनाया, सबके लिए तैयार",
       "subtitle": "तेज़, निजी और सुलभ नेटवर्क टूलिंग आपके ब्राउज़र में।",
       "speed_title": "गति के लिए बनाया गया",
-      "speed_body": "एज प्रोब्स — मिलीसेकंड में जवाब।",
+      "speed_body": "एज-रूटेड जाँच मिनटों में नहीं, मिलीसेकंड में जवाब देती है।",
       "privacy_title": "पहले प्राइवेसी",
-      "privacy_body": "कोई ट्रैकिंग नहीं। आपकी क्वेरीज़ निजी रहती हैं।",
+      "privacy_body": "कोई ट्रैकिंग पिक्सेल नहीं। आपकी क्वेरीज़ कभी बेची या साझा नहीं की जातीं।",
       "global_title": "वैश्विक कवरेज",
       "global_body": "मल्टी-रीजन प्रोब्स आपके नेटवर्क की असली तस्वीर देते हैं।",
-      "api_title": "API-ready",
+      "api_title": "API के लिए तैयार",
       "api_body": "हर टूल के साथ डॉक्युमेंटेड REST एंडपॉइंट।"
     },
     "cta": {
       "eyebrow": "शुरू करने को तैयार?",
-      "title": "एक डैशबोर्ड पर सभी टूल्स।",
+      "title": "ज़रूरत के हर टूल को एक डैशबोर्ड पर पिन करें।",
       "subtitle": "फेवरिट सेव करें, अपटाइम अलर्ट पाएँ, तुरंत शेयर करें।",
       "primary": "डैशबोर्ड खोलें",
       "secondary": "स्थिति देखें"
@@ -123,7 +123,7 @@
       "meta_title": "पोर्ट चेकर — ऑनलाइन TCP पोर्ट स्कैन करें",
       "meta_description": "जाँचें कि किसी सर्वर पर कोई पोर्ट खुला है या नहीं। एकल पोर्ट, रेंज या सामान्य पोर्ट को विलंबता और सेवा पहचान के साथ स्कैन करें।",
       "explainer": {
-        "purpose": "पोर्ट चेकर जाँचता है कि क्या किसी होस्ट पर TCP पोर्ट सार्वजनिक इंटरनेट से पहुँच योग्य है। फ़ायरवॉल नियमों, क्लाउड सुरक्षा समूहों, NAT के पीछे की स्थानीय सेवाओं और प्रदाता रूटिंग को सत्यापित करने के लिए उपयोग करें — आपकी मशीन पर SSH या nmap की आवश्यकता नहीं।",
+        "purpose": "पोर्ट चेकर जाँचता है कि किसी दूरस्थ होस्ट का TCP पोर्ट सार्वजनिक इंटरनेट से पहुँच योग्य है या नहीं। फ़ायरवॉल नियमों, क्लाउड सुरक्षा समूहों, NAT के पीछे की स्थानीय सेवाओं और प्रदाता रूटिंग को सत्यापित करने के लिए इसका उपयोग करें — आपकी मशीन पर SSH या nmap की आवश्यकता नहीं।",
         "how_it_works": "सर्वर लक्ष्य से TCP कनेक्शन खोलता है और open / closed / timeout रिपोर्ट करता है।\nलेटेंसी मिलीसेकंड में मापी जाती है।\nसामान्य पोर्ट (22, 80, 443, …) सेवा संकेत के साथ चिह्नित होते हैं।",
         "when_to_use": "नया सर्वर प्रोविजन करने के बाद फ़ायरवॉल नियम सत्यापित करें।\nग्राहक की “कनेक्ट नहीं हो रहा” रिपोर्ट पुन: उत्पन्न करें।\nबाहर से जाँचें कि कोई सेवा सार्वजनिक रूप से उजागर है या नहीं।",
         "limits": "केवल TCP — UDP सेवाओं (DNS, NTP, WireGuard) की जाँच नहीं की जा सकती।\nबड़े पोर्ट-रेंज स्कैन नहीं (कानूनी रूप से जोखिम भरा)।"
@@ -135,7 +135,7 @@
       "meta_title": "IP लुकअप — जियोलोकेशन, ASN, VPN/प्रॉक्सी पहचान",
       "meta_description": "किसी भी IP को देखें: देश, शहर, ISP, ASN, समय क्षेत्र। VPN, प्रॉक्सी, TOR, होस्टिंग का पता लगाएं।",
       "explainer": {
-        "purpose": "IP लुकअप किसी भी सार्वजनिक IPv4 या IPv6 पते के लिए जियोलोकेशन, नेटवर्क और थ्रेट जानकारी को एकत्र करता है। यह देश, शहर, समय क्षेत्र, ISP, ASN और यह बताता है कि IP VPN, प्रॉक्सी, TOR एग्जिट या होस्टिंग प्रदाता का है या नहीं।",
+        "purpose": "IP लुकअप किसी भी सार्वजनिक IPv4 या IPv6 पते के लिए जियोलोकेशन, नेटवर्क और थ्रेट जानकारी एकत्र करता है। यह देश, शहर, समय क्षेत्र, ISP और ASN बताता है, साथ ही यह भी कि IP किसी VPN, प्रॉक्सी, TOR एग्जिट या होस्टिंग प्रदाता का है या नहीं।",
         "how_it_works": "कई जियोलोकेशन API समानांतर में पूछे जाते हैं; अंतर दिखाए जाते हैं।\nAS नंबर और होस्टिंग पहचान BGP रूटिंग डेटा से आती है।\nTOR एग्जिट आधिकारिक सूची से मिलाए जाते हैं; VPN/प्रॉक्सी ह्यूरिस्टिक है।",
         "when_to_use": "संदिग्ध लॉगिन या साइन-अप प्रयासों को संदर्भ दें।\nग्राहक का स्थान मोटे तौर पर सत्यापित करें।\nदुर्व्यवहार ट्रैफ़िक को प्रॉक्सी पूल या होस्टिंग IP पर वापस ट्रेस करें।",
         "limits": "शहर-स्तर की सटीकता अस्पष्ट होती है।\nमोबाइल नेटवर्क और CGNAT वास्तविक स्थान छिपाते हैं।"
@@ -159,20 +159,20 @@
       "meta_title": "DNS प्रसार चेकर — 15 वैश्विक रिज़ॉल्वर",
       "meta_description": "दुनिया भर के 15+ सार्वजनिक रिज़ॉल्वर में DNS प्रसार जाँचें। देखें कि आपका A, AAAA, MX या TXT बदलाव हर जगह सक्रिय है या नहीं।",
       "explainer": {
-        "purpose": "DNS प्रसार जाँच एक ही रिकॉर्ड प्रकार के लिए दुनिया भर के 15+ सार्वजनिक DNS रिज़ॉल्वर से समानांतर पूछताछ करती है और उत्तरों की तुलना करती है।",
+        "purpose": "DNS प्रसार जाँच एक ही रिकॉर्ड प्रकार के लिए दुनिया भर के 15+ सार्वजनिक DNS रिज़ॉल्वर से समानांतर पूछताछ करती है और उत्तरों की तुलना करती है। इससे देखें कि आपका DNS परिवर्तन इंटरनेट के हर कोने तक पहुँचा है या केवल कुछ ही क्षेत्रों तक।",
         "how_it_works": "Cloudflare, Google, Quad9, OpenDNS, Yandex आदि को समानांतर अनुरोध।\nप्रत्येक उत्तर लेटेंसी के साथ सूचीबद्ध।\nभिन्न उत्तर रंग से हाइलाइट।",
         "when_to_use": "DNS परिवर्तन के बाद वैश्विक प्रसार सत्यापित करें।\nGeo-DNS / Anycast कॉन्फ़िगरेशन सत्यापित करें।\nरिज़ॉल्वर-स्तर DNS हाइजैकिंग का पता लगाएं।",
         "limits": "रिज़ॉल्वर आक्रामक रूप से कैश करते हैं — उच्च TTL में देरी।\nकेवल सार्वजनिक रिज़ॉल्वर।"
       }
     },
     "http-headers": {
-      "title": "HTTP सुरक्षा हेडर",
+      "title": "HTTP हेडर",
       "desc": "सुरक्षा हेडर को A+ से F तक ग्रेड करें।",
       "meta_title": "HTTP सुरक्षा हेडर इंस्पेक्टर",
       "meta_description": "अपनी साइट के HTTP सुरक्षा हेडर को A+ से F तक ग्रेड करें। HSTS, CSP, X-Frame-Options और अधिक जाँचें।",
       "explainer": {
         "purpose": "HTTP हेडर इंस्पेक्टर एक URL लाता है और इसके सुरक्षा हेडर (HSTS, CSP, X-Frame-Options आदि) को A+ से F तक ग्रेड करता है। सेकंडों में देखें कि साइट XSS, क्लिकजैकिंग और मिक्स्ड-कंटेंट हमलों के विरुद्ध सुरक्षित है या नहीं।",
-        "how_it_works": "सर्वर HEAD अनुरोध भेजता है और प्रतिक्रिया हेडर पार्स करता है।\nप्रत्येक हेडर वर्तमान सर्वोत्तम अभ्यास (OWASP) के विरुद्ध मूल्यांकन किया जाता है।\nServer और X-Powered-By जैसे गैर-सुरक्षा हेडर भी दिखाए जाते हैं।",
+        "how_it_works": "सर्वर HEAD अनुरोध भेजता है और प्रतिक्रिया हेडर पार्स करता है।\nप्रत्येक हेडर का मूल्यांकन वर्तमान सर्वोत्तम प्रथाओं (OWASP) के आधार पर किया जाता है।\nServer और X-Powered-By जैसे गैर-सुरक्षा हेडर भी दिखाए जाते हैं।",
         "when_to_use": "लाइव होने से पहले हेडर कॉन्फ़िगरेशन सत्यापित करें।\nअपने या तीसरे पक्ष के वेब ऐप का सुरक्षा ऑडिट करें।\nपेंटेस्ट से पहले लापता HSTS या CSP अंतराल खोजें।",
         "limits": "केवल मानक हेडर का मूल्यांकन — कस्टम सुरक्षा हेडर को क्रेडिट नहीं।\nCSP रिपोर्ट और nonce-आधारित नीतियाँ सक्रिय रूप से परीक्षण नहीं की जातीं।"
       }
@@ -183,9 +183,9 @@
       "meta_title": "टेक स्टैक डिटेक्टर — यह साइट किससे बनी है?",
       "meta_description": "सार्वजनिक प्रतिक्रिया डेटा से फ्रेमवर्क, CMS, एनालिटिक्स, ईकॉमर्स, होस्टिंग और लाइब्रेरी का पता लगाएं।",
       "explainer": {
-        "purpose": "टेक स्टैक डिटेक्टर साइट की सार्वजनिक प्रतिक्रिया डेटा (HTML मार्कअप, HTTP हेडर, कुकी नाम, JS globals) से फ्रेमवर्क, CMS, analytics, ecommerce, hosting और लाइब्रेरी पहचानता है।",
+        "purpose": "टेक स्टैक डिटेक्टर साइट के सार्वजनिक प्रतिक्रिया डेटा (HTML मार्कअप, HTTP हेडर, कुकी नाम, JS globals) से फ्रेमवर्क, CMS, analytics, ecommerce, hosting और लाइब्रेरी पहचानता है। प्रतियोगी शोध और लीड योग्यता के लिए लोकप्रिय।",
         "how_it_works": "HTML, हेडर और कुकीज़ 200+ ज्ञात फ़िंगरप्रिंट से मिलाए जाते हैं।\nसंकेत confidence स्कोर के साथ भारित होते हैं।\nएक ही श्रेणी में कई हिट दिखाए जाते हैं।",
-        "when_to_use": "प्रतियोगी की टेक स्टैक का विश्लेषण।\nB2B lead qualification।\nDeprecation ऑडिट।",
+        "when_to_use": "प्रतियोगी को पिच करने से पहले उसके टेक स्टैक का विश्लेषण करें।\nB2B लीड योग्यता (कौन Shopify उपयोग करता है? कौन अभी तक नहीं?)।\nडिप्रिकेशन ऑडिट: क्या यह साइट कोई पुरानी jQuery चला रही है?",
         "limits": "बॉट-संरक्षित साइटें उपयोगी HTML नहीं देतीं।\nक्लाइंट-only SPA अपनी स्टैक JS निष्पादन के बाद ही प्रकट करते हैं।"
       }
     },
@@ -205,7 +205,7 @@
       "title": "सबडोमेन फाइंडर",
       "desc": "CT लॉग के माध्यम से निष्क्रिय गणना।",
       "meta_title": "सबडोमेन फाइंडर — Certificate Transparency",
-      "meta_description": "सार्वजनिक Certificate Transparency लॉग से सबडोमेन गिनें। तेज़, निष्क्रिय, कोई स्कैनिंग नहीं।",
+      "meta_description": "सार्वजनिक Certificate Transparency लॉग से सबडोमेन खोजें। तेज़, निष्क्रिय, कोई स्कैनिंग नहीं।",
       "explainer": {
         "purpose": "सबडोमेन फाइंडर सार्वजनिक Certificate Transparency (CT) लॉग से डोमेन के सबडोमेन गिनता है। चूंकि प्रत्येक जारी किया गया SSL प्रमाणपत्र CT में लॉग होता है, ये लॉग लगभग हर सबडोमेन प्रकट करते हैं — बिना स्कैनिंग के।",
         "how_it_works": "प्राथमिक CT-लॉग स्रोत के रूप में crt.sh पूछा जाता है।\nजब crt.sh विफल हो, CertSpotter (SSLMate) बैकअप के रूप में काम करता है।\nपरिणाम डुप्लिकेट हटाए जाते हैं और गहराई के अनुसार समूहीकृत होते हैं।",
@@ -226,7 +226,7 @@
       }
     },
     "ssl-check": {
-      "title": "SSL सर्टिफिकेट",
+      "title": "SSL प्रमाणपत्र",
       "desc": "चेन, समाप्ति, सिफर, TLS संस्करण।",
       "meta_title": "SSL प्रमाणपत्र चेकर — TLS निरीक्षण",
       "meta_description": "SSL/TLS प्रमाणपत्र देखें: जारीकर्ता, श्रृंखला, समाप्ति, सिफर सूट और TLS संस्करण।",
@@ -250,7 +250,7 @@
       }
     },
     "reachability": {
-      "title": "पहुंचनीयता",
+      "title": "पहुँच",
       "desc": "HTTP, TCP, पिंग और वैश्विक स्थिति।",
       "meta_title": "सर्वर पहुँच परीक्षण",
       "meta_description": "किसी भी सर्वर तक HTTP, TCP और ping पहुँच का परीक्षण, प्रतिक्रिया समय के साथ।",
@@ -279,7 +279,7 @@
       "meta_title": "SPF / DKIM / DMARC विश्लेषक",
       "meta_description": "किसी भी डोमेन के लिए ईमेल प्रमाणीकरण रिकॉर्ड जाँचें। SPF नीति, DMARC प्रवर्तन और DKIM सेटअप चेतावनियों के साथ देखें।",
       "explainer": {
-        "purpose": "SPF / DKIM / DMARC विश्लेषक डोमेन के ईमेल प्रमाणीकरण का ऑडिट करता है — तीन मानक जो मिलकर हमलावरों को आपके नाम पर मेल भेजने से रोकते हैं।",
+        "purpose": "SPF / DKIM / DMARC विश्लेषक डोमेन के ईमेल प्रमाणीकरण का ऑडिट करता है — तीन मानक जो मिलकर हमलावरों को आपके नाम पर मेल भेजने (स्पूफ़िंग, फ़िशिंग) से रोकते हैं। यह ठोस सुधार सुझावों के साथ एक ग्रेड देता है।",
         "how_it_works": "TXT रिकॉर्ड पढ़े जाते हैं: v=spf1, _dmarc, default._domainkey।\nSPF 10-लुकअप सीमा के विरुद्ध जाँचा जाता है।\nDKIM सेलेक्टर सामान्य नामों से खोजे जाते हैं।",
         "when_to_use": "महत्वपूर्ण न्यूज़लेटर से पहले मेल प्रमाणीकरण ऑडिट।\nसेटअप के बाद DMARC प्रवर्तन सत्यापित करें।\nग्राहक डोमेन की स्पूफ़िंग समस्याओं का निदान।",
         "limits": "DKIM सेलेक्टर पहचान heuristic है।\nवास्तविक भेजने का परीक्षण नहीं — केवल कॉन्फ़िग।"
@@ -291,7 +291,7 @@
       "meta_title": "IP ब्लैकलिस्ट जाँच — 20+ DNSBL",
       "meta_description": "जाँचें कि कोई IP 20+ प्रमुख स्पैम ब्लैकलिस्ट (Spamhaus, Barracuda, SORBS) पर है या नहीं। तत्काल, समानांतर DNSBL प्रश्न।",
       "explainer": {
-        "purpose": "IP ब्लैकलिस्ट जाँच एक IP को 20+ प्रसिद्ध स्पैम DNSBL (Spamhaus, Barracuda, SORBS, SpamCop) के विरुद्ध समानांतर परीक्षण करती है। हिट के साथ कारण दिखाए जाते हैं।",
+        "purpose": "IP ब्लैकलिस्ट जाँच एक IP को 20+ प्रसिद्ध स्पैम DNSBL (Spamhaus, Barracuda, SORBS, SpamCop, …) के विरुद्ध समानांतर परीक्षण करती है। हिट के साथ लिस्टिंग का कारण दिखाया जाता है। मेल-सर्वर ऑपरेटरों और IT फ़ोरेंसिक के लिए महत्वपूर्ण।",
         "how_it_works": "प्रत्येक सूची के लिए reversed-IP का DNS लुकअप।\nसभी सूचियाँ समानांतर में, 3 s टाइमआउट के साथ।\nहल किए गए उत्तरों में कारण कोड शामिल होता है।",
         "when_to_use": "यदि आपकी मेल स्पैम के रूप में अस्वीकृत हो रही हो।\nISP/क्लाउड प्रदाता पर IP बदलने के बाद।\nलॉग की संदिग्ध IPs को Spamhaus से जाँचें।",
         "limits": "'साफ' IP गारंटी नहीं — कुछ सूचियाँ निजी हैं।\nलिस्टिंग कैश के कारण विलंबित दिख सकती है।"
@@ -301,7 +301,7 @@
       "title": "JWT डिकोडर",
       "desc": "केवल क्लाइंट-साइड JWT क्लेम देखें।",
       "meta_title": "JWT डिकोडर — JSON Web Tokens की जाँच करें",
-      "meta_description": "JWT पेस्ट करें ताकि हेडर और पेलोड को डिकोड करें, क्लेम जाँचें और समाप्ति सत्यापित करें — पूरी तरह से आपके ब्राउज़र में, सर्वर पर कुछ नहीं भेजा जाता।",
+      "meta_description": "हेडर और पेलोड डिकोड करने, क्लेम जाँचने और समाप्ति सत्यापित करने के लिए JWT पेस्ट करें — पूरी तरह आपके ब्राउज़र में, सर्वर पर कुछ नहीं भेजा जाता।",
       "explainer": {
         "purpose": "JWT डिकोडर JSON Web Tokens (हेडर + पेलोड) को डिकोड करता है और claims को पठनीय रूप में दिखाता है। पूरी तरह ब्राउज़र में चलता है — टोकन कहीं नहीं भेजा जाता।",
         "how_it_works": "टोकन को दो डॉट पर तीन base64url भागों में बाँटा जाता है।\nहेडर और पेलोड क्लाइंट-साइड डिकोड होते हैं।\nसमाप्ति (exp) वर्तमान समय से तुलना की जाती है।",
@@ -310,7 +310,7 @@
       }
     },
     "password-leak": {
-      "title": "पासवर्ड लीक जांच",
+      "title": "पासवर्ड लीक",
       "desc": "k-अनामिता के साथ HIBP जांच — ब्राउज़र नहीं छोड़ता।",
       "meta_title": "पासवर्ड लीक जाँच — HIBP k-Anonymity",
       "meta_description": "जाँचें कि क्या आपका पासवर्ड ज्ञात डेटा उल्लंघनों में दिखाई देता है। Have I Been Pwned के k-anonymity API का उपयोग करता है — केवल पहले 5 SHA-1 अक्षर भेजे जाते हैं।",
@@ -351,14 +351,14 @@
       "meta_title": "Open Graph और मेटा पूर्वावलोकन",
       "meta_description": "देखें कि आपकी URL Twitter, Facebook, LinkedIn, Slack पर साझा करने पर कैसी दिखती है।",
       "explainer": {
-        "purpose": "OpenGraph / मेटा पूर्वावलोकन दिखाता है कि आपका URL Twitter/X, Facebook, LinkedIn, Slack, Discord पर साझा करने पर कैसा दिखेगा।",
+        "purpose": "OpenGraph / मेटा पूर्वावलोकन दिखाता है कि आपका URL Twitter/X, Facebook, LinkedIn, Slack और Discord पर साझा करने पर कैसा दिखेगा। पोस्ट करने से पहले OG टैग डीबग करने के लिए उपयोगी।",
         "how_it_works": "सर्वर HTML लाता है और सभी og: / twitter: मेटा टैग पार्स करता है।\nलापता आवश्यक टैग (og:title, og:image, og:description) रिपोर्ट किए जाते हैं।\nकई प्लेटफ़ॉर्म के लिए पूर्वावलोकन कार्ड सिमुलेट किए जाते हैं।",
         "when_to_use": "महत्वपूर्ण पोस्ट प्रकाशित करने से पहले पूर्वावलोकन परीक्षण।\nTwitter/Facebook कार्ड न दिखने के कारणों का पता लगाएं।\nपूरी साइट के OG टैग की संगति जाँचें।",
         "limits": "केवल सर्वर-रेंडर्ड टैग।\nप्लेटफ़ॉर्म कैश करते हैं — पुन: स्क्रैप आवश्यक हो सकता है।"
       }
     },
     "robots": {
-      "title": "रोबोट और साइटमैप",
+      "title": "Robots और साइटमैप",
       "desc": "robots.txt पार्स करें और sitemap वैलिडेट करें।",
       "meta_title": "Robots.txt और साइटमैप वैलिडेटर",
       "meta_description": "किसी भी होस्ट के लिए robots.txt नियमों और साइटमैप XML को पार्स और सत्यापित करें।",
@@ -372,12 +372,12 @@
     "ipv6": {
       "title": "IPv6 तैयारी",
       "desc": "apex/www/NS/MX पर AAAA कवरेज ग्रेड करें।",
-      "meta_title": "IPv6 तत्परता स्कोर",
-      "meta_description": "अपने डोमेन की IPv6 परिनियोजन को apex, www, नेमसर्वर और मेल पर ग्रेड करें।",
+      "meta_title": "IPv6 तैयारी स्कोर",
+      "meta_description": "अपने डोमेन के IPv6 परिनियोजन को apex, www, नेमसर्वर और मेल पर ग्रेड करें।",
       "explainer": {
         "purpose": "IPv6 तैयारी स्कोर मूल्यांकन करता है कि कोई डोमेन IPv6 के लिए कितना तैयार है — apex, www, नेमसर्वर और MX सर्वर सभी AAAA रिकॉर्ड के लिए जाँचे जाते हैं।",
         "how_it_works": "चार परतें: apex AAAA, www AAAA, NS AAAA, MX AAAA।\nप्रत्येक उपस्थित परत 25 अंक देती है; कुल 0–100।\nअनुपस्थित परतों के लिए सुधार संकेत।",
-        "when_to_use": "IPv6 माइग्रेशन से पहले स्थिति का दस्तावेज़ीकरण।\nसरकारी / अनुपालन ऑडिट।\nप्राथमिकता तय करें।",
+        "when_to_use": "IPv6 माइग्रेशन से पहले स्थिति का दस्तावेज़ीकरण करें।\nसरकारी / अनुपालन ऑडिट (BSI baseline, US Federal IPv6)।\nपहले किस परत को IPv6-तैयार करना है, यह प्राथमिकता तय करें।",
         "limits": "केवल DNS अस्तित्व जाँचता है, वास्तविक पहुँच नहीं।\nWildcard AAAA को 'वास्तविक' तैयारी नहीं माना जाता।"
       }
     },
@@ -396,7 +396,7 @@
     "mixed-content": {
       "title": "मिश्रित सामग्री",
       "desc": "HTTPS पृष्ठों पर http:// संसाधन खोजें।",
-      "meta_title": "मिक्स्ड कंटेंट स्कैनर",
+      "meta_title": "मिश्रित सामग्री स्कैनर",
       "meta_description": "अपने HTTPS पृष्ठों पर असुरक्षित http:// संसाधन खोजें जिन्हें ब्राउज़र ब्लॉक या चेतावनी देते हैं।",
       "explainer": {
         "purpose": "Mixed Content स्कैन HTTPS पेज पर एम्बेडेड http:// संसाधन (छवियाँ, स्क्रिप्ट, iframe, फ़ॉन्ट) ढूँढता है — जिन्हें ब्राउज़र अवरुद्ध करते हैं या चेतावनी देते हैं।",
@@ -412,51 +412,51 @@
       "meta_description": "आपकी IP, स्थान, ISP, ब्राउज़र, OS, स्क्रीन, समय क्षेत्र — सब एक ही दृश्य में।"
     },
     "dkim": {
-      "title": "DKIM Key Fetcher",
-      "desc": "Fetch and grade the published DKIM public key for any domain + selector.",
-      "meta_title": "DKIM Key Fetcher - Public key + algorithm + warnings",
-      "meta_description": "Look up the DKIM public key any sender publishes for a domain. Reports key algorithm, bit length, hash algorithms, and warnings for weak / revoked / SHA-1-only setups.",
+      "title": "DKIM कुंजी फ़ेचर",
+      "desc": "किसी भी डोमेन + सेलेक्टर के लिए प्रकाशित DKIM सार्वजनिक कुंजी प्राप्त करें और ग्रेड करें।",
+      "meta_title": "DKIM कुंजी फ़ेचर — सार्वजनिक कुंजी + एल्गोरिदम + चेतावनियाँ",
+      "meta_description": "किसी डोमेन के लिए किसी भी प्रेषक द्वारा प्रकाशित DKIM सार्वजनिक कुंजी देखें। कुंजी एल्गोरिदम, बिट लंबाई, हैश एल्गोरिदम और कमज़ोर / निरस्त / केवल-SHA-1 सेटअप के लिए चेतावनियाँ रिपोर्ट करता है।",
       "explainer": {
-        "purpose": "The DKIM Key Fetcher resolves the TXT record at <selector>._domainkey.<domain>, parses it, and reports the public key + algorithm + size + flagged weaknesses. Distinct from the broader Email Authentication audit which only checks DKIM presence.",
-        "how_it_works": "Probes common selectors (google, selector1, k1, mail, default, ...) until one returns a DKIM record.\nDecodes the base64-encoded public key, derives bit length (RSA modulus / Ed25519 fixed 256).\nFlags revoked keys (empty p=), test mode (t=y), SHA-1-only declarations.",
-        "when_to_use": "Verify a freshly rotated DKIM key matches what your signer produced.\nDiagnose verification failures by inspecting key size and declared hash algorithms.\nAudit third-party mail senders for SHA-256 support and adequate key strength.",
-        "limits": "Cannot detect whether a key is actually being used to sign outbound mail - only that it is published in DNS.\nDoes not verify the private-key half (server-side only)."
+        "purpose": "DKIM Key Fetcher <selector>._domainkey.<domain> पर मौजूद TXT रिकॉर्ड को रिज़ॉल्व करता है, उसे पार्स करता है, और सार्वजनिक कुंजी + एल्गोरिदम + आकार + चिह्नित कमज़ोरियाँ बताता है। यह व्यापक Email Authentication ऑडिट से अलग है, जो केवल DKIM की मौजूदगी जाँचता है।",
+        "how_it_works": "सामान्य सेलेक्टर (google, selector1, k1, mail, default, ...) को तब तक जाँचता है जब तक कोई DKIM रिकॉर्ड न लौटाए।\nbase64-एन्कोडेड सार्वजनिक कुंजी को डिकोड करता है और बिट लंबाई निकालता है (RSA modulus / Ed25519 निश्चित 256)।\nरद्द की गई कुंजियाँ (खाली p=), टेस्ट मोड (t=y) और केवल-SHA-1 घोषणाएँ चिह्नित करता है।",
+        "when_to_use": "हाल ही में रोटेट की गई DKIM कुंजी आपके साइनर द्वारा बनाई गई कुंजी से मेल खाती है या नहीं, यह सत्यापित करें।\nकुंजी आकार और घोषित हैश एल्गोरिदम की जाँच कर सत्यापन विफलताओं का निदान करें।\nतृतीय-पक्ष मेल प्रेषकों में SHA-256 समर्थन और पर्याप्त कुंजी क्षमता का ऑडिट करें।",
+        "limits": "यह पता नहीं लगा सकता कि कुंजी वास्तव में आउटबाउंड मेल पर हस्ताक्षर करने के लिए उपयोग हो रही है या नहीं — केवल यह कि वह DNS में प्रकाशित है।\nनिजी-कुंजी वाले हिस्से को सत्यापित नहीं करता (केवल सर्वर-साइड)।"
       }
     },
     "ct-logs": {
-      "title": "CT Log Search",
-      "desc": "Find every certificate issued for a domain via Certificate Transparency logs.",
-      "meta_title": "CT Log Search - Find every certificate issued for any domain",
-      "meta_description": "Search Certificate Transparency logs (crt.sh) for any domain. See issuer CA, SANs, validity window, and detect unauthorised certificates issued in your name.",
+      "title": "CT लॉग खोज",
+      "desc": "Certificate Transparency लॉग के माध्यम से किसी डोमेन के लिए जारी हर प्रमाणपत्र खोजें।",
+      "meta_title": "CT लॉग खोज — किसी भी डोमेन के लिए जारी हर प्रमाणपत्र खोजें",
+      "meta_description": "किसी भी डोमेन के लिए Certificate Transparency लॉग (crt.sh) खोजें। जारीकर्ता CA, SAN, वैधता अवधि देखें, और आपके नाम पर जारी अनधिकृत प्रमाणपत्रों का पता लगाएं।",
       "explainer": {
-        "purpose": "CT Log Search queries the public Certificate Transparency ecosystem for every TLS certificate ever issued covering a domain. Use it to detect mis-issuance, find subdomains attackers may have stood up, and audit which CAs have signed for a brand over time.",
-        "how_it_works": "Queries crt.sh (run by Sectigo) for all CT log entries matching the domain - optionally including subdomains via a wildcard query.\nNormalises each row to issuer + SANs + dates + computed expiry, then sorts newest-first and rolls up an issuer summary.",
-        "when_to_use": "Detect a CA that issued a certificate for your domain without authorisation.\nFind subdomains an attacker registered against a brand or product name.\nAudit the history of CAs and key types deployed by a public service.",
-        "limits": "Coverage depends on crt.sh and its upstream CT logs - recent precertificates may not yet be visible.\nResults are capped at 200 entries; popular root domains may have many thousands."
+        "purpose": "CT Log Search किसी डोमेन को कवर करने वाले, अब तक जारी हर TLS प्रमाणपत्र के लिए सार्वजनिक Certificate Transparency ईकोसिस्टम से पूछताछ करता है। इसका उपयोग ग़लत-जारी (mis-issuance) का पता लगाने, हमलावरों द्वारा बनाए गए सबडोमेन खोजने, और समय के साथ किसी ब्रांड के लिए किन CA ने हस्ताक्षर किए, इसका ऑडिट करने के लिए करें।",
+        "how_it_works": "डोमेन से मेल खाने वाली सभी CT लॉग प्रविष्टियों के लिए crt.sh (Sectigo द्वारा संचालित) से पूछताछ करता है — वैकल्पिक रूप से वाइल्डकार्ड क्वेरी के ज़रिए सबडोमेन भी शामिल कर सकता है।\nप्रत्येक पंक्ति को जारीकर्ता + SAN + तिथियाँ + परिकलित समाप्ति के रूप में सामान्यीकृत करता है, फिर नवीनतम-पहले क्रम में लगाता है और जारीकर्ता का सारांश तैयार करता है।",
+        "when_to_use": "ऐसे CA का पता लगाएं जिसने बिना अनुमति आपके डोमेन के लिए प्रमाणपत्र जारी किया।\nकिसी ब्रांड या उत्पाद नाम के विरुद्ध हमलावर द्वारा पंजीकृत सबडोमेन खोजें।\nकिसी सार्वजनिक सेवा द्वारा तैनात CA और कुंजी प्रकारों के इतिहास का ऑडिट करें।",
+        "limits": "कवरेज crt.sh और उसके अपस्ट्रीम CT लॉग पर निर्भर करता है — हाल के प्रीसर्टिफ़िकेट अभी दिखाई न दें।\nपरिणाम 200 प्रविष्टियों तक सीमित हैं; लोकप्रिय रूट डोमेन में कई हज़ार हो सकते हैं।"
       }
     },
     "doh": {
-      "title": "DoH / DoT Tester",
-      "desc": "Resolve any name across five public encrypted-DNS providers and compare answers.",
-      "meta_title": "DoH / DoT Tester - Compare encrypted DNS resolvers",
-      "meta_description": "Test DNS-over-HTTPS and DNS-over-TLS at Cloudflare, Google, Quad9, AdGuard, NextDNS in parallel. Compare answers, latencies, and port reachability.",
+      "title": "DoH / DoT टेस्टर",
+      "desc": "पाँच सार्वजनिक एन्क्रिप्टेड-DNS प्रदाताओं पर किसी भी नाम को रिज़ॉल्व करें और उत्तरों की तुलना करें।",
+      "meta_title": "DoH / DoT टेस्टर — एन्क्रिप्टेड DNS रिज़ॉल्वर की तुलना करें",
+      "meta_description": "Cloudflare, Google, Quad9, AdGuard, NextDNS पर DNS-over-HTTPS और DNS-over-TLS का समानांतर में परीक्षण करें। उत्तरों, विलंबता और पोर्ट पहुँच की तुलना करें।",
       "explainer": {
-        "purpose": "The DoH / DoT Tester sends the same query to five major encrypted-DNS providers in parallel and compares answers + latency. Useful for spotting split-horizon results, diagnosing per-provider outages, and confirming outbound 853/TCP is not blocked.",
-        "how_it_works": "For each provider it runs a DoH lookup over RFC 8484 (dns-query endpoint) and a separate TCP probe on port 853 (DoT reachability).\nAnswers are normalised + sorted; if any two providers disagree, the result is flagged as inconsistent.",
-        "when_to_use": "Verify your encrypted-DNS resolver setup works end-to-end.\nDiagnose whether a DNS hiccup is local, ISP-level, or upstream provider-side.\nDetect split-horizon DNS where you receive different answers than the public Internet does.",
-        "limits": "Only checks TCP reachability for DoT - does not run a full TLS handshake against the responder.\nAnswers are observed once; transient propagation differences may produce false \"inconsistent\" flags."
+        "purpose": "DoH / DoT Tester एक ही क्वेरी को पाँच प्रमुख एन्क्रिप्टेड-DNS प्रदाताओं को समानांतर में भेजता है और उत्तरों + लेटेंसी की तुलना करता है। स्प्लिट-हॉराइज़न परिणाम पहचानने, प्रति-प्रदाता आउटेज का निदान करने, और आउटबाउंड 853/TCP अवरुद्ध नहीं है इसकी पुष्टि करने के लिए उपयोगी।",
+        "how_it_works": "प्रत्येक प्रदाता के लिए यह RFC 8484 (dns-query एंडपॉइंट) पर एक DoH लुकअप और पोर्ट 853 पर अलग TCP जाँच (DoT पहुँच) चलाता है।\nउत्तर सामान्यीकृत + क्रमबद्ध किए जाते हैं; यदि कोई दो प्रदाता असहमत हों, तो परिणाम असंगत के रूप में चिह्नित किया जाता है।",
+        "when_to_use": "अपने एन्क्रिप्टेड-DNS रिज़ॉल्वर सेटअप का एंड-टू-एंड काम करना सत्यापित करें।\nनिदान करें कि DNS की गड़बड़ी स्थानीय है, ISP-स्तर की है, या अपस्ट्रीम प्रदाता की ओर से।\nस्प्लिट-हॉराइज़न DNS का पता लगाएं, जहाँ आपको सार्वजनिक इंटरनेट से भिन्न उत्तर मिलते हैं।",
+        "limits": "DoT के लिए केवल TCP पहुँच जाँचता है — रिस्पॉन्डर के विरुद्ध पूरा TLS हैंडशेक नहीं चलाता।\nउत्तर एक बार देखे जाते हैं; क्षणिक प्रसार अंतर से ग़लत \"असंगत\" फ़्लैग बन सकते हैं।"
       }
     },
     "websocket": {
-      "title": "WebSocket Probe",
-      "desc": "Test a WebSocket endpoint: handshake, subprotocols, ping/pong RTT.",
-      "meta_title": "WebSocket Probe - Test wss:// endpoint handshake + RTT",
-      "meta_description": "Probe a WebSocket endpoint with a real client handshake. Measures upgrade latency, captures negotiated subprotocols, runs a ping-pong RTT round trip.",
+      "title": "WebSocket प्रोब",
+      "desc": "WebSocket एंडपॉइंट का परीक्षण करें: हैंडशेक, सबप्रोटोकॉल, ping/pong RTT।",
+      "meta_title": "WebSocket प्रोब — wss:// एंडपॉइंट हैंडशेक + RTT का परीक्षण करें",
+      "meta_description": "वास्तविक क्लाइंट हैंडशेक के साथ WebSocket एंडपॉइंट की जाँच करें। अपग्रेड विलंबता मापता है, तयशुदा सबप्रोटोकॉल कैप्चर करता है, और ping-pong RTT राउंड ट्रिप चलाता है।",
       "explainer": {
-        "purpose": "The WebSocket Probe opens a real client WebSocket connection against the target URL, captures the handshake latency and any negotiated subprotocols, then exercises ping/pong to measure server response RTT. Reaches further than a plain TCP port check because it actually completes the HTTP-upgrade step.",
-        "how_it_works": "Uses the JDK 21 WebSocket client to open ws:// or wss://, with an SSRF guard on the target host.\nSends a client ping after the handshake and times the matching pong.\nCloses cleanly with code 1000 (Normal Closure) regardless of probe outcome.",
-        "when_to_use": "Verify a WebSocket endpoint is reachable through your edge / load balancer / WAF.\nReproduce a \"WS connection drops on first frame\" report from outside the customer network.\nDiagnose latency for real-time apps (chat, live dashboards) before users complain.",
-        "limits": "Does not send application-layer frames after the handshake - pure transport-layer probe.\nServers that refuse client-initiated pings will return no RTT (which is rendered as \"no pong\")."
+        "purpose": "WebSocket Probe लक्ष्य URL के विरुद्ध एक वास्तविक क्लाइंट WebSocket कनेक्शन खोलता है, हैंडशेक लेटेंसी और तय हुए किसी भी सबप्रोटोक␏ॉल को कैप्चर करता है, फिर सर्वर की प्रतिक्रिया RTT मापने के लिए ping/pong चलाता है। यह सामान्य TCP पोर्ट जाँच से आगे तक पहुँचता है क्योंकि यह वास्तव में HTTP-अपग्रेड चरण पूरा करता है।",
+        "how_it_works": "ws:// या wss:// खोलने के लिए JDK 21 WebSocket क्लाइंट का उपयोग करता है, लक्ष्य होस्ट पर SSRF गार्ड के साथ।\nहैंडशेक के बाद एक क्लाइंट ping भेजता है और मेल खाते pong का समय मापता है।\nजाँच के परिणाम की परवाह किए बिना कोड 1000 (Normal Closure) के साथ साफ़-सुथरे ढंग से बंद करता है।",
+        "when_to_use": "सत्यापित करें कि कोई WebSocket एंडपॉइंट आपके edge / load balancer / WAF के माध्यम से पहुँच योग्य है।\nग्राहक नेटवर्क के बाहर से \"WS कनेक्शन पहली फ़्रेम पर टूट जाता है\" जैसी रिपोर्ट पुन: उत्पन्न करें।\nउपयोगकर्ताओं के शिकायत करने से पहले रियल-टाइम ऐप्स (चैट, लाइव डैशबोर्ड) की लेटेंसी का निदान करें।",
+        "limits": "हैंडशेक के बाद एप्लिकेशन-लेयर फ़्रेम नहीं भेजता — शुद्ध ट्रांसपोर्ट-लेयर जाँच।\nजो सर्वर क्लाइंट-आरंभित ping अस्वीकार करते हैं वे कोई RTT नहीं लौटाएँगे (जिसे \"no pong\" के रूप में दिखाया जाता है)।"
       }
     }
   },
@@ -468,12 +468,12 @@
     "copyright": "© {year} Traceronix।"
   },
   "guard": {
-    "blocked_localhost": "Localhost और loopback पते अनुमत नहीं हैं। कृपया सार्वजनिक होस्टनाम या IP डालें।",
+    "blocked_localhost": "Localhost और loopback पते अनुमत नहीं हैं। कृपया सार्वजनिक होस्टनेम या IP डालें।",
     "blocked_private": "निजी नेटवर्क पते (RFC 1918) सार्वजनिक टूल से जांचे नहीं जा सकते।",
     "blocked_link_local": "Link-local पते सार्वजनिक डायग्नोस्टिक टूल से नहीं पहुंच पाते।",
     "blocked_metadata": "क्लाउड मेटाडेटा एंडपॉइंट सुरक्षा कारणों से ब्लॉक किए गए हैं।",
     "blocked_reserved_tld": "यह TLD आरक्षित है (.local, .test आदि) और सार्वजनिक रूप से कभी हल नहीं होता।",
-    "invalid_target": "यह वैध होस्टनाम या IP नहीं लगता।"
+    "invalid_target": "यह वैध होस्टनेम या IP नहीं लगता।"
   },
   "common": {
     "loading": "लोड हो रहा है…",
@@ -566,14 +566,14 @@
     "summary": "{cookies} कुकी, {trackers} ट्रैकर, {hosts} थर्ड-पार्टी होस्ट",
     "col_name": "नाम",
     "col_secure": "सुरक्षित",
-    "col_httponly": "केवल HTTP",
+    "col_httponly": "HttpOnly",
     "col_samesite": "SameSite",
     "section_cookies": "कुकीज़",
     "section_trackers": "थर्ड-पार्टी ट्रैकर"
   },
   "dashboard": {
     "title": "मेरा IP डैशबोर्ड",
-    "subtitle": "आपके कनेक्शन के बारे में सभी जानकारी।",
+    "subtitle": "आपके कनेक्शन के बारे में वह सब कुछ जो हम पहचान सकते हैं।",
     "detecting": "आपका कनेक्शन पहचाना जा रहा है…",
     "section_connection": "कनेक्शन",
     "section_location": "स्थान",
@@ -593,7 +593,7 @@
     "field_os": "OS",
     "field_device": "डिवाइस",
     "field_screen": "स्क्रीन",
-    "field_lang": "स्वीकृत भाषाएं",
+    "field_lang": "Accept-Language",
     "class_label": "श्रेणी",
     "threat_tor": "TOR",
     "threat_hosting": "होस्टिंग",
@@ -628,13 +628,13 @@
     "not_signed": "हस्ताक्षरित नहीं",
     "stat_ds": "DS रिकॉर्ड",
     "stat_dnskey": "DNSKEY रिकॉर्ड",
-    "stat_rrsig": "RRSIG उपस्थित",
+    "stat_rrsig": "RRSIG मौजूद",
     "findings": "निष्कर्ष",
     "ds_records": "DS रिकॉर्ड"
   },
   "email_auth": {
     "title": "SPF / DKIM / DMARC",
-    "subtitle": "किसी भी डोमेन के लिए ईमेल प्रमाणीकरण विश्लेषण।",
+    "subtitle": "किसी भी डोमेन के ईमेल प्रमाणीकरण का विश्लेषण करें और ग्रेड दें।",
     "placeholder_domain": "example.com",
     "placeholder_selector": "DKIM सेलेक्टर (वैकल्पिक)",
     "score_label": "ईमेल प्रमाणीकरण स्कोर"
@@ -642,7 +642,7 @@
   "email_verify": {
     "title": "ईमेल वेरिफायर",
     "subtitle": "सिंटैक्स + MX + डिस्पोजेबल पहचान + वैकल्पिक SMTP जांच।",
-    "smtp_label": "SMTP RCPT जांच करें (धीमा, स्पैम फ़िल्टर सक्रिय कर सकता है)",
+    "smtp_label": "SMTP RCPT जांच करें (धीमी, लक्ष्य सर्वर पर स्पैम फ़िल्टर सक्रिय कर सकती है)",
     "deliverable": "संभवतः डिलीवर करने योग्य",
     "problematic": "समस्याग्रस्त",
     "flag_syntax": "वैध सिंटैक्स",
@@ -657,11 +657,11 @@
   },
   "headers": {
     "title": "HTTP सुरक्षा हेडर",
-    "subtitle": "Response हेडर विश्लेषण करें और A+ से F तक ग्रेड करें।",
+    "subtitle": "Response हेडर का विश्लेषण करें और सुरक्षा स्थिति को A+ से F तक ग्रेड करें।",
     "score": "स्कोर {score}/100",
     "http_status": "HTTP {status}",
     "security_checks": "सुरक्षा हेडर जांच",
-    "raw_headers": "कच्चे Response हेडर",
+    "raw_headers": "रॉ Response हेडर",
     "hsts_panel": "HSTS नीति",
     "hsts_max_age": "max-age",
     "hsts_preload_eligible": "Preload योग्य",
@@ -687,8 +687,8 @@
     "field_reverse_dns": "रिवर्स DNS (PTR)",
     "class_label": "श्रेणी",
     "multi_title": "विभिन्न प्रदाताओं की तुलना",
-    "multi_subtitle": "एक ही IP को कई जियोलोकेशन APIs से समानांतर में पूछा जाता है — अंतर डेटा-स्रोतों के अंतर को दर्शाते हैं।",
-    "multi_loading": "प्रदाता समानांतर में पूछे जा रहे हैं…",
+    "multi_subtitle": "एक ही IP को समानांतर में कई जियोलोकेशन APIs पर क्वेरी किया जाता है — भिन्नताएँ डेटा-स्रोतों के अंतर उजागर करती हैं।",
+    "multi_loading": "प्रदाताओं से समानांतर में क्वेरी की जा रही है…",
     "multi_summary": "{total} में से {ok} स्रोत सफल",
     "multi_cached": "कैश से",
     "multi_country": "देश",
@@ -696,7 +696,7 @@
     "multi_asn": "ASN",
     "multi_country_name": "देश का नाम",
     "multi_continent": "महाद्वीप",
-    "multi_postal": "पिन कोड",
+    "multi_postal": "पोस्टल कोड",
     "multi_iptype": "IP प्रकार",
     "multi_lat": "अक्षांश",
     "multi_lon": "देशांतर",
@@ -706,7 +706,7 @@
     "multi_calling_code": "कॉलिंग कोड",
     "multi_languages": "भाषाएँ",
     "multi_eu": "EU सदस्य",
-    "multi_open_raw": "कच्ची प्रतिक्रिया खोलें",
+    "multi_open_raw": "रॉ रिस्पॉन्स खोलें",
     "threat_title": "खतरा विश्लेषण",
     "risk_score": "जोखिम स्कोर",
     "threat_tor": "TOR एग्जिट",
@@ -728,7 +728,7 @@
     "warnings": "चेतावनियां",
     "nxdomain_title": "डोमेन नहीं मिला",
     "nxdomain_message": "{domain} के लिए कोई भी DNS रिकॉर्ड हल नहीं हो सका। संभवतः यह डोमेन मौजूद नहीं है।",
-    "nxdomain_hint_typo": "डोमेन नाम की वर्तनी में टाइपिंग त्रुटियों की जाँच करें।",
+    "nxdomain_hint_typo": "डोमेन नाम की वर्तनी दोबारा जाँच लें।",
     "nxdomain_hint_scheme": "http:// या https:// उपसर्ग हटा दें — केवल डोमेन दर्ज करें।",
     "nxdomain_hint_resolver": "पुनः प्रयास करें — सार्वजनिक DNS रिज़ॉल्वर कभी-कभी असंगत उत्तर दे सकते हैं।"
   },
@@ -764,21 +764,21 @@
     "field_type": "प्रकार",
     "field_twitter": "Twitter कार्ड",
     "field_favicon": "Favicon",
-    "raw_tags": "कच्चे OG टैग"
+    "raw_tags": "रॉ OG टैग"
   },
   "password": {
     "title": "पासवर्ड लीक जांच",
-    "subtitle": "HIBP k-अनामिता — आपका पासवर्ड कभी ब्राउज़र नहीं छोड़ता।",
+    "subtitle": "HIBP k-अनामिता जांच — आपका पासवर्ड कभी ब्राउज़र नहीं छोड़ता।",
     "placeholder": "कोई भी पासवर्ड दर्ज करें",
     "safe": "किसी भी ज्ञात उल्लंघन में नहीं मिला",
     "found": "{count} बार मिला",
     "safe_note": "यह पासवर्ड हैश HIBP की सूची में नहीं है — लेकिन यह मज़बूती की गारंटी नहीं देता।",
-    "unsafe_note": "इस पासवर्ड को हर जगह बदलें। हमलावरों ने यह सटीक पासवर्ड देखा है।",
+    "unsafe_note": "इस पासवर्ड को हर जगह बदलें। हमलावर बिल्कुल यही पासवर्ड देख चुके हैं।",
     "privacy_note": "SHA-1 आपके ब्राउज़र में होता है। केवल हैश के पहले 5 अक्षर HIBP को भेजे जाते हैं।"
   },
   "ports": {
     "title": "पोर्ट चेकर",
-    "subtitle": "TCP पोर्ट जांचें, सामान्य पोर्ट स्कैन करें या रेंज खोजें।",
+    "subtitle": "TCP पोर्ट की पहुंच जांचें, सामान्य पोर्ट स्कैन करें, या पूरी रेंज स्कैन करें।",
     "mode_single": "एकल पोर्ट",
     "mode_common": "सामान्य पोर्ट",
     "mode_range": "पोर्ट रेंज",
@@ -791,7 +791,7 @@
     "open_of": "{open} खुले / {total} जांचे गए",
     "service": "सेवा",
     "common_count": "{count} सामान्य पोर्ट",
-    "port_status": "पोर्ट {port} है <s>{status}</s>",
+    "port_status": "पोर्ट {port} <s>{status}</s> है",
     "from_port": "प्रारंभिक पोर्ट",
     "to_port": "अंतिम पोर्ट",
     "invalid_port": "पोर्ट 1 से 65535 के बीच होना चाहिए।",
@@ -835,7 +835,7 @@
     "field_valid_from": "वैध से",
     "field_valid_to": "वैध तक",
     "field_issuer": "जारीकर्ता",
-    "field_expiry": "समाप्ति तक दिन",
+    "field_expiry": "समाप्ति में शेष दिन",
     "field_subject_alt": "वैकल्पिक विषय नाम",
     "field_pubkey": "सार्वजनिक कुंजी",
     "warn_self_signed": "सर्टिफिकेट स्वयं-हस्ताक्षरित है।",
@@ -856,7 +856,7 @@
     "showing_filtered": "{total} में से {shown}",
     "degraded_title": "CT लॉग अस्थायी रूप से अनुपलब्ध",
     "degraded_message": "crt.sh वर्तमान में पहुंच योग्य नहीं है या हमें रेट-लिमिट कर रहा है। एक मिनट में पुनः प्रयास करें — इसका मतलब यह नहीं है कि डोमेन में कोई सबडोमेन नहीं है।",
-    "truncated_notice": "परिणाम सीमित — हमने जो वापस नहीं लौटाए, वे अधिक सबडोमेन हैं",
+    "truncated_notice": "परिणाम सीमित — और भी सबडोमेन हैं जो हमने नहीं दिखाए",
     "depth_label": "मूल डोमेन से {depth} स्तर नीचे",
     "copy_all": "सभी कॉपी करें",
     "export": "निर्यात",
@@ -877,12 +877,12 @@
     "field_handle": "हैंडल",
     "field_registrar": "रजिस्ट्रार",
     "field_status": "स्थिति",
-    "field_created": "निर्मित",
+    "field_created": "बनाया गया",
     "field_updated": "अपडेट किया गया",
     "field_expires": "समाप्त होता है",
     "dates": "दिनांक",
     "nameservers": "नेमसर्वर",
-    "raw": "कच्चा RDAP"
+    "raw": "रॉ RDAP"
   },
   "explainer": {
     "about_title": "इस टूल के बारे में",
@@ -907,57 +907,57 @@
   },
   "dkim": {
     "placeholder_domain": "example.com",
-    "placeholder_selector": "DKIM selector (optional)",
-    "selector_hint": "Leave blank to probe common selectors: google, selector1, k1, mail, default ...",
-    "found_at_selector": "DKIM key found at selector \"{selector}\"",
-    "not_found": "No DKIM record found",
-    "tried_selectors": "Tried selectors:",
-    "revoked": "revoked",
-    "raw_record_at": "Raw record at {host}",
-    "key_algorithm": "Key algorithm",
-    "key_size": "Key size",
-    "bits": "bits",
-    "hash_algorithms": "Hash algorithms",
-    "service_type": "Service type"
+    "placeholder_selector": "DKIM सिलेक्टर (वैकल्पिक)",
+    "selector_hint": "सामान्य सिलेक्टर जाँचने के लिए खाली छोड़ें: google, selector1, k1, mail, default ...",
+    "found_at_selector": "सिलेक्टर \"{selector}\" पर DKIM कुंजी मिली",
+    "not_found": "कोई DKIM रिकॉर्ड नहीं मिला",
+    "tried_selectors": "आज़माए गए सिलेक्टर:",
+    "revoked": "निरस्त",
+    "raw_record_at": "{host} पर रॉ रिकॉर्ड",
+    "key_algorithm": "कुंजी एल्गोरिदम",
+    "key_size": "कुंजी आकार",
+    "bits": "बिट्स",
+    "hash_algorithms": "हैश एल्गोरिदम",
+    "service_type": "सेवा प्रकार"
   },
   "ct_logs": {
     "placeholder_domain": "github.com",
-    "include_subdomains": "Include subdomains",
-    "exclude_expired": "Hide expired certificates",
-    "certificates_for": "certificates for {domain}",
-    "certificates": "Certificates",
-    "issuers": "Issuers by count",
-    "issuer": "Issuer",
-    "not_before": "Valid from",
-    "not_after": "Valid to",
-    "valid_for": "Valid for",
-    "days": "days",
-    "n_sans": "{n} SANs (click to expand)",
-    "truncated": "truncated",
-    "expires_in_n_days": "expires in {n} days",
-    "expired_n_days_ago": "expired {n} days ago"
+    "include_subdomains": "सबडोमेन शामिल करें",
+    "exclude_expired": "समाप्त सर्टिफिकेट छिपाएँ",
+    "certificates_for": "{domain} के लिए सर्टिफिकेट",
+    "certificates": "सर्टिफिकेट",
+    "issuers": "संख्या के अनुसार जारीकर्ता",
+    "issuer": "जारीकर्ता",
+    "not_before": "वैध से",
+    "not_after": "वैध तक",
+    "valid_for": "वैधता अवधि",
+    "days": "दिन",
+    "n_sans": "{n} SANs (विस्तृत करने के लिए क्लिक करें)",
+    "truncated": "संक्षिप्त",
+    "expires_in_n_days": "{n} दिनों में समाप्त",
+    "expired_n_days_ago": "{n} दिन पहले समाप्त"
   },
   "doh": {
     "placeholder_domain": "cloudflare.com",
-    "answers_consistent": "All resolvers returned the same answer set",
-    "answers_diverge": "Resolvers returned {count} distinct answer sets - investigate",
+    "answers_consistent": "सभी रिज़ॉल्वर ने एक ही उत्तर-सेट लौटाया",
+    "answers_diverge": "रिज़ॉल्वर ने {count} अलग-अलग उत्तर-सेट लौटाए - जाँच करें",
     "ok": "OK",
-    "failed": "failed",
-    "port_reachable": "port reachable",
-    "blocked": "blocked"
+    "failed": "विफल",
+    "port_reachable": "पोर्ट पहुँच योग्य",
+    "blocked": "अवरुद्ध"
   },
   "websocket": {
     "placeholder_url": "wss://echo.websocket.events",
-    "placeholder_subprotocol": "subprotocol (optional)",
-    "subprotocol_hint": "Optional Sec-WebSocket-Protocol token, e.g. \"mqtt\" or \"graphql-ws\".",
-    "handshake_ok": "Handshake succeeded",
-    "handshake_failed": "Handshake failed",
-    "host": "Host",
-    "scheme": "Scheme",
-    "handshake_latency": "Handshake latency",
+    "placeholder_subprotocol": "सबप्रोटोकॉल (वैकल्पिक)",
+    "subprotocol_hint": "वैकल्पिक Sec-WebSocket-Protocol टोकन, जैसे \"mqtt\" या \"graphql-ws\"।",
+    "handshake_ok": "हैंडशेक सफल",
+    "handshake_failed": "हैंडशेक विफल",
+    "host": "होस्ट",
+    "scheme": "स्कीम",
+    "handshake_latency": "हैंडशेक विलंबता",
     "ping_rtt": "Ping RTT",
-    "no_pong": "no pong (server did not respond)",
-    "subprotocol_negotiated": "Subprotocol",
-    "close_status": "Close status"
+    "no_pong": "कोई pong नहीं (सर्वर ने उत्तर नहीं दिया)",
+    "subprotocol_negotiated": "सबप्रोटोकॉल",
+    "close_status": "समापन स्थिति"
   }
 }

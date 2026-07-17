@@ -69,7 +69,9 @@ describe("MobileNav", () => {
     const user = userEvent.setup();
     renderWithLocale(<MobileNav toolLinks={links} />, "de");
     await user.click(screen.getByLabelText(/Menü öffnen/i));
-    expect(screen.getByText(/Werkzeuge/)).toBeInTheDocument();
+    // Assert on a distinctively-German category label rendered in the drawer
+    // (the tools-menu heading is intentionally kept as "Tools" in de).
+    expect(screen.getByText(/Netzwerk/)).toBeInTheDocument();
   });
 
   it("locks body scroll while open and restores on close", async () => {

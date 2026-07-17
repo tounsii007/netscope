@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Traceronix — Ağ Tanılama ve IP Zekâsı",
+    "title": "Traceronix — Ağ Tanılama ve IP İstihbaratı",
     "description": "Port denetleyici, IP araması, DNS, WHOIS, SSL incelemesi ve izleme. Profesyonel ağ tanılaması doğrudan tarayıcında."
   },
   "nav": {
@@ -74,10 +74,10 @@
     "continue_google": "Google ile devam et"
   },
   "home": {
-    "badge": "Her şey çalışıyor",
+    "badge": "Tüm sistemler çalışıyor",
     "title_1": "Ağ tanılama,",
     "title_2": "olması gerektiği gibi.",
-    "subtitle": "Port kontrolleri, IP zekâsı, DNS, WHOIS, SSL incelemesi ve uptime izleme — hızlı bir platform — ücretsiz başla.",
+    "subtitle": "Port kontrolleri, IP istihbaratı, DNS, WHOIS, SSL incelemesi ve uptime izleme — tek ve hızlı bir platform, ücretsiz başla.",
     "cta_tools": "Araçları dene",
     "tools_heading": "Tüm ağ araçları",
     "tools_count": "{count} araç · ücretsiz plan dahil",
@@ -85,33 +85,33 @@
     "cta_dashboard": "Panele git",
     "stat_tools": "Araçlar",
     "stat_langs": "Diller",
-    "stat_price": "Ücretsiz katman",
-    "cat_dns_title": "DNS ve alan adı",
-    "cat_dns_caption": "Çözümle, yay, güvence al, sahibi öğren.",
+    "stat_price": "Ücretsiz plan",
+    "cat_dns_title": "DNS ve domain",
+    "cat_dns_caption": "Çözümle, yayılımı gör, güvenliği sağla, sahibini bul.",
     "cat_network_title": "Ağ",
     "cat_network_caption": "Portlar, IP'ler, yönlendirme, erişim.",
     "cat_security_title": "Güvenlik",
     "cat_security_caption": "TLS, kara listeler, sırlar, sızıntılar.",
     "cat_email_title": "E-posta",
-    "cat_email_caption": "Teslimat ve kimlik doğrulama.",
+    "cat_email_caption": "Teslim edilebilirlik ve kimlik doğrulama.",
     "cat_web_title": "Web",
     "cat_web_caption": "Başlıklar, stack, içerik, metaveri.",
     "features": {
       "title": "Mühendisler için yapıldı, herkes için hazır",
-      "subtitle": "Hızlı, gizliliğe saygılı ağ araçları tarayıcıda.",
+      "subtitle": "Tarayıcında hızlı, gizli ve erişilebilir ağ araçları.",
       "speed_title": "Hız için tasarlandı",
-      "speed_body": "Edge-yönlendirmeli sondalar — milisaniyelerde cevap.",
+      "speed_body": "Edge üzerinden yönlendirilen kontroller, yanıtları dakikalar içinde değil milisaniyeler içinde verir.",
       "privacy_title": "Önce gizlilik",
-      "privacy_body": "Takip pikseli yok. Sorgularınız sizinle kalır.",
+      "privacy_body": "Takip pikseli yok. Sorguların asla satılmaz veya paylaşılmaz.",
       "global_title": "Küresel kapsama",
-      "global_body": "Çok bölgeli sondalarla ağınızın gerçek görüntüsü.",
+      "global_body": "Çok bölgeli sondalar, ağının gerçek bir resmini sunar.",
       "api_title": "API hazır",
-      "api_body": "Her araç belgeli bir REST endpoint ile gelir."
+      "api_body": "Her araç, belgelenmiş bir REST endpoint ile gelir."
     },
     "cta": {
       "eyebrow": "Başlamaya hazır mısın?",
-      "title": "Tüm araçlar tek panelde.",
-      "subtitle": "Favorileri kaydet, uptime uyarısı al, sonuçları paylaş.",
+      "title": "İhtiyacın olan her aracı tek panele sabitle.",
+      "subtitle": "Favorileri kaydet, uptime uyarısı al, sonuçları saniyeler içinde paylaş.",
       "primary": "Panele git",
       "secondary": "Durumu gör"
     }
@@ -135,8 +135,8 @@
       "meta_title": "IP araması — Coğrafi konum, ASN, VPN/Proxy tespiti",
       "meta_description": "Herhangi bir IP'yi ara: ülke, şehir, ISP, ASN, saat dilimi. VPN, proxy, TOR, hosting tespit et.",
       "explainer": {
-        "purpose": "IP araması, herhangi bir genel IPv4 veya IPv6 adresi için coğrafi konum, ağ ve threat intelligence bilgilerini birleştirir. Ülke, şehir, saat dilimi, ISP, ASN'yi ve IP'nin VPN, proxy, TOR çıkışı ya da hosting sağlayıcısına ait olup olmadığını söyler.",
-        "how_it_works": "Birden fazla coğrafi konum API'si paralel sorgulanır; ayrılıklar öne çıkarılır.\nAS numarası ve hosting tespiti BGP yönlendirme verilerinden gelir.\nTOR çıkışları resmi listeyle eşleştirilir; VPN/proxy sezgiseldir.",
+        "purpose": "IP araması, herhangi bir genel IPv4 veya IPv6 adresi için coğrafi konum, ağ ve tehdit bilgilerini birleştirir. Ülke, şehir, saat dilimi, ISP, ASN'yi ve IP'nin VPN, proxy, TOR çıkışı ya da hosting sağlayıcısına ait olup olmadığını söyler.",
+        "how_it_works": "Birden fazla coğrafi konum API'si paralel sorgulanır; farklılıklar öne çıkarılır.\nAS numarası ve hosting tespiti BGP yönlendirme verilerinden gelir.\nTOR çıkışları resmi listeyle eşleştirilir; VPN/proxy sezgiseldir.",
         "when_to_use": "Şüpheli login veya kayıt denemelerini bağlamlandır.\nMüşteri konumunu kabaca doğrula (geo-pricing veya compliance için).\nKötüye kullanım trafiğini proxy havuzlarına veya hosting IP'lerine kadar izle.",
         "limits": "Şehir düzeyinde doğruluk hassas değildir — genelde son kullanıcı değil ISP PoP'u.\nMobil ağlar ve CGNAT gerçek konumları maskeler."
       }
@@ -147,7 +147,7 @@
       "meta_title": "DNS araması — A, AAAA, MX, TXT, NS kayıtları",
       "meta_description": "Herhangi bir domain için hızlı DNS araması. A, AAAA, MX, TXT, CNAME, NS ve CAA kayıtlarını görüntüle.",
       "explainer": {
-        "purpose": "DNS araması bir domainin tüm yaygın resource record'larını (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) tek çağrıda alır. Authoritative sunucuların gerçekte ne döndürdüğünü `dig`'i lokalde kurmadan gör.",
+        "purpose": "DNS araması bir domainin tüm yaygın resource record'larını (A, AAAA, MX, TXT, CNAME, NS, SOA, CAA) tek çağrıda alır. Authoritative sunucuların gerçekte ne döndürdüğünü `dig`'i yerelde kurmadan gör.",
         "how_it_works": "Sorgular DNS-over-HTTPS (Cloudflare 1.1.1.1) üzerinden çalışır — hızlı ve manipülasyona dayanıklı.\nBirden fazla kayıt türü paralel yüklenir.\nTTL ve authority bilgisi yanında gösterilir.",
         "when_to_use": "Bir bölgeyi düzenledikten sonra DNS değişikliğinin canlı olduğunu doğrula.\nE-posta kurulumunu doğrula (MX, TXT'deki SPF, DKIM seçicileri).\nSertifika düzenlemeden önce CAA kayıtlarını kontrol et.",
         "limits": "Tek bir resolver'dan veri döndürür — global yayılım için DNS Yayılımı'nı kullan.\nGeo-DNS / anycast yanıtları konuma göre değişebilir."
@@ -161,7 +161,7 @@
       "explainer": {
         "purpose": "DNS yayılım kontrolü, dünya genelinde 15+ genel DNS resolver'ı aynı kayıt türü için paralel sorgular ve yanıtları karşılaştırır. DNS değişikliğinin internetin her köşesine ulaşıp ulaşmadığını ya da sadece bazı bölgelere ulaştığını görmek için kullan.",
         "how_it_works": "Cloudflare, Google, Quad9, OpenDNS, Yandex, NextDNS ve diğerlerine paralel sorgular.\nHer yanıt gecikmesiyle birlikte tablolanır.\nFarklılaşan yanıtlar renkli vurgulanır.",
-        "when_to_use": "DNS değişikliğinden sonra global yayıldığını doğrula (TTL'ye saygı duy).\nGeo-DNS / anycast yapılandırmasını doğrula.\nResolver düzeyinde DNS hijacking'i tespit et (nadir, ama mümkün).",
+        "when_to_use": "DNS değişikliğinden sonra global yayıldığını doğrula (TTL'yi dikkate al).\nGeo-DNS / anycast yapılandırmasını doğrula.\nResolver düzeyinde DNS hijacking'i tespit et (nadir, ama mümkün).",
         "limits": "Resolver'lar agresif önbelleğe alır — yüksek TTL'li değişiklikler uzun sürer.\nYalnızca genel resolver'lar — kurumsal iç DNS erişilemez."
       }
     },
@@ -183,10 +183,10 @@
       "meta_title": "Tech Stack tespit edici — Bu site neyle yapılmış?",
       "meta_description": "Genel yanıt verilerinden framework, CMS, analytics, e-ticaret, hosting ve kütüphaneleri tespit et.",
       "explainer": {
-        "purpose": "Tech Stack tespit edicisi, bir sitenin genel yanıt verilerinden — HTML markup, HTTP başlıkları, çerez adları ve JS global'leri — framework, CMS, analytics, e-ticaret, hosting ve kütüphaneleri tanımlar. Rakip araştırması ve lead niteliklendirmesi için popülerdir.",
+        "purpose": "Tech Stack tespit edicisi, bir sitenin genel yanıt verilerinden — HTML markup, HTTP başlıkları, çerez adları ve JS global'leri — framework, CMS, analytics, e-ticaret, hosting ve kütüphaneleri belirler. Rakip araştırması ve lead niteliklendirmesi için popülerdir.",
         "how_it_works": "HTML, başlıklar ve çerezler 200+ bilinen parmak iziyle eşleştirilir.\nGöstergeler güven skoruyla ağırlıklandırılır.\nAynı kategoride birden fazla isabet (örn. 2 analytics) gösterilir.",
-        "when_to_use": "Satış görüşmesinden önce rakibin tech stack'ini analiz et.\nB2B lead niteliklendirmesi (kim Shopify kullanıyor? kim henüz kullanmıyor?).\nDeprekasyon denetimi: bu site eski bir jQuery üzerinde mi çalışıyor?",
-        "limits": "Bot korumalı siteler (Cloudflare challenge) kullanılabilir HTML döndürmez — boş sonuçlar beklenir.\nYalnızca istemci SPA'lar yığınlarını JS yürütüldükten sonra gösterir."
+        "when_to_use": "Satış görüşmesinden önce rakibin tech stack'ini analiz et.\nB2B lead niteliklendirmesi (kim Shopify kullanıyor? kim henüz kullanmıyor?).\nKullanımdan kaldırma denetimi: bu site eski bir jQuery üzerinde mi çalışıyor?",
+        "limits": "Bot korumalı siteler (Cloudflare challenge) kullanılabilir HTML döndürmez — boş sonuçlar beklenir.\nYalnızca istemci tarafı SPA'lar, stack'lerini ancak JS yürütüldükten sonra açığa çıkarır."
       }
     },
     "redirects": {
@@ -196,32 +196,32 @@
       "meta_description": "URL'nin yönlendirme zincirinin her sıçramasını izle. Döngüleri, HTTPS düşürmelerini ve SEO'ya zarar veren çok fazla yönlendirmeyi tespit et.",
       "explainer": {
         "purpose": "Yönlendirme izleyici bir URL'yi her HTTP yönlendirme sıçraması boyunca takip eder, durum kodu, hedef URL ve gecikmeyi loglar. Döngüleri, HTTPS düşürmelerini ve SEO ile performansa zarar veren çok fazla yönlendirmeyi tespit et.",
-        "how_it_works": "Sunucu nihai 2xx yanıta kadar her 3xx'i manuel takip eder.\n20 sıçramalık sert sınır sonsuz döngüleri önler.\nProtokol ve host değişimleri görsel olarak vurgulanır.",
+        "how_it_works": "Sunucu nihai 2xx yanıta kadar her 3xx'i manuel takip eder.\n20 sıçramalık kesin bir üst sınır sonsuz döngüleri önler.\nProtokol ve host değişimleri görsel olarak vurgulanır.",
         "when_to_use": "Site taşınması: eski URL'lerin yeni yapıya doğru yönlendirdiğini doğrula.\nSEO denetimi: Google 4+ sıçramalı zincirleri cezalandırır.\nGüvenlik denetimi: HTTP→HTTPS düşürmelerini XSS vektörü olarak tespit et.",
-        "limits": "Yalnızca sunucu 3xx'lerini takip eder — JS tabanlı (window.location) veya meta-refresh tespit edilmez.\nÇerez bağımlı yönlendirmeler (login wall'lar) duvara çarpar."
+        "limits": "Yalnızca sunucu 3xx'lerini takip eder — JS tabanlı (window.location) veya meta-refresh tespit edilmez.\nÇerez korumalı yönlendirmeler (login duvarları) aşılamaz."
       }
     },
     "subdomains": {
       "title": "Alt domain bulucu",
-      "desc": "CT logları üzerinden pasif numaralandırma.",
+      "desc": "CT logları üzerinden pasif keşif.",
       "meta_title": "Alt domain bulucu — Certificate Transparency",
-      "meta_description": "Genel Certificate Transparency loglarından alt domainleri numaralandır. Hızlı, pasif, taramasız.",
+      "meta_description": "Genel Certificate Transparency loglarından alt domainleri keşfet. Hızlı, pasif, taramasız.",
       "explainer": {
-        "purpose": "Alt domain bulucu, bir domainin alt domainlerini genel Certificate Transparency (CT) loglarından numaralandırır. Çıkarılan her SSL sertifikası CT'ye loglandığı için, bu loglar hiç var olmuş neredeyse tüm alt domainleri ortaya çıkarır — tamamen pasif, taramasız.",
-        "how_it_works": "crt.sh birincil CT log kaynağı olarak sorgulanır.\ncrt.sh çalışmıyorsa CertSpotter (SSLMate) güvenilir yedek olarak hizmet verir.\nSonuçlar deduplike edilir ve apex altındaki derinliğe göre gruplanır.",
-        "when_to_use": "Pentest veya bug bounty öncesi asset discovery.\nSaldırgandan önce unutulmuş staging/dev alt domainlerini tanımla.\nM&A due diligence: hedef hangi alt domainleri çalıştırıyor?",
+        "purpose": "Alt domain bulucu, bir domainin alt domainlerini genel Certificate Transparency (CT) loglarından numaralandırır. Şimdiye kadar düzenlenen her SSL sertifikası CT'ye loglandığı için, bu loglar var olmuş neredeyse tüm alt domainleri ortaya çıkarır — tamamen pasif, taramasız.",
+        "how_it_works": "crt.sh birincil CT log kaynağı olarak sorgulanır.\ncrt.sh çalışmıyorsa CertSpotter (SSLMate) güvenilir yedek olarak hizmet verir.\nSonuçlar tekilleştirilir ve apex altındaki derinliğe göre gruplanır.",
+        "when_to_use": "Pentest veya bug bounty öncesi varlık keşfi.\nSaldırgandan önce unutulmuş staging/dev alt domainlerini tespit et.\nM&A due diligence: hedef hangi alt domainleri çalıştırıyor?",
         "limits": "Yalnızca herhangi bir zamanda genel SSL sertifikası olmuş alt domainleri bulur.\nSaf wildcard sertifikalar (*.example.com) somut hostları açıklamaz."
       }
     },
     "cdn-detector": {
       "title": "CDN tespit edici",
-      "desc": "Cloudflare, Fastly, Akamai ve daha fazlasını tanımla.",
+      "desc": "Cloudflare, Fastly, Akamai ve daha fazlasını tespit et.",
       "meta_title": "CDN tespit edici — Bu site hangi CDN'i kullanıyor?",
       "meta_description": "Cloudflare, Fastly, Akamai, CloudFront, Vercel, Netlify ve 12+ diğer CDN'i tespit et.",
       "explainer": {
-        "purpose": "CDN tespit edici, bir domainin hangi içerik dağıtım ağını kullandığını tanımlar — Cloudflare, Fastly, Akamai, CloudFront, Vercel, Netlify ve daha fazlası. Performans analizi, pentest keşfi ve rakip araştırması için yararlıdır.",
+        "purpose": "CDN tespit edici, bir domainin hangi içerik dağıtım ağını kullandığını belirler — Cloudflare, Fastly, Akamai, CloudFront, Vercel, Netlify ve daha fazlası. Performans analizi, pentest keşfi ve rakip araştırması için yararlıdır.",
         "how_it_works": "Birden fazla sinyal birleştirilir: HTTP başlıkları (Server, X-Cache, Via), CNAME hedefi, IP WHOIS.\nHer CDN'in veritabanımızın tanıdığı benzersiz parmak izleri vardır.\nÇok katmanlı kurulumlar (örn. Fastly önünde Cloudflare) tespit edilir.",
-        "when_to_use": "Performans analizi: siteyi hangi CDN sunuyor?\nPentest öncesi: WAF'ı (Cloudflare, Imperva) tanımla.\nRakibin tech stack'ini analiz et.",
+        "when_to_use": "Performans analizi: siteyi hangi CDN sunuyor?\nPentest öncesi: WAF'ı (Cloudflare, Imperva) tespit et.\nRakibin tech stack'ini analiz et.",
         "limits": "Bazı CDN'ler kimliklerini gizler (özel CNAME'ler, jenerik başlıklar).\nYalnızca en dış katman görünür — origin sunucu gizli kalır."
       }
     },
@@ -245,7 +245,7 @@
       "explainer": {
         "purpose": "WHOIS / RDAP bir domainin kayıt verilerini ortaya çıkarır: kayıt firması, durum, name server'lar, oluşturma ve son kullanma tarihleri. Modern RDAP API'si eski serbest metinli WHOIS biçimi yerine yapılandırılmış JSON döndürür.",
         "how_it_works": "Sorgu rdap.org'a veya TLD'ye özel RDAP sunucusuna gönderilir.\nDurum, etkinlikler, varlıklar gibi alanlar okunabilir biçime normalleştirilir.\nBir TLD için RDAP yoksa klasik WHOIS'a fallback yapar.",
-        "when_to_use": "Outreach veya satın alma için domain sahibini tanımla.\nBağımlı olduğun bir domainin son kullanmasının önüne geç.\nKötüye kullanılan bir domaini abuse iletişiminden bularak raporla.",
+        "when_to_use": "İletişim veya satın alma için domain sahibini belirle.\nBağımlı olduğun bir domainin süresinin dolmasının önüne geç.\nKötüye kullanılan bir domaini abuse iletişimini bularak raporla.",
         "limits": "Privacy hizmetleri sahipliği gizler — yalnızca proxy'yi görürsün.\nWHOIS verilerinin güncel veya doğru olduğu garanti edilmez (KVKK/GDPR)."
       }
     },
@@ -268,7 +268,7 @@
       "meta_description": "Herhangi bir e-posta adresini doğrula: söz dizimi, MX kayıtları, tek kullanımlık sağlayıcı kontrolü, opsiyonel SMTP handshake.",
       "explainer": {
         "purpose": "E-posta doğrulayıcı bir e-posta adresinin geçerli ve teslim edilebilir olup olmadığını test eder — söz dizimi, MX kayıtları, tek kullanımlık sağlayıcı ve opsiyonel SMTP handshake. Geçersiz kayıtları ve newsletter bounce'larını önler.",
-        "how_it_works": "Söz dizimi RFC 5322'ye göre kontrol edilir.\nDomainin MX kayıtları çözümlenir — eksikse teslim edilemez demektir.\nTek kullanımlık sağlayıcılar küratörlü listeyle eşleştirilir; SMTP sondası teslim edilebilirliği doğrular.",
+        "how_it_works": "Söz dizimi RFC 5322'ye göre kontrol edilir.\nDomainin MX kayıtları çözümlenir — eksikse teslim edilemez demektir.\nTek kullanımlık sağlayıcılar özenle derlenmiş bir listeyle eşleştirilir; SMTP sondası teslim edilebilirliği doğrular.",
         "when_to_use": "Newsletter kayıtlarını formda inline doğrula.\nKampanya öncesi eski mailing listelerini temizle.\nKayıt sırasında atılabilir adresleri engelle.",
         "limits": "SMTP sondaları posta sunucuları tarafından giderek daha çok engelleniyor.\nCatch-all domainler herhangi bir adresi kabul eder — onlar için karar belirsizdir."
       }
@@ -303,7 +303,7 @@
       "meta_title": "JWT decoder — JSON Web Token'ları incele",
       "meta_description": "Bir JWT'yi yapıştır: başlığı ve payload'ı çöz, claim'leri incele ve son kullanmasını doğrula — tamamen tarayıcında, sunuculara hiçbir şey gönderilmez.",
       "explainer": {
-        "purpose": "JWT decoder JSON Web Token'ları (başlık + payload) çözer ve claim'leri (sub, exp, iat, iss, aud …) okunabilir biçimde gösterir. Tamamen tarayıcıda çalışır — token'ın asla cihazını terk etmez ve hiçbir sunucuya gönderilmez.",
+        "purpose": "JWT decoder JSON Web Token'ları (başlık + payload) çözer ve claim'leri (sub, exp, iat, iss, aud …) okunabilir biçimde gösterir. Tamamen tarayıcıda çalışır — token asla cihazdan ayrılmaz ve hiçbir sunucuya gönderilmez.",
         "how_it_works": "Token iki noktayla üç base64url segmentine bölünür.\nBaşlık ve payload istemci tarafında çözülür.\nSon kullanma (exp) mevcut zamanla karşılaştırılır ve görselleştirilir.",
         "when_to_use": "Kendi uygulamalarında auth flow'larını debug ederken claim'leri incele.\nMüşteri token'ını privacy endişesi olmadan analiz et (sayfadan hiçbir şey çıkmaz).\nBir refresh token'ın süresinin dolup dolmadığını hızlıca kontrol et.",
         "limits": "İmzayı DOĞRULAMAZ — bunun için yayıncının genel anahtarı gerekir.\nYalnızca JWS (imzalı JWT'ler); JWE (şifreli) çözülmez."
@@ -311,13 +311,13 @@
     },
     "password-leak": {
       "title": "Parola sızıntısı",
-      "desc": "k-anonimity ile HIBP kontrolü — tarayıcıyı asla terk etmez.",
+      "desc": "k-anonymity ile HIBP kontrolü — tarayıcından asla çıkmaz.",
       "meta_title": "Parola sızıntı kontrolü — HIBP k-Anonymity",
-      "meta_description": "Parolanın bilinen sızıntılarda olup olmadığını kontrol et. Have I Been Pwned'in k-anonimity API'sini kullanır — yalnızca ilk 5 SHA-1 karakteri gönderilir.",
+      "meta_description": "Parolanın bilinen sızıntılarda olup olmadığını kontrol et. Have I Been Pwned'in k-anonymity API'sini kullanır — yalnızca ilk 5 SHA-1 karakteri gönderilir.",
       "explainer": {
-        "purpose": "Parola sızıntı kontrolü, parolanın bilinen sızıntılarda (3 milyar+ giriş) olup olmadığını söyler. Have I Been Pwned'in k-anonimity API'sini kullanır — SHA-1 hash'inin yalnızca ilk 5 karakteri gönderilir, parolan asla tarayıcıyı terk etmez.",
-        "how_it_works": "Parolanın SHA-1'i tarayıcıda hesaplanır.\nHash'in yalnızca ilk 5 karakteri api.pwnedpasswords.com'a gönderilir.\nSunucu bu önekle TÜM hash'leri döner; karşılaştırma istemci tarafında olur.",
-        "when_to_use": "Yeni bir parolayı benimsemeden önce kontrol et.\nEski parolaları compromise için denetle.\nGüvenlik farkındalık eğitimi (sızıntı sayısının canlı demosu).",
+        "purpose": "Parola sızıntı kontrolü, parolanın bilinen sızıntılarda (3 milyar+ giriş) olup olmadığını söyler. Have I Been Pwned'in k-anonimlik API'sini kullanır — SHA-1 hash'inin yalnızca ilk 5 karakteri gönderilir, parolan tarayıcıdan asla çıkmaz.",
+        "how_it_works": "Parolanın SHA-1'i tarayıcıda hesaplanır.\nHash'in yalnızca ilk 5 karakteri api.pwnedpasswords.com'a gönderilir.\nSunucu bu öneke sahip TÜM hash'leri döndürür; karşılaştırma istemci tarafında yapılır.",
+        "when_to_use": "Yeni bir parolayı benimsemeden önce kontrol et.\nEski parolaların ele geçirilip geçirilmediğini denetle.\nGüvenlik farkındalık eğitimi (sızıntı sayısının canlı demosu).",
         "limits": "Yalnızca hash eşleşmesi — varyantlar (Pa$$word vs password) ayrı hash'lenir.\nZero-day kapsamı yok; raporlanan sızıntılar aylar öncesine ait olabilir."
       }
     },
@@ -340,7 +340,7 @@
       "meta_description": "Herhangi bir sayfada Set-Cookie bayraklarını ve yüklenen üçüncü taraf tracker'larını incele. KVKK risk skoru.",
       "explainer": {
         "purpose": "Çerez ve KVKK analizörü bir URL'yi yükler ve set edilen her çerezi listeler, güvenlik bayrakları (Secure, HttpOnly, SameSite, Max-Age) ile tespit edilen üçüncü taraf tracker'ları dahil. KVKK uyumluluğu ve gizlilik denetimleri için yardımcıdır.",
-        "how_it_works": "Tarayıcı benzeri fetch yanıttaki her Set-Cookie başlığını toplar.\nÜçüncü taraf domainler küratörlü tracker / reklam / analytics listesiyle eşleştirilir.\nEksik güvenlik bayrakları neden önemli olduklarıyla raporlanır.",
+        "how_it_works": "Tarayıcı benzeri fetch yanıttaki her Set-Cookie başlığını toplar.\nÜçüncü taraf domainler özenle derlenmiş bir tracker / reklam / analytics listesiyle eşleştirilir.\nEksik güvenlik bayrakları neden önemli olduklarıyla raporlanır.",
         "when_to_use": "Yasal incelemeden önce kendi sitenin KVKK denetimi.\nRakip sitelerde şüpheli tracker'ları tespit et.\nYanlış yapılandırmayı bul (eksik HttpOnly, Secure olmadan SameSite=None).",
         "limits": "Yalnızca kullanıcı etkileşimi sonrası (consent banner) set edilen çerezler kaçırılır.\nTam tarayıcı değil — karmaşık JS-driven tracker'lar atlatabilir."
       }
@@ -366,7 +366,7 @@
         "purpose": "Robots.txt ve Sitemap doğrulayıcı bir domainin robots.txt'ini parse eder, tüm Allow/Disallow kurallarını user agent'a göre gruplar ve bağlantılı sitemap XML'lerini şemaya karşı doğrular. Crawl bütçesi yönetimi ve SEO için önemli.",
         "how_it_works": "robots.txt RFC 9309'a göre parse edilir; her satır söz dizimi açısından kontrol edilir.\nSitemap URL'leri alınır ve well-formed XML olarak doğrulanır.\nÇelişkiler (sitemap robots.txt tarafından engellenmiş!) işaretlenir.",
         "when_to_use": "Lansman öncesi arama motorlarının doğru şeyleri indekslediğini doğrula.\nRakibin robots.txt'ini analiz et (neyi engelliyorlar?).\nGoogle Search Console'un sayfaları neden 'engellenmiş' olarak raporladığını debug et.",
-        "limits": "Yalnızca söz dizimi doğrulaması — crawler'ların kuralları gerçekten respect edip etmediğini test etmiyoruz.\nDerin sitemap crawl'u yok; yalnızca üst düzey XML doğrulanır."
+        "limits": "Yalnızca söz dizimi doğrulaması — crawler'ların kurallara gerçekten uyup uymadığını test etmiyoruz.\nDerin sitemap crawl'u yok; yalnızca üst düzey XML doğrulanır."
       }
     },
     "ipv6": {
@@ -376,18 +376,18 @@
       "meta_description": "Apex, www, name server'lar ve mail'de domainin IPv6 dağıtımını derecelendir.",
       "explainer": {
         "purpose": "IPv6 hazırlık skoru bir domainin IPv6'ya ne kadar hazır olduğunu derecelendirir — apex (example.com), www, name server'lar ve MX sunucuları — her biri AAAA kayıtları için kontrol edilir. Mobil ağlar ve hükümetler / telekomlarla IPv6 uyumluluğu için önemli.",
-        "how_it_works": "Dört katman kontrol edilir: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nMevcut her katman 25 puan kazandırır; toplam 0–100.\nEksik katmanlar fix ipucuyla notlandırılır.",
-        "when_to_use": "IPv6 göçünden önce status quo'yu belgele.\nHükümet / uyumluluk denetimleri (BSI baseline, US Federal IPv6).\nÖnce hangi katmanı IPv6-ready yapmak gerektiğine öncelik ver.",
+        "how_it_works": "Dört katman kontrol edilir: apex AAAA, www AAAA, NS AAAA, MX AAAA.\nMevcut her katman 25 puan kazandırır; toplam 0–100.\nEksik katmanlara düzeltme ipucu eklenir.",
+        "when_to_use": "IPv6 geçişinden önce mevcut durumu belgele.\nHükümet / uyumluluk denetimleri (BSI baseline, US Federal IPv6).\nÖnce hangi katmanı IPv6'ya hazır hale getireceğine öncelik ver.",
         "limits": "Yalnızca DNS varlığını kontrol eder, gerçek IPv6 erişilebilirliğini değil.\nWildcard AAAA'lar bulunur ama 'gerçek' hazırlık olarak sayılmaz."
       }
     },
     "bgp": {
       "title": "BGP / ASN",
-      "desc": "RIPE Stat üzerinden yönlendirme zekâsı.",
+      "desc": "RIPE Stat üzerinden yönlendirme istihbaratı.",
       "meta_title": "BGP / ASN görüntüleyici",
       "meta_description": "Herhangi bir IP'nin BGP prefix'ini, anons eden ASN'leri ve rotasını ara. Veya bir ASN'nin anons ettiği prefix'leri incele.",
       "explainer": {
-        "purpose": "BGP araması, hangi AS'in belirli bir IP'yi anons ettiğini, bir AS'in hangi prefix'leri tuttuğunu ve hangi komşu AS'lerle peer'ladığını göstermek için global yönlendirme tablolarını sorgular. Veriler RIPEstat'tan canlı gelir — ağ mühendislerinin yönlendirme tanılaması için kullandığı kaynaktan.",
+        "purpose": "BGP araması, hangi AS'in belirli bir IP'yi anons ettiğini, bir AS'in hangi prefix'leri tuttuğunu ve hangi komşu AS'lerle peering yaptığını göstermek için global yönlendirme tablolarını sorgular. Veriler RIPEstat'tan canlı gelir — ağ mühendislerinin yönlendirme tanılaması için kullandığı kaynaktan.",
         "how_it_works": "Sorgular tam yönlendirme görünümüne sahip stat.ripe.net'e (RIPE NCC) gider.\nBir IP için en spesifik anons edilen prefix ve origin AS döndürülür.\nBir AS için her anons edilen prefix ve peering listesi alınır.",
         "when_to_use": "Bulut sağlayıcılarını residential ISP'lerden ayır (hosting tespiti).\nRoute hijack veya istenmeyen yeniden anonsları tanıla.\nKendi prefix'inin global görünürlüğünü kontrol et.",
         "limits": "Yönlendirme verileri snapshot'tır; çok yeni değişikliklerin görünmesi dakikalar alır.\nTam AS yolu görselleştirmesi yok (yalnızca doğrudan komşular)."
@@ -407,56 +407,56 @@
     },
     "dashboard": {
       "title": "IP'm",
-      "desc": "Senin IP'n, konum, ISP, tarayıcı, OS.",
+      "desc": "IP'n, konumun, ISP, tarayıcın, OS.",
       "meta_title": "IP'm dashboard'u",
-      "meta_description": "Senin IP'n, konum, ISP, tarayıcı, OS, ekran, saat dilimi — tek bir görünümde."
+      "meta_description": "IP'n, konumun, ISP, tarayıcın, OS, ekran, saat dilimi — hepsi tek bir görünümde."
     },
     "dkim": {
-      "title": "DKIM Key Fetcher",
-      "desc": "Fetch and grade the published DKIM public key for any domain + selector.",
-      "meta_title": "DKIM Key Fetcher - Public key + algorithm + warnings",
-      "meta_description": "Look up the DKIM public key any sender publishes for a domain. Reports key algorithm, bit length, hash algorithms, and warnings for weak / revoked / SHA-1-only setups.",
+      "title": "DKIM anahtar getirici",
+      "desc": "Herhangi bir domain + selector için yayınlanan DKIM public key'ini getir ve derecelendir.",
+      "meta_title": "DKIM anahtar getirici — public key + algoritma + uyarılar",
+      "meta_description": "Herhangi bir göndericinin bir domain için yayınladığı DKIM public key'ini ara. Anahtar algoritmasını, bit uzunluğunu, hash algoritmalarını ve zayıf / iptal edilmiş / yalnızca SHA-1 yapılandırmalar için uyarıları raporlar.",
       "explainer": {
-        "purpose": "The DKIM Key Fetcher resolves the TXT record at <selector>._domainkey.<domain>, parses it, and reports the public key + algorithm + size + flagged weaknesses. Distinct from the broader Email Authentication audit which only checks DKIM presence.",
-        "how_it_works": "Probes common selectors (google, selector1, k1, mail, default, ...) until one returns a DKIM record.\nDecodes the base64-encoded public key, derives bit length (RSA modulus / Ed25519 fixed 256).\nFlags revoked keys (empty p=), test mode (t=y), SHA-1-only declarations.",
-        "when_to_use": "Verify a freshly rotated DKIM key matches what your signer produced.\nDiagnose verification failures by inspecting key size and declared hash algorithms.\nAudit third-party mail senders for SHA-256 support and adequate key strength.",
-        "limits": "Cannot detect whether a key is actually being used to sign outbound mail - only that it is published in DNS.\nDoes not verify the private-key half (server-side only)."
+        "purpose": "DKIM anahtar getirici, <selector>._domainkey.<domain> adresindeki TXT kaydını çözümler, parse eder ve genel anahtarı, algoritmayı, boyutu ve işaretlenen zayıflıkları raporlar. Yalnızca DKIM varlığını kontrol eden daha kapsamlı E-posta Kimlik Doğrulama denetiminden farklıdır.",
+        "how_it_works": "Biri DKIM kaydı döndürene kadar yaygın seçicileri (google, selector1, k1, mail, default, ...) sondalar.\nBase64 kodlu genel anahtarı çözer, bit uzunluğunu türetir (RSA modülü / Ed25519 sabit 256).\nİptal edilmiş anahtarları (boş p=), test modunu (t=y), yalnızca SHA-1 beyanlarını işaretler.",
+        "when_to_use": "Yeni döndürülmüş bir DKIM anahtarının, imzalayıcının ürettiğiyle eşleştiğini doğrula.\nAnahtar boyutunu ve beyan edilen hash algoritmalarını inceleyerek doğrulama hatalarını tanıla.\nÜçüncü taraf posta göndericilerini SHA-256 desteği ve yeterli anahtar gücü açısından denetle.",
+        "limits": "Bir anahtarın giden postayı imzalamak için gerçekten kullanılıp kullanılmadığını tespit edemez — yalnızca DNS'te yayımlandığını tespit edebilir.\nÖzel anahtarı doğrulamaz (yalnızca sunucu tarafında bulunur)."
       }
     },
     "ct-logs": {
-      "title": "CT Log Search",
-      "desc": "Find every certificate issued for a domain via Certificate Transparency logs.",
-      "meta_title": "CT Log Search - Find every certificate issued for any domain",
-      "meta_description": "Search Certificate Transparency logs (crt.sh) for any domain. See issuer CA, SANs, validity window, and detect unauthorised certificates issued in your name.",
+      "title": "CT log araması",
+      "desc": "Certificate Transparency logları üzerinden bir domain için verilmiş her sertifikayı bul.",
+      "meta_title": "CT log araması — Herhangi bir domain için verilmiş her sertifikayı bul",
+      "meta_description": "Herhangi bir domain için Certificate Transparency loglarında (crt.sh) arama yap. Yayıncı CA'yı, SAN'ları, geçerlilik aralığını gör ve adına verilmiş yetkisiz sertifikaları tespit et.",
       "explainer": {
-        "purpose": "CT Log Search queries the public Certificate Transparency ecosystem for every TLS certificate ever issued covering a domain. Use it to detect mis-issuance, find subdomains attackers may have stood up, and audit which CAs have signed for a brand over time.",
-        "how_it_works": "Queries crt.sh (run by Sectigo) for all CT log entries matching the domain - optionally including subdomains via a wildcard query.\nNormalises each row to issuer + SANs + dates + computed expiry, then sorts newest-first and rolls up an issuer summary.",
-        "when_to_use": "Detect a CA that issued a certificate for your domain without authorisation.\nFind subdomains an attacker registered against a brand or product name.\nAudit the history of CAs and key types deployed by a public service.",
-        "limits": "Coverage depends on crt.sh and its upstream CT logs - recent precertificates may not yet be visible.\nResults are capped at 200 entries; popular root domains may have many thousands."
+        "purpose": "CT Log Arama, bir domaini kapsayan ve şimdiye kadar düzenlenmiş her TLS sertifikası için genel Certificate Transparency ekosistemini sorgular. Hatalı sertifika düzenlemelerini tespit etmek, saldırganların kurmuş olabileceği alt domainleri bulmak ve bir marka için zaman içinde hangi CA'ların imza attığını denetlemek için kullan.",
+        "how_it_works": "Domainle eşleşen tüm CT log kayıtları için crt.sh'i (Sectigo tarafından işletilir) sorgular — isteğe bağlı olarak wildcard sorgusuyla alt domainleri de dahil eder.\nHer satırı yayıncı + SAN'lar + tarihler + hesaplanan son kullanma tarihine normalleştirir, ardından en yeniden eskiye sıralar ve bir yayıncı özeti derler.",
+        "when_to_use": "Domainin için yetkisiz olarak sertifika düzenleyen bir CA'yı tespit et.\nBir saldırganın marka veya ürün adına karşı kaydettiği alt domainleri bul.\nBir genel servisin kullandığı CA'ların ve anahtar türlerinin geçmişini denetle.",
+        "limits": "Kapsam crt.sh'e ve onun üst kaynak CT loglarına bağlıdır — yeni ön sertifikalar (precertificate) henüz görünür olmayabilir.\nSonuçlar 200 kayıtla sınırlıdır; popüler kök domainlerin binlerce sertifikası olabilir."
       }
     },
     "doh": {
-      "title": "DoH / DoT Tester",
-      "desc": "Resolve any name across five public encrypted-DNS providers and compare answers.",
-      "meta_title": "DoH / DoT Tester - Compare encrypted DNS resolvers",
-      "meta_description": "Test DNS-over-HTTPS and DNS-over-TLS at Cloudflare, Google, Quad9, AdGuard, NextDNS in parallel. Compare answers, latencies, and port reachability.",
+      "title": "DoH / DoT test aracı",
+      "desc": "Herhangi bir adı beş genel şifreli DNS sağlayıcısında çöz ve yanıtları karşılaştır.",
+      "meta_title": "DoH / DoT test aracı — Şifreli DNS resolver'larını karşılaştır",
+      "meta_description": "Cloudflare, Google, Quad9, AdGuard, NextDNS'te DNS-over-HTTPS ve DNS-over-TLS'i paralel test et. Yanıtları, gecikmeleri ve port erişilebilirliğini karşılaştır.",
       "explainer": {
-        "purpose": "The DoH / DoT Tester sends the same query to five major encrypted-DNS providers in parallel and compares answers + latency. Useful for spotting split-horizon results, diagnosing per-provider outages, and confirming outbound 853/TCP is not blocked.",
-        "how_it_works": "For each provider it runs a DoH lookup over RFC 8484 (dns-query endpoint) and a separate TCP probe on port 853 (DoT reachability).\nAnswers are normalised + sorted; if any two providers disagree, the result is flagged as inconsistent.",
-        "when_to_use": "Verify your encrypted-DNS resolver setup works end-to-end.\nDiagnose whether a DNS hiccup is local, ISP-level, or upstream provider-side.\nDetect split-horizon DNS where you receive different answers than the public Internet does.",
-        "limits": "Only checks TCP reachability for DoT - does not run a full TLS handshake against the responder.\nAnswers are observed once; transient propagation differences may produce false \"inconsistent\" flags."
+        "purpose": "DoH / DoT test aracı, aynı sorguyu paralel olarak beş büyük şifreli DNS sağlayıcısına gönderir ve yanıtları + gecikmeyi karşılaştırır. Split-horizon sonuçlarını fark etmek, sağlayıcı bazlı kesintileri tanılamak ve giden 853/TCP'nin engellenmediğini doğrulamak için kullanışlı.",
+        "how_it_works": "Her sağlayıcı için RFC 8484 üzerinden bir DoH lookup'u (dns-query endpoint) ve port 853'te ayrı bir TCP sondası (DoT erişilebilirliği) çalıştırır.\nYanıtlar normalleştirilip sıralanır; herhangi iki sağlayıcı anlaşmazsa sonuç tutarsız olarak işaretlenir.",
+        "when_to_use": "Şifreli DNS resolver kurulumunun uçtan uca çalıştığını doğrula.\nBir DNS aksaklığının yerel mi, ISP düzeyinde mi yoksa üst sağlayıcı tarafında mı olduğunu tanıla.\nGenel internetten farklı yanıtlar aldığın split-horizon DNS'i tespit et.",
+        "limits": "DoT için yalnızca TCP erişilebilirliğini kontrol eder — yanıtlayıcıya karşı tam bir TLS handshake çalıştırmaz.\nYanıtlar bir kez gözlemlenir; geçici yayılım farkları yanlış \"tutarsız\" işaretlerine yol açabilir."
       }
     },
     "websocket": {
-      "title": "WebSocket Probe",
-      "desc": "Test a WebSocket endpoint: handshake, subprotocols, ping/pong RTT.",
-      "meta_title": "WebSocket Probe - Test wss:// endpoint handshake + RTT",
-      "meta_description": "Probe a WebSocket endpoint with a real client handshake. Measures upgrade latency, captures negotiated subprotocols, runs a ping-pong RTT round trip.",
+      "title": "WebSocket sondası",
+      "desc": "Bir WebSocket endpoint'ini test et: handshake, alt protokoller, ping/pong RTT.",
+      "meta_title": "WebSocket sondası — wss:// endpoint handshake + RTT testi",
+      "meta_description": "Bir WebSocket endpoint'ini gerçek bir istemci handshake'i ile yokla. Yükseltme gecikmesini ölçer, uzlaşılan alt protokolleri yakalar, bir ping-pong RTT gidiş-dönüşü çalıştırır.",
       "explainer": {
-        "purpose": "The WebSocket Probe opens a real client WebSocket connection against the target URL, captures the handshake latency and any negotiated subprotocols, then exercises ping/pong to measure server response RTT. Reaches further than a plain TCP port check because it actually completes the HTTP-upgrade step.",
-        "how_it_works": "Uses the JDK 21 WebSocket client to open ws:// or wss://, with an SSRF guard on the target host.\nSends a client ping after the handshake and times the matching pong.\nCloses cleanly with code 1000 (Normal Closure) regardless of probe outcome.",
-        "when_to_use": "Verify a WebSocket endpoint is reachable through your edge / load balancer / WAF.\nReproduce a \"WS connection drops on first frame\" report from outside the customer network.\nDiagnose latency for real-time apps (chat, live dashboards) before users complain.",
-        "limits": "Does not send application-layer frames after the handshake - pure transport-layer probe.\nServers that refuse client-initiated pings will return no RTT (which is rendered as \"no pong\")."
+        "purpose": "WebSocket sondası, hedef URL'ye karşı gerçek bir istemci WebSocket bağlantısı açar, handshake gecikmesini ve müzakere edilen alt protokolleri yakalar, ardından sunucu yanıt RTT'sini ölçmek için ping/pong alışverişi yapar. Aslında HTTP yükseltme adımını tamamladığı için düz bir TCP port kontrolünden daha ileri gider.",
+        "how_it_works": "Hedef hostta bir SSRF koruması ile ws:// veya wss:// açmak için JDK 21 WebSocket istemcisini kullanır.\nHandshake sonrası bir istemci ping'i gönderir ve eşleşen pong'un süresini ölçer.\nSonda sonucu ne olursa olsun kod 1000 (Normal Closure) ile temiz şekilde kapatır.",
+        "when_to_use": "Bir WebSocket endpoint'inin edge / load balancer / WAF üzerinden erişilebilir olduğunu doğrula.\n\"WS bağlantısı ilk frame'de düşüyor\" raporunu müşteri ağının dışından yeniden üret.\nKullanıcılar şikayet etmeden önce gerçek zamanlı uygulamalar (sohbet, canlı dashboard'lar) için gecikmeyi tanıla.",
+        "limits": "Handshake sonrası uygulama katmanı frame'leri göndermez — saf taşıma katmanı sondası.\nİstemci kaynaklı ping'leri reddeden sunucular RTT döndürmez (bu \"pong yok\" olarak gösterilir)."
       }
     }
   },
@@ -468,12 +468,12 @@
     "copyright": "© {year} Traceronix."
   },
   "guard": {
-    "blocked_localhost": "Localhost ve loopback adreslerine izin verilmiyor. Lütfen genel bir ana bilgisayar veya IP girin.",
-    "blocked_private": "Özel ağ adresleri (RFC 1918) genel bir araçtan teşhis edilemez.",
-    "blocked_link_local": "Link-local adreslere genel bir teşhis aracından erişilemez.",
+    "blocked_localhost": "Localhost ve loopback adreslerine izin verilmiyor. Genel bir hostname veya IP dene.",
+    "blocked_private": "Özel ağ adresleri (RFC 1918) genel bir araçla tanılanamaz.",
+    "blocked_link_local": "Link-local adreslere genel bir tanılama aracından erişilemez.",
     "blocked_metadata": "Bulut sağlayıcı meta veri uç noktaları güvenlik nedeniyle engellendi.",
     "blocked_reserved_tld": "Bu üst düzey alan adı ayrılmıştır (.local, .test vb.) ve hiçbir zaman genel olarak çözümlenmez.",
-    "invalid_target": "Bu geçerli bir ana bilgisayar adı veya IP'ye benzemiyor."
+    "invalid_target": "Bu geçerli bir hostname veya IP'ye benzemiyor."
   },
   "common": {
     "loading": "Yükleniyor…",
@@ -487,7 +487,7 @@
     "trace": "İzle",
     "scan": "Tara",
     "inspect": "İncele",
-    "enumerate": "Numaralandır",
+    "enumerate": "Listele",
     "preview": "Önizleme",
     "score": "Derecelendir",
     "enter_host": "Hostname veya IP gir",
@@ -524,7 +524,7 @@
   },
   "bgp": {
     "title": "BGP / ASN",
-    "subtitle": "RIPEstat üzerinden canlı yönlendirme.",
+    "subtitle": "RIPE Stat üzerinden yönlendirme istihbaratı.",
     "tab_ip": "IP",
     "tab_asn": "ASN",
     "field_ip": "IP",
@@ -545,7 +545,7 @@
     "subtitle": "20+ büyük DNSBL'i paralel sorgula.",
     "placeholder": "IPv4 adresi",
     "clean": "Temiz",
-    "listed_on": "{total} listenin {listed}'sinde listelendi",
+    "listed_on": "{total} listeden {listed} tanesinde listelendi",
     "col_list": "Liste",
     "col_status": "Durum",
     "status_listed": "listelendi",
@@ -572,7 +572,7 @@
     "section_trackers": "Üçüncü taraf tracker'lar"
   },
   "dashboard": {
-    "title": "IP'm dashboard'u",
+    "title": "IP Panelim",
     "subtitle": "Bağlantın hakkında tespit edebildiğimiz her şey.",
     "detecting": "Bağlantın tespit ediliyor…",
     "section_connection": "Bağlantı",
@@ -642,7 +642,7 @@
   "email_verify": {
     "title": "E-posta doğrulayıcı",
     "subtitle": "Söz dizimi + MX + tek kullanımlık tespiti + opsiyonel SMTP sondası.",
-    "smtp_label": "SMTP RCPT sondası uygula (daha yavaş, antispam filtrelerini tetikleyebilir)",
+    "smtp_label": "SMTP RCPT sondası uygula (daha yavaş, hedef sunucudaki spam filtrelerini tetikleyebilir)",
     "deliverable": "Muhtemelen teslim edilebilir",
     "problematic": "Sorunlu",
     "flag_syntax": "Geçerli söz dizimi",
@@ -664,7 +664,7 @@
     "raw_headers": "Ham yanıt başlıkları",
     "hsts_panel": "HSTS politikası",
     "hsts_max_age": "max-age",
-    "hsts_preload_eligible": "Preload uygun",
+    "hsts_preload_eligible": "Preload'a uygun",
     "csp_panel": "CSP denetimi",
     "csp_directives": "Direktifler",
     "csp_wildcard": "Joker kaynaklar"
@@ -687,8 +687,8 @@
     "field_reverse_dns": "Ters DNS (PTR)",
     "class_label": "Sınıf",
     "multi_title": "Sağlayıcılar arası karşılaştırma",
-    "multi_subtitle": "Aynı IP birden fazla coğrafi konum API'sine paralel sorulur — ayrılıklar veri kaynağı farklarını ortaya çıkarır.",
-    "multi_loading": "Sağlayıcılar paralel sorgulanıyor…",
+    "multi_subtitle": "Aynı IP, birden fazla coğrafi konum API'sine paralel olarak sorgulanır — sapmalar, veri kaynağı farklarını ortaya çıkarır.",
+    "multi_loading": "Sağlayıcılar paralel olarak sorgulanıyor…",
     "multi_summary": "{total} kaynaktan {ok} tanesi başarılı",
     "multi_cached": "önbellekten",
     "multi_country": "Ülke",
@@ -728,18 +728,18 @@
     "warnings": "Uyarılar",
     "nxdomain_title": "Alan adı bulunamadı",
     "nxdomain_message": "{domain} için hiçbir DNS kaydı çözümlenemedi. Alan adı muhtemelen mevcut değil.",
-    "nxdomain_hint_typo": "Alan adının yazımında yazım hatası olup olmadığını kontrol edin.",
+    "nxdomain_hint_typo": "Alan adının yazımını bir kez daha kontrol edin.",
     "nxdomain_hint_scheme": "http:// veya https:// önekini kaldırın — yalnızca alan adını girin.",
     "nxdomain_hint_resolver": "Tekrar deneyin — genel DNS resolver'ları zaman zaman tutarsız yanıtlar verebilir."
   },
   "jwt": {
     "title": "JWT decoder",
-    "subtitle": "Herhangi bir JWT'yi yapıştır — tamamen tarayıcında çözülür. Hiçbir şey cihazını terk etmez.",
+    "subtitle": "Herhangi bir JWT'yi yapıştır — tamamen tarayıcında çözülür. Hiçbir şey cihazından dışarı çıkmaz.",
     "placeholder": "JWT'yi buraya yapıştır…",
     "header": "Başlık",
     "payload": "Payload",
     "signature": "İmza",
-    "claim_issued": "Çıkarıldı",
+    "claim_issued": "Verildi",
     "claim_expires": "Süresi dolar",
     "claim_status": "Durum",
     "claim_subject": "Subject",
@@ -768,17 +768,17 @@
   },
   "password": {
     "title": "Parola sızıntı kontrolü",
-    "subtitle": "HIBP k-anonimity kontrolü — parolan asla tarayıcıyı terk etmez.",
+    "subtitle": "HIBP k-anonimlik kontrolü — parolan tarayıcıdan asla dışarı çıkmaz.",
     "placeholder": "Bir parola gir",
     "safe": "Bilinen hiçbir sızıntıda bulunamadı",
     "found": "{count} kez bulundu",
     "safe_note": "Bu parola hash'i HIBP listesinde değil — ancak bu güçlü olduğunu garanti etmez.",
     "unsafe_note": "Bu parolayı kullandığın her yerde değiştir. Saldırganlar tam olarak bu parolayı biliyor.",
-    "privacy_note": "SHA-1 tarayıcında olur. HIBP'a yalnızca hash'in ilk 5 karakteri gönderilir."
+    "privacy_note": "SHA-1 tarayıcında gerçekleşir. HIBP'ye yalnızca hash'in ilk 5 karakteri gönderilir."
   },
   "ports": {
     "title": "Port denetleyici",
-    "subtitle": "TCP port erişilebilirliğini kontrol et, yaygın portları tara veya bir aralığı geç.",
+    "subtitle": "TCP port erişilebilirliğini kontrol et, yaygın portları tara veya bir aralığı boydan boya tara.",
     "mode_single": "Tek port",
     "mode_common": "Yaygın portlar",
     "mode_range": "Port aralığı",
@@ -817,7 +817,7 @@
   },
   "robots": {
     "title": "Robots ve Sitemap",
-    "subtitle": "robots.txt'i parse et ve referans verilen sitemap'leri doğrula.",
+    "subtitle": "robots.txt'i ayrıştır ve referans verilen sitemap'leri doğrula.",
     "robots_txt": "robots.txt",
     "sitemaps": "Sitemap'ler",
     "sitemap_errors": "Hatalar",
@@ -832,10 +832,10 @@
     "invalid": "Geçersiz / Süresi dolmuş",
     "field_tls": "TLS",
     "field_cipher": "Şifreleme",
-    "field_valid_from": "Geçerli başlangıç",
-    "field_valid_to": "Geçerli son",
-    "field_issuer": "Yayıncı",
-    "field_expiry": "Son kullanmaya gün",
+    "field_valid_from": "Geçerlilik başlangıcı",
+    "field_valid_to": "Geçerlilik bitişi",
+    "field_issuer": "Düzenleyen",
+    "field_expiry": "Bitişe kalan gün",
     "field_subject_alt": "Alternatif adlar (SAN)",
     "field_pubkey": "Açık anahtar",
     "warn_self_signed": "Sertifika kendinden imzalı.",
@@ -907,57 +907,57 @@
   },
   "dkim": {
     "placeholder_domain": "example.com",
-    "placeholder_selector": "DKIM selector (optional)",
-    "selector_hint": "Leave blank to probe common selectors: google, selector1, k1, mail, default ...",
-    "found_at_selector": "DKIM key found at selector \"{selector}\"",
-    "not_found": "No DKIM record found",
-    "tried_selectors": "Tried selectors:",
-    "revoked": "revoked",
-    "raw_record_at": "Raw record at {host}",
-    "key_algorithm": "Key algorithm",
-    "key_size": "Key size",
-    "bits": "bits",
-    "hash_algorithms": "Hash algorithms",
-    "service_type": "Service type"
+    "placeholder_selector": "DKIM selector (isteğe bağlı)",
+    "selector_hint": "Yaygın selector'ları denemek için boş bırak: google, selector1, k1, mail, default ...",
+    "found_at_selector": "\"{selector}\" selector'ında DKIM anahtarı bulundu",
+    "not_found": "DKIM kaydı bulunamadı",
+    "tried_selectors": "Denenen selector'lar:",
+    "revoked": "iptal edildi",
+    "raw_record_at": "{host} üzerindeki ham kayıt",
+    "key_algorithm": "Anahtar algoritması",
+    "key_size": "Anahtar boyutu",
+    "bits": "bit",
+    "hash_algorithms": "Hash algoritmaları",
+    "service_type": "Servis türü"
   },
   "ct_logs": {
     "placeholder_domain": "github.com",
-    "include_subdomains": "Include subdomains",
-    "exclude_expired": "Hide expired certificates",
-    "certificates_for": "certificates for {domain}",
-    "certificates": "Certificates",
-    "issuers": "Issuers by count",
-    "issuer": "Issuer",
-    "not_before": "Valid from",
-    "not_after": "Valid to",
-    "valid_for": "Valid for",
-    "days": "days",
-    "n_sans": "{n} SANs (click to expand)",
-    "truncated": "truncated",
-    "expires_in_n_days": "expires in {n} days",
-    "expired_n_days_ago": "expired {n} days ago"
+    "include_subdomains": "Alt domainleri dahil et",
+    "exclude_expired": "Süresi dolmuş sertifikaları gizle",
+    "certificates_for": "{domain} için sertifika",
+    "certificates": "Sertifikalar",
+    "issuers": "Düzenleyenler (sayıya göre)",
+    "issuer": "Düzenleyen",
+    "not_before": "Geçerlilik başlangıcı",
+    "not_after": "Geçerlilik bitişi",
+    "valid_for": "Geçerlilik süresi",
+    "days": "gün",
+    "n_sans": "{n} SAN (genişletmek için tıkla)",
+    "truncated": "kısaltıldı",
+    "expires_in_n_days": "{n} gün içinde süresi doluyor",
+    "expired_n_days_ago": "{n} gün önce süresi doldu"
   },
   "doh": {
     "placeholder_domain": "cloudflare.com",
-    "answers_consistent": "All resolvers returned the same answer set",
-    "answers_diverge": "Resolvers returned {count} distinct answer sets - investigate",
+    "answers_consistent": "Tüm çözümleyiciler aynı yanıt kümesini döndürdü",
+    "answers_diverge": "Çözümleyiciler {count} farklı yanıt kümesi döndürdü - incele",
     "ok": "OK",
-    "failed": "failed",
-    "port_reachable": "port reachable",
-    "blocked": "blocked"
+    "failed": "başarısız",
+    "port_reachable": "port erişilebilir",
+    "blocked": "engellendi"
   },
   "websocket": {
     "placeholder_url": "wss://echo.websocket.events",
-    "placeholder_subprotocol": "subprotocol (optional)",
-    "subprotocol_hint": "Optional Sec-WebSocket-Protocol token, e.g. \"mqtt\" or \"graphql-ws\".",
-    "handshake_ok": "Handshake succeeded",
-    "handshake_failed": "Handshake failed",
+    "placeholder_subprotocol": "alt protokol (isteğe bağlı)",
+    "subprotocol_hint": "İsteğe bağlı Sec-WebSocket-Protocol token'ı, örn. \"mqtt\" veya \"graphql-ws\".",
+    "handshake_ok": "El sıkışması başarılı",
+    "handshake_failed": "El sıkışması başarısız",
     "host": "Host",
-    "scheme": "Scheme",
-    "handshake_latency": "Handshake latency",
+    "scheme": "Şema",
+    "handshake_latency": "El sıkışması gecikmesi",
     "ping_rtt": "Ping RTT",
-    "no_pong": "no pong (server did not respond)",
-    "subprotocol_negotiated": "Subprotocol",
-    "close_status": "Close status"
+    "no_pong": "pong yok (sunucu yanıt vermedi)",
+    "subprotocol_negotiated": "Alt protokol",
+    "close_status": "Kapatma durumu"
   }
 }

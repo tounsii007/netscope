@@ -28,7 +28,7 @@ describe("WhoisClient", () => {
     renderWithLocale(<WhoisClient />, "de");
     await user.click(screen.getByRole("button", { name: /Abfragen/i }));
     expect(await screen.findByText("Domain")).toBeInTheDocument();
-    expect(await screen.findByText("Datum")).toBeInTheDocument();
+    expect(await screen.findByText("Datumsangaben")).toBeInTheDocument();
     expect(await screen.findByText("Nameserver")).toBeInTheDocument();
   });
 
