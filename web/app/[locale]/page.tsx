@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import {
   Network, Globe, Lock, Search, Server, Radar,
@@ -10,6 +11,23 @@ import { HomeHero } from "@/components/home/hero";
 import { CategorySection, type CategoryTool } from "@/components/home/category-section";
 import { FeaturesStrip } from "@/components/home/features-strip";
 import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { alternatesFor, webSiteSchema, organizationSchema } from "@/lib/seo";
+
+/**
+ * Home carries only its own canonical + hreflang set; title/description
+ * and Open Graph defaults are inherited from the locale layout's
+ * `generateMetadata` (no page-specific title so the layout's un-templated
+ * default is used verbatim rather than being wrapped as "… · Traceronix").
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: alternatesFor(locale, "/") };
+}
 
 /**
  * Landing-page route. Composes the hero + five categorised tool
@@ -67,6 +85,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="space-y-16 sm:space-y-20">
+      <JsonLd data={[webSiteSchema(locale), organizationSchema()]} />
       <HomeHero />
 
       <div className="space-y-12 sm:space-y-14">

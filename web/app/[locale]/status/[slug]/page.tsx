@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { alternatesFor } from "@/lib/seo";
 import { getTranslations, getFormatter } from "next-intl/server";
 import {
   Activity, AlertTriangle, CheckCircle2, Clock, ServerCog,
@@ -24,13 +25,14 @@ async function fetchStatus(slug: string): Promise<PublicStatus | null> {
   } catch { return null; }
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
   const t = await getTranslations("status");
   const data = await fetchStatus(slug);
   return {
     title: data ? t("meta_title_with_name", { name: data.name }) : t("meta_title_fallback"),
     description: data?.description ?? t("meta_description_fallback"),
+    alternates: alternatesFor(locale, `/status/${slug}`),
   };
 }
 

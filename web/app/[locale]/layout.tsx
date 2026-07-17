@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { routing } from "@/i18n/routing";
+import { SITE_URL, ogLocale } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { SiteNav } from "@/components/site-nav";
@@ -22,10 +23,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
-    metadataBase: new URL("https://traceronix.io"),
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: "%s · Traceronix" },
     description: t("description"),
-    openGraph: { type: "website", siteName: "Traceronix" },
+    // Deliberately no openGraph.title/description here: Next.js derives
+    // og:title / og:description from each route's own resolved title +
+    // description. Setting them at the layout would pin every child page's
+    // OG title to the site title. locale/alternateLocale are safe to
+    // inherit — they're per-locale, not per-page.
+    openGraph: {
+      type: "website",
+      siteName: "Traceronix",
+      ...ogLocale(locale),
+    },
     twitter: { card: "summary_large_image" },
   };
 }

@@ -2,6 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { Info, Cog, Target, AlertCircle } from "lucide-react";
 import { ExplainerColumn } from "@/components/tool-explainer/explainer-column";
 import { safeT, splitBullets } from "@/components/tool-explainer/split-bullets";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  absoluteUrl,
+  softwareApplicationSchema,
+  breadcrumbSchema,
+} from "@/lib/seo";
 
 /**
  * Per-tool explainer rendered at the bottom of every tool page.
@@ -27,21 +33,44 @@ export async function ToolExplainer({
   slug: string;
   locale: string;
 }) {
+  const tTool = await getTranslations({ locale, namespace: `tools.${slug}` });
   const t = await getTranslations({
     locale,
     namespace: `tools.${slug}.explainer`,
   });
 
+  // schema.org structured data for the tool. Emitted for every tool page
+  // regardless of whether the prose explainer below is populated, so
+  // search engines get a SoftwareApplication + breadcrumb on all routes.
+  const toolUrl = absoluteUrl(locale, `/${slug}`);
+  const jsonLd = (
+    <JsonLd
+      data={[
+        softwareApplicationSchema({
+          name: tTool("meta_title"),
+          description: tTool("meta_description"),
+          url: toolUrl,
+          inLanguage: locale,
+        }),
+        breadcrumbSchema([
+          { name: "Traceronix", url: absoluteUrl(locale, "/") },
+          { name: tTool("title"), url: toolUrl },
+        ]),
+      ]}
+    />
+  );
+
   // Probe for a populated namespace. next-intl returns the key itself
-  // when missing, so we compare the rendered value to detect that.
+  // when missing, so we compare the rendered value to detect that. Even
+  // when the prose is absent we still emit the structured data above.
   let purpose: string;
   try {
     purpose = t("purpose");
   } catch {
-    return null;
+    return jsonLd;
   }
   if (!purpose || purpose === "purpose" || purpose.endsWith(".purpose")) {
-    return null;
+    return jsonLd;
   }
 
   const how = splitBullets(safeT(t, "how_it_works"));
@@ -53,7 +82,9 @@ export async function ToolExplainer({
   const th = await getTranslations({ locale, namespace: "explainer" });
 
   return (
-    <section
+    <>
+      {jsonLd}
+      <section
       aria-labelledby={`explainer-${slug}`}
       className="relative isolate mt-12 overflow-hidden rounded-2xl border border-border bg-bg-card/60"
     >
@@ -104,6 +135,7 @@ export async function ToolExplainer({
           )}
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

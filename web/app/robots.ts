@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://traceronix.io";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/dashboard", "/api/"] },
+      // /dashboard and /sign-in are also noindex via page metadata; listing
+      // them here keeps crawlers from spending budget on them at all.
+      { userAgent: "*", allow: "/", disallow: ["/dashboard", "/sign-in", "/api/"] },
     ],
-    sitemap: `${SITE}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

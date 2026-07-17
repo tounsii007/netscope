@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Lock } from "lucide-react";
 import { ToolShell } from "@/components/tool-shell";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title:       t("meta_title"),
     description: t("meta_description"),
-    alternates:  { canonical: `/ssl-check` },
+    alternates:  alternatesFor(locale, "/ssl-check"),
   };
 }
 
