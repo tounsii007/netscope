@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 
 type Accent = "brand" | "cyan" | "violet" | "success";

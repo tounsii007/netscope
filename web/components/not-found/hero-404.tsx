@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 /**
  * Decorative hero block for the 404 page: brand badge, gradient "404"

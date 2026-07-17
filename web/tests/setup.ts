@@ -1,8 +1,36 @@
 import "@testing-library/jest-dom/vitest";
+import React from "react";
 import { cleanup } from "@testing-library/react";
-import { afterEach, beforeAll, afterAll } from "vitest";
+import { afterEach, beforeAll, afterAll, vi } from "vitest";
 import { setupServer } from "msw/node";
 import { http, HttpResponse } from "msw";
+
+/**
+ * Mock the locale-aware navigation module (`@/i18n/navigation`, built on
+ * next-intl's `createNavigation`). Its client `Link` pulls in next-intl's
+ * bundled ESM which imports `next/navigation` in a way jsdom's resolver
+ * can't follow. We don't need next-intl's prefixing logic under test —
+ * that's next-intl's own concern, verified end-to-end via `next start`.
+ *
+ * At the default locale (`en`) the real `Link` renders a bare, un-prefixed
+ * href, so a plain <a> is a faithful stand-in for the "en" render every
+ * component test uses (`href="/whois"`, `href="/"`, …).
+ */
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ href, children, ...rest }: { href: unknown; children?: React.ReactNode }) =>
+    React.createElement(
+      "a",
+      { href: typeof href === "string" ? href : String(href), ...rest },
+      children,
+    ),
+  usePathname: () => "/",
+  useRouter: () => ({
+    push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(),
+    back: vi.fn(), forward: vi.fn(), refresh: vi.fn(),
+  }),
+  redirect: vi.fn(),
+  getPathname: ({ href }: { href: string }) => href,
+}));
 
 /**
  * MSW handlers — one per backend endpoint that frontend tests need to

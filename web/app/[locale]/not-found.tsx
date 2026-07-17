@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Compass, Home } from "lucide-react";
 import { TOOL_LINKS } from "@/components/site-nav";

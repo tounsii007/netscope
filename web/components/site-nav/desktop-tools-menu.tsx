@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ChevronDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { TOOL_GROUPS, type CategoryAccent } from "@/components/site-nav/tool-groups";
