@@ -13,6 +13,9 @@ import { ScrollProgress } from "@/components/floating/scroll-progress";
 import { BackToTop } from "@/components/floating/back-to-top";
 import { ToastProvider } from "@/components/toast/toast";
 import { KeyboardHelp } from "@/components/command-palette/keyboard-help";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationLd, websiteLd } from "@/lib/seo/structured-data";
+import { SITE_NAME, SITE_URL, localizedUrl, hreflangAlternates } from "@/lib/seo/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -22,12 +25,29 @@ type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const url = localizedUrl("/", locale);
   return {
-    metadataBase: new URL("https://traceronix.io"),
-    title: { default: t("title"), template: "%s · Traceronix" },
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("title"), template: `%s · ${SITE_NAME}` },
     description: t("description"),
-    openGraph: { type: "website", siteName: "Traceronix" },
-    twitter: { card: "summary_large_image" },
+    alternates: {
+      canonical: url,
+      languages: hreflangAlternates("/"),
+    },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: t("title"),
+      description: t("description"),
+      url,
+      locale,
+      alternateLocale: routing.locales.filter((l) => l !== locale),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
   };
 }
 
@@ -149,6 +169,10 @@ export default async function LocaleLayout({ children, params }: Props) {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 bg-mesh-2 opacity-[0.12]"
         />
+        {/* Site-wide structured data (Organization + WebSite). Non-
+            executable JSON-LD data block — CSP-safe without a nonce and
+            keeps the tree statically renderable. */}
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <NextIntlClientProvider messages={messages}>
           <ToastProvider>
             {/* Skip-to-content link — invisible until focused. Lets keyboard

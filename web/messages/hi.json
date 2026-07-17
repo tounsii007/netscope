@@ -72,7 +72,8 @@
     "shortcut_close": "डायलॉग बंद करें",
     "shortcut_navigate": "विकल्पों में जाएँ",
     "shortcut_select": "चुनें",
-    "shortcut_footer": "टिप: शॉर्टकट केवल तब काम करते हैं जब कोई इनपुट फोकस में न हो।"
+    "shortcut_footer": "टिप: शॉर्टकट केवल तब काम करते हैं जब कोई इनपुट फोकस में न हो।",
+    "related_tools": "संबंधित टूल"
   },
   "auth": {
     "meta_title": "साइन इन",
@@ -321,7 +322,7 @@
       "title": "पासवर्ड लीक जांच",
       "desc": "k-अनामिता के साथ HIBP जांच — ब्राउज़र नहीं छोड़ता।",
       "meta_title": "पासवर्ड लीक जाँच — HIBP k-Anonymity",
-      "meta_description": "जाँचें कि क्या आपका पासवर्ड ज्ञात डेटा उल्लंघनों में दिखाई देता है। Have I Been Pwned के k-anonymity API का उपयोग करता है — केवल पहले 5 SHA-1 अक्षर भेजे जाते हैं।",
+      "meta_description": "जाँचें कि क्या आपका पासवर्ड ज्ञात डेटा लीक में दिखाई देता है। Have I Been Pwned के k-anonymity API का उपयोग करता है — केवल पहले 5 SHA-1 अक्षर भेजे जाते हैं।",
       "explainer": {
         "purpose": "पासवर्ड लीक जाँच बताती है कि क्या आपका पासवर्ड ज्ञात उल्लंघनों (3B+) में दिखाई देता है। Have I Been Pwned की k-Anonymity API का उपयोग करता है — केवल SHA-1 के पहले 5 अक्षर भेजे जाते हैं।",
         "how_it_works": "ब्राउज़र में पासवर्ड का SHA-1 गणना।\nकेवल पहले 5 अक्षर api.pwnedpasswords.com को भेजे जाते हैं।\nसर्वर उस उपसर्ग वाले सभी hashes लौटाता है; तुलना क्लाइंट पर।",
@@ -420,51 +421,51 @@
       "meta_description": "आपकी IP, स्थान, ISP, ब्राउज़र, OS, स्क्रीन, समय क्षेत्र — सब एक ही दृश्य में।"
     },
     "dkim": {
-      "title": "DKIM Key Fetcher",
-      "desc": "Fetch and grade the published DKIM public key for any domain + selector.",
-      "meta_title": "DKIM Key Fetcher - Public key + algorithm + warnings",
-      "meta_description": "Look up the DKIM public key any sender publishes for a domain. Reports key algorithm, bit length, hash algorithms, and warnings for weak / revoked / SHA-1-only setups.",
+      "title": "DKIM कुंजी फ़ेचर",
+      "desc": "किसी डोमेन + सिलेक्टर के लिए प्रकाशित DKIM सार्वजनिक कुंजी प्राप्त करें और ग्रेड करें।",
+      "meta_title": "DKIM कुंजी फ़ेचर – कुंजी, एल्गोरिद्म, चेतावनियाँ",
+      "meta_description": "किसी डोमेन की DKIM सार्वजनिक कुंजी देखें। एल्गोरिद्म, कुंजी लंबाई, हैश और कमज़ोर/निरस्त/केवल SHA-1 सेटअप की चेतावनियाँ दिखाता है।",
       "explainer": {
-        "purpose": "The DKIM Key Fetcher resolves the TXT record at <selector>._domainkey.<domain>, parses it, and reports the public key + algorithm + size + flagged weaknesses. Distinct from the broader Email Authentication audit which only checks DKIM presence.",
-        "how_it_works": "Probes common selectors (google, selector1, k1, mail, default, ...) until one returns a DKIM record.\nDecodes the base64-encoded public key, derives bit length (RSA modulus / Ed25519 fixed 256).\nFlags revoked keys (empty p=), test mode (t=y), SHA-1-only declarations.",
-        "when_to_use": "Verify a freshly rotated DKIM key matches what your signer produced.\nDiagnose verification failures by inspecting key size and declared hash algorithms.\nAudit third-party mail senders for SHA-256 support and adequate key strength.",
-        "limits": "Cannot detect whether a key is actually being used to sign outbound mail - only that it is published in DNS.\nDoes not verify the private-key half (server-side only)."
+        "purpose": "DKIM कुंजी फ़ेचर <selector>._domainkey.<domain> पर मौजूद TXT रिकॉर्ड को हल करता है, उसे पार्स करता है और सार्वजनिक कुंजी + एल्गोरिद्म + आकार + चिह्नित कमज़ोरियाँ बताता है। यह व्यापक ईमेल प्रमाणीकरण ऑडिट से अलग है, जो केवल DKIM की मौजूदगी जाँचता है।",
+        "how_it_works": "सामान्य सिलेक्टर (google, selector1, k1, mail, default, …) आज़माता है जब तक कोई DKIM रिकॉर्ड न लौटाए।\nbase64-एन्कोडेड सार्वजनिक कुंजी को डिकोड करता है और बिट लंबाई निकालता है (RSA मॉड्यूलस / Ed25519 निश्चित 256)।\nनिरस्त कुंजियाँ (खाली p=), टेस्ट मोड (t=y) और केवल SHA-1 घोषणाओं को चिह्नित करता है।",
+        "when_to_use": "जाँचें कि नया बदला गया DKIM कुंजी उसी से मेल खाता है जो आपके साइनर ने बनाया।\nकुंजी आकार और घोषित हैश एल्गोरिद्म देखकर सत्यापन विफलताओं का निदान करें।\nतृतीय-पक्ष प्रेषकों को SHA-256 समर्थन और पर्याप्त कुंजी मजबूती के लिए ऑडिट करें।",
+        "limits": "यह पता नहीं लगा सकता कि कुंजी वास्तव में आउटगोइंग मेल पर हस्ताक्षर के लिए उपयोग हो रही है या नहीं — केवल यह कि वह DNS में प्रकाशित है।\nकुंजी का निजी भाग सत्यापित नहीं करता (केवल सर्वर-साइड)।"
       }
     },
     "ct-logs": {
-      "title": "CT Log Search",
-      "desc": "Find every certificate issued for a domain via Certificate Transparency logs.",
-      "meta_title": "CT Log Search - Find every certificate issued for any domain",
-      "meta_description": "Search Certificate Transparency logs (crt.sh) for any domain. See issuer CA, SANs, validity window, and detect unauthorised certificates issued in your name.",
+      "title": "CT लॉग खोज",
+      "desc": "Certificate Transparency लॉग के ज़रिए किसी डोमेन के लिए जारी हर प्रमाणपत्र खोजें।",
+      "meta_title": "CT लॉग खोज – किसी डोमेन के सभी प्रमाणपत्र",
+      "meta_description": "किसी भी डोमेन के लिए Certificate Transparency लॉग (crt.sh) खोजें। जारीकर्ता CA, SANs, वैधता अवधि देखें और अनधिकृत प्रमाणपत्रों का पता लगाएं।",
       "explainer": {
-        "purpose": "CT Log Search queries the public Certificate Transparency ecosystem for every TLS certificate ever issued covering a domain. Use it to detect mis-issuance, find subdomains attackers may have stood up, and audit which CAs have signed for a brand over time.",
-        "how_it_works": "Queries crt.sh (run by Sectigo) for all CT log entries matching the domain - optionally including subdomains via a wildcard query.\nNormalises each row to issuer + SANs + dates + computed expiry, then sorts newest-first and rolls up an issuer summary.",
-        "when_to_use": "Detect a CA that issued a certificate for your domain without authorisation.\nFind subdomains an attacker registered against a brand or product name.\nAudit the history of CAs and key types deployed by a public service.",
-        "limits": "Coverage depends on crt.sh and its upstream CT logs - recent precertificates may not yet be visible.\nResults are capped at 200 entries; popular root domains may have many thousands."
+        "purpose": "CT लॉग खोज सार्वजनिक Certificate Transparency तंत्र से किसी डोमेन को कवर करने वाले हर जारी TLS प्रमाणपत्र की क्वेरी करती है। इससे गलत जारी का पता लगाएं, हमलावरों द्वारा बनाए सबडोमेन खोजें और समय के साथ किन CA ने किसी ब्रांड के लिए साइन किया, इसका ऑडिट करें।",
+        "how_it_works": "डोमेन से मेल खाने वाली सभी CT लॉग प्रविष्टियों के लिए crt.sh (Sectigo द्वारा संचालित) की क्वेरी करता है — वैकल्पिक रूप से वाइल्डकार्ड क्वेरी से सबडोमेन सहित।\nहर पंक्ति को जारीकर्ता + SANs + तिथियाँ + परिकलित समाप्ति में सामान्य करता है, नवीनतम पहले क्रमबद्ध करता है और जारीकर्ता सारांश बनाता है।",
+        "when_to_use": "ऐसी CA का पता लगाएं जिसने आपके डोमेन के लिए बिना अनुमति प्रमाणपत्र जारी किया।\nकिसी ब्रांड या उत्पाद नाम के विरुद्ध हमलावर द्वारा पंजीकृत सबडोमेन खोजें।\nकिसी सार्वजनिक सेवा द्वारा उपयोग किए CA और कुंजी प्रकारों का इतिहास जाँचें।",
+        "limits": "कवरेज crt.sh और उसके अपस्ट्रीम CT लॉग पर निर्भर है — हाल के प्रीसर्टिफिकेट अभी दिख नहीं सकते।\nपरिणाम 200 प्रविष्टियों तक सीमित हैं; लोकप्रिय रूट डोमेन के हजारों हो सकते हैं।"
       }
     },
     "doh": {
-      "title": "DoH / DoT Tester",
-      "desc": "Resolve any name across five public encrypted-DNS providers and compare answers.",
-      "meta_title": "DoH / DoT Tester - Compare encrypted DNS resolvers",
-      "meta_description": "Test DNS-over-HTTPS and DNS-over-TLS at Cloudflare, Google, Quad9, AdGuard, NextDNS in parallel. Compare answers, latencies, and port reachability.",
+      "title": "DoH / DoT टेस्टर",
+      "desc": "एक ही नाम को पाँच सार्वजनिक एन्क्रिप्टेड-DNS प्रदाताओं पर हल करें और उत्तर तुलना करें।",
+      "meta_title": "DoH / DoT टेस्टर – एन्क्रिप्टेड DNS की तुलना",
+      "meta_description": "DNS-over-HTTPS और DNS-over-TLS को Cloudflare, Google, Quad9, AdGuard, NextDNS पर समानांतर परखें। उत्तर, विलंब और पोर्ट पहुँच की तुलना करें।",
       "explainer": {
-        "purpose": "The DoH / DoT Tester sends the same query to five major encrypted-DNS providers in parallel and compares answers + latency. Useful for spotting split-horizon results, diagnosing per-provider outages, and confirming outbound 853/TCP is not blocked.",
-        "how_it_works": "For each provider it runs a DoH lookup over RFC 8484 (dns-query endpoint) and a separate TCP probe on port 853 (DoT reachability).\nAnswers are normalised + sorted; if any two providers disagree, the result is flagged as inconsistent.",
-        "when_to_use": "Verify your encrypted-DNS resolver setup works end-to-end.\nDiagnose whether a DNS hiccup is local, ISP-level, or upstream provider-side.\nDetect split-horizon DNS where you receive different answers than the public Internet does.",
-        "limits": "Only checks TCP reachability for DoT - does not run a full TLS handshake against the responder.\nAnswers are observed once; transient propagation differences may produce false \"inconsistent\" flags."
+        "purpose": "DoH / DoT टेस्टर वही क्वेरी पाँच बड़े एन्क्रिप्टेड-DNS प्रदाताओं को समानांतर भेजता है और उत्तर + विलंब की तुलना करता है। split-horizon परिणाम पहचानने, प्रति-प्रदाता आउटेज का निदान करने और यह पुष्टि करने के लिए उपयोगी कि आउटगोइंग 853/TCP अवरुद्ध नहीं है।",
+        "how_it_works": "हर प्रदाता के लिए RFC 8484 (dns-query एंडपॉइंट) पर एक DoH लुकअप और पोर्ट 853 पर अलग TCP प्रोब (DoT पहुँच) चलाता है।\nउत्तर सामान्य + क्रमबद्ध किए जाते हैं; यदि कोई दो प्रदाता असहमत हों, तो परिणाम असंगत के रूप में चिह्नित होता है।",
+        "when_to_use": "पुष्टि करें कि आपका एन्क्रिप्टेड-DNS रिज़ॉल्वर सेटअप एंड-टू-एंड काम करता है।\nनिदान करें कि DNS गड़बड़ी स्थानीय है, ISP स्तर पर या अपस्ट्रीम प्रदाता की ओर।\nsplit-horizon DNS पहचानें जहाँ आपको सार्वजनिक इंटरनेट से भिन्न उत्तर मिलते हैं।",
+        "limits": "DoT के लिए केवल TCP पहुँच जाँचता है – रेस्पॉन्डर के विरुद्ध पूरा TLS हैंडशेक नहीं करता।\nउत्तर एक बार देखे जाते हैं; क्षणिक प्रसार अंतर से झूठे «असंगत» चिह्न बन सकते हैं।"
       }
     },
     "websocket": {
-      "title": "WebSocket Probe",
-      "desc": "Test a WebSocket endpoint: handshake, subprotocols, ping/pong RTT.",
-      "meta_title": "WebSocket Probe - Test wss:// endpoint handshake + RTT",
-      "meta_description": "Probe a WebSocket endpoint with a real client handshake. Measures upgrade latency, captures negotiated subprotocols, runs a ping-pong RTT round trip.",
+      "title": "WebSocket प्रोब",
+      "desc": "किसी WebSocket एंडपॉइंट का परीक्षण: हैंडशेक, सबप्रोटोकॉल, ping/pong RTT।",
+      "meta_title": "WebSocket प्रोब – wss:// हैंडशेक + RTT परीक्षण",
+      "meta_description": "किसी WebSocket एंडपॉइंट को असली क्लाइंट हैंडशेक से परखें। upgrade विलंब मापता है, तयशुदा सबप्रोटोकॉल पकड़ता है और एक ping-pong RTT राउंड ट्रिप चलाता है।",
       "explainer": {
-        "purpose": "The WebSocket Probe opens a real client WebSocket connection against the target URL, captures the handshake latency and any negotiated subprotocols, then exercises ping/pong to measure server response RTT. Reaches further than a plain TCP port check because it actually completes the HTTP-upgrade step.",
-        "how_it_works": "Uses the JDK 21 WebSocket client to open ws:// or wss://, with an SSRF guard on the target host.\nSends a client ping after the handshake and times the matching pong.\nCloses cleanly with code 1000 (Normal Closure) regardless of probe outcome.",
-        "when_to_use": "Verify a WebSocket endpoint is reachable through your edge / load balancer / WAF.\nReproduce a \"WS connection drops on first frame\" report from outside the customer network.\nDiagnose latency for real-time apps (chat, live dashboards) before users complain.",
-        "limits": "Does not send application-layer frames after the handshake - pure transport-layer probe.\nServers that refuse client-initiated pings will return no RTT (which is rendered as \"no pong\")."
+        "purpose": "WebSocket प्रोब लक्ष्य URL से असली क्लाइंट WebSocket कनेक्शन खोलता है, हैंडशेक विलंब और तयशुदा सबप्रोटोकॉल पकड़ता है, फिर सर्वर प्रतिक्रिया RTT मापने के लिए ping/pong करता है। यह सादे TCP पोर्ट जाँच से आगे जाता है क्योंकि यह HTTP-upgrade चरण वास्तव में पूरा करता है।",
+        "how_it_works": "ws:// या wss:// खोलने के लिए JDK 21 WebSocket क्लाइंट का उपयोग करता है, लक्ष्य होस्ट पर SSRF सुरक्षा के साथ।\nहैंडशेक के बाद एक क्लाइंट ping भेजता है और मेल खाते pong का समय मापता है।\nप्रोब परिणाम चाहे जो हो, कोड 1000 (Normal Closure) के साथ साफ़ बंद करता है।",
+        "when_to_use": "पुष्टि करें कि कोई WebSocket एंडपॉइंट आपके edge / लोड बैलेंसर / WAF के माध्यम से पहुँच योग्य है।\nग्राहक नेटवर्क के बाहर से «WS कनेक्शन पहले फ्रेम पर टूटता है» रिपोर्ट दोहराएँ।\nरियल-टाइम ऐप्स (चैट, लाइव डैशबोर्ड) की विलंबता का निदान उपयोगकर्ताओं की शिकायत से पहले करें।",
+        "limits": "हैंडशेक के बाद एप्लिकेशन-लेयर फ्रेम नहीं भेजता – शुद्ध ट्रांसपोर्ट-लेयर प्रोब।\nजो सर्वर क्लाइंट-आरंभित ping अस्वीकार करते हैं, वे कोई RTT नहीं लौटाते («कोई pong नहीं» के रूप में दिखाया जाता है)।"
       }
     }
   },
@@ -908,7 +909,11 @@
     "about_title": "इस टूल के बारे में",
     "how_title": "यह कैसे काम करता है",
     "when_title": "कब उपयोग करें",
-    "limits_title": "सीमाएँ"
+    "limits_title": "सीमाएँ",
+    "faq_what": "{tool} क्या है?",
+    "faq_how": "{tool} कैसे काम करता है?",
+    "faq_when": "{tool} का उपयोग कब करें?",
+    "faq_limits": "{tool} की सीमाएँ क्या हैं?"
   },
   "status": {
     "meta_title_fallback": "स्थिति पृष्ठ",
