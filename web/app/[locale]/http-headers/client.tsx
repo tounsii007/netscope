@@ -11,6 +11,7 @@ import { ShareLink } from "@/components/share-link";
 import { useDeepLink } from "@/lib/use-deep-link";
 import { Link as LinkIcon, AlertCircle } from "lucide-react";
 import { checkTargetGuard } from "@/lib/target-guard";
+import { ResultActions } from "@/components/result-actions";
 
 import { GradeCard }   from "./_pieces/grade-card";
 import { CheckList }   from "./_pieces/check-list";
@@ -116,6 +117,7 @@ export function HeadersClient() {
 
       {data && (
         <div className="space-y-4" aria-live="polite">
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="http-headers" /></div>
           <GradeCard grade={data.grade} score={data.score} status={data.status} url={data.url} />
           <CheckList checks={data.checks} />
           {data.hsts && <HstsPanel hsts={data.hsts} />}

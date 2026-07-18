@@ -12,6 +12,7 @@ import { useRecentTargets } from "@/lib/use-recent-targets";
 import { useDeepLink } from "@/lib/use-deep-link";
 import { isHostOrIp, validateInput } from "@/lib/input-validators";
 import { InputStatus } from "@/components/input-status";
+import { ResultActions } from "@/components/result-actions";
 import {
   ShieldCheck, ShieldAlert, Lock, AlertCircle, Calendar,
   Clock, KeyRound, Award, Globe, Layers,
@@ -139,6 +140,7 @@ export function SslClient() {
 
       {data && (
         <div className="space-y-4" aria-live="polite">
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="ssl-check" /></div>
           {/* Hero summary card */}
           <ResultCard
             className={`relative overflow-hidden border-l-4 ${

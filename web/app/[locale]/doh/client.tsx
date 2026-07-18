@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type DohResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { CheckCircle2, XCircle, AlertTriangle } from "lucide-react";
 
 const TYPES = ["A", "AAAA", "MX", "TXT", "NS", "CNAME", "SOA", "CAA"] as const;
@@ -61,6 +62,7 @@ export function DohClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="doh" /></div>
           <ResultCard>
             <div className="flex items-center gap-3">
               {data.consistent ? (

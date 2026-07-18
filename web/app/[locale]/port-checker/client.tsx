@@ -12,6 +12,7 @@ import { useDeepLink } from "@/lib/use-deep-link";
 import { isHostOrIp, validateInput } from "@/lib/input-validators";
 import { InputStatus } from "@/components/input-status";
 import { checkTargetGuard } from "@/lib/target-guard";
+import { ResultActions } from "@/components/result-actions";
 import { ModeTabs, type Mode } from "@/app/[locale]/port-checker/mode-tabs";
 import { SinglePortResult } from "@/app/[locale]/port-checker/single-result";
 import { ScanResult } from "@/app/[locale]/port-checker/scan-result";
@@ -134,6 +135,10 @@ export function PortCheckerClient() {
     }
   }
 
+  // Whichever mode ran, this is the single result object shown to the
+  // user — used to drive the export bar (Copy / Download JSON).
+  const result = single ?? scan;
+
   return (
     <div className="space-y-6">
       <form onSubmit={run} noValidate className="card space-y-4" aria-label={tn("ports")}>
@@ -237,6 +242,11 @@ export function PortCheckerClient() {
           continuity instead of a flash of empty.
         */}
         {loading && !single && !scan && <SkeletonCard />}
+        {result && (
+          <div className="mb-3 flex justify-end">
+            <ResultActions data={result} name="port-checker" />
+          </div>
+        )}
         {single && <SinglePortResult result={single} />}
         {scan && <ScanResult result={scan} />}
       </div>

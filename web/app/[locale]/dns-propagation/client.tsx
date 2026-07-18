@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type PropagationResult } from "@/lib/api";
 import { Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { CheckCircle2, XCircle } from "lucide-react";
 
 const TYPES = ["A", "AAAA", "MX", "TXT", "NS", "CNAME"];
@@ -46,6 +47,7 @@ export function PropagationClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="dns-propagation" /></div>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label={t("stat_resolvers")} value={data.resolverCount} />
             <Stat label={t("stat_unique")} value={data.uniqueAnswers}

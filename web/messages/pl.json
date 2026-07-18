@@ -529,7 +529,8 @@
     "invalid_host_shape": "nie wygląda jak host lub IP",
     "invalid_email_shape": "nie wygląda jak e-mail",
     "error_timeout": "Przekroczono czas. Serwer nie odpowiedział na czas.",
-    "recent_pick_one": "Wybierz ostatni cel"
+    "recent_pick_one": "Wybierz ostatni cel",
+    "download": "Pobierz"
   },
   "not_found": {
     "code": "404",

@@ -11,6 +11,7 @@ import { SkeletonCard } from "@/components/skeleton";
 import { RecentTargets } from "@/components/recent-targets";
 import { ShareLink } from "@/components/share-link";
 import { InputStatus } from "@/components/input-status";
+import { ResultActions } from "@/components/result-actions";
 import { useRecentTargets } from "@/lib/use-recent-targets";
 import { useDeepLink } from "@/lib/use-deep-link";
 import { isHostOrIp, validateInput } from "@/lib/input-validators";
@@ -167,6 +168,8 @@ export function IpClient({ initial }: { initial?: IpResult }) {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="ip-lookup" /></div>
+
           <LocationBanner data={data} locationLine={locationLine} />
 
           <div className="grid gap-4 lg:grid-cols-3">

@@ -529,7 +529,8 @@
     "invalid_host_shape": "не похоже на хост или IP",
     "invalid_email_shape": "не похоже на email",
     "error_timeout": "Время ожидания истекло. Сервер не ответил вовремя.",
-    "recent_pick_one": "Выберите недавнюю цель"
+    "recent_pick_one": "Выберите недавнюю цель",
+    "download": "Скачать"
   },
   "not_found": {
     "code": "404",

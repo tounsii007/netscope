@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type DkimResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { CheckCircle2, XCircle, AlertTriangle, Key } from "lucide-react";
 
 export function DkimClient() {
@@ -55,6 +56,7 @@ export function DkimClient() {
 
       {data && (
         <ResultCard>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="dkim" /></div>
           <header className="mb-4 flex items-center gap-2">
             {data.result.present
               ? <CheckCircle2 className="h-5 w-5 text-success" />

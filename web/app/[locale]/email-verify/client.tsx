@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type EmailVerifyResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { CheckCircle2, XCircle } from "lucide-react";
 
 export function EmailVerifyClient() {
@@ -45,6 +46,7 @@ export function EmailVerifyClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="email-verify" /></div>
           <ResultCard>
             <div className="flex items-center gap-4">
               <div className="text-6xl font-bold" style={{ color: data.deliverable ? "#10b981" : "#ef4444" }}>

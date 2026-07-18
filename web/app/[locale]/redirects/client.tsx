@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type RedirectResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { ArrowRight, AlertTriangle } from "lucide-react";
 
 export function RedirectsClient() {
@@ -38,6 +39,7 @@ export function RedirectsClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="redirects" /></div>
           <ResultCard>
             <div className="grid gap-3 sm:grid-cols-4">
               <Stat label={t("stat_hops")} value={data.hopCount} />

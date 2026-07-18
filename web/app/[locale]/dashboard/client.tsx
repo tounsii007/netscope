@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type IpResult } from "@/lib/api";
 import { ResultCard } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { SkeletonCard } from "@/components/skeleton";
 import {
   MapPin, Monitor, ShieldAlert, Wifi,
@@ -108,9 +109,11 @@ export function DashboardClient() {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      <SectionCard
-        accent="brand"
+    <>
+      <div className="mb-3 flex justify-end"><ResultActions data={data} name="dashboard" /></div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <SectionCard
+          accent="brand"
         icon={<Wifi className="h-4 w-4" />}
         title={t("section_connection")}
       >
@@ -160,7 +163,8 @@ export function DashboardClient() {
           </div>
         </SectionCard>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

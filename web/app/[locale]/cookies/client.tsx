@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type CookieResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 
 export function CookieClient() {
   const t = useTranslations("cookies");
@@ -37,6 +38,7 @@ export function CookieClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="cookies" /></div>
           <ResultCard>
             <div className="flex items-center gap-4">
               <div className="text-5xl font-bold" style={{

@@ -11,6 +11,7 @@ import { useRecentTargets } from "@/lib/use-recent-targets";
 import { useDeepLink } from "@/lib/use-deep-link";
 import { isHostname, validateInput } from "@/lib/input-validators";
 import { InputStatus } from "@/components/input-status";
+import { ResultActions } from "@/components/result-actions";
 import {
   Server, AlertCircle, Building2, Calendar, Globe2, Hash,
 } from "lucide-react";
@@ -99,6 +100,8 @@ export function WhoisClient() {
       )}
 
       {data && (
+        <>
+        <div className="mb-3 flex justify-end"><ResultActions data={data} name="whois" /></div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
           <ResultCard className="relative overflow-hidden border-l-2 border-l-cyan-brand/50">
             <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold">
@@ -198,6 +201,7 @@ export function WhoisClient() {
             )}
           </ResultCard>
         </div>
+        </>
       )}
     </div>
   );

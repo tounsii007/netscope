@@ -6,6 +6,7 @@ import { AlertTriangle } from "lucide-react";
 import { api, type SubdomainsResult } from "@/lib/api";
 import { normaliseRegistrableDomain } from "@/lib/normalise-host";
 import { ResultCard } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { SubdomainsForm } from "./subdomains-form";
 import { StatsHeader } from "./stats-header";
 import { SubdomainsList } from "./subdomains-list";
@@ -127,6 +128,9 @@ export function SubdomainsClient() {
 
       {data && !data.degraded && (
         <ResultCard>
+          <div className="mb-3 flex justify-end">
+            <ResultActions data={data} name="subdomains" />
+          </div>
           <StatsHeader
             data={data}
             filter={filter}

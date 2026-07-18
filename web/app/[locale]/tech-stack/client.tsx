@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type TechResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { AlertTriangle } from "lucide-react";
 import { normaliseHost } from "@/lib/normalise-host";
 
@@ -41,6 +42,7 @@ export function TechClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="tech-stack" /></div>
           <ResultCard>
             <div className="text-3xl font-semibold">{data.totalDetected}</div>
             <div className="text-sm text-fg-muted">

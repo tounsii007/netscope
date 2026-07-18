@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type RobotsResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 
 export function RobotsClient() {
@@ -38,6 +39,7 @@ export function RobotsClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="robots" /></div>
           <ResultCard>
             <div className="mb-2 flex items-center gap-2">
               {data.robots.status === 200

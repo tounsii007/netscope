@@ -529,7 +529,8 @@
     "invalid_host_shape": "sieht nicht wie Hostname oder IP aus",
     "invalid_email_shape": "sieht nicht wie eine E-Mail aus",
     "error_timeout": "Zeitüberschreitung. Der Server hat nicht rechtzeitig geantwortet.",
-    "recent_pick_one": "Letztes Ziel wählen"
+    "recent_pick_one": "Letztes Ziel wählen",
+    "download": "Herunterladen"
   },
   "not_found": {
     "code": "404",

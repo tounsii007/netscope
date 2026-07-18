@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { ResultCard } from "@/components/tool-shell";
 import { CopyButton } from "@/components/copy-button";
+import { ResultActions } from "@/components/result-actions";
 import { decode, SAMPLE_JWT } from "@/app/[locale]/jwt/jwt-decode";
 import { ClaimsCard } from "@/app/[locale]/jwt/claims-card";
 import { JsonCard } from "@/app/[locale]/jwt/json-card";
@@ -63,6 +64,7 @@ export function JwtClient() {
 
       {decoded && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={decoded} name="jwt" /></div>
           <ClaimsCard payload={decoded.payload} />
           <div className="grid gap-4 lg:grid-cols-2">
             <JsonCard

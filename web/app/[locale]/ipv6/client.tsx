@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AlertTriangle } from "lucide-react";
 import { api, type Ipv6Result } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { normaliseHost } from "@/lib/normalise-host";
 import { ScoreCard } from "@/app/[locale]/ipv6/score-card";
 import { LayerGrid } from "@/app/[locale]/ipv6/layer-grid";
@@ -75,6 +76,9 @@ export function Ipv6Client() {
 
       {data && !unresolved && (
         <>
+          <div className="mb-3 flex justify-end">
+            <ResultActions data={data} name="ipv6" />
+          </div>
           <ScoreCard data={data} />
           <LayerGrid data={data} />
 

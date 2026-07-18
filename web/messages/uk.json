@@ -529,7 +529,8 @@
     "invalid_host_shape": "не схоже на хост або IP",
     "invalid_email_shape": "не схоже на email",
     "error_timeout": "Час очікування вичерпано. Сервер не відповів вчасно.",
-    "recent_pick_one": "Виберіть нещодавню ціль"
+    "recent_pick_one": "Виберіть нещодавню ціль",
+    "download": "Завантажити"
   },
   "not_found": {
     "code": "404",

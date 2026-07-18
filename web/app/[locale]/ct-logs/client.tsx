@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type CtLogsResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 
 export function CtLogsClient() {
@@ -67,6 +68,7 @@ export function CtLogsClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="ct-logs" /></div>
           <ResultCard>
             <div className="mb-3 flex items-baseline gap-3">
               <div className="text-3xl font-bold">{data.totalReturned}</div>

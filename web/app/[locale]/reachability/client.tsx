@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type ReachResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { CheckCircle2, XCircle } from "lucide-react";
 
 export function ReachClient() {
@@ -41,11 +42,14 @@ export function ReachClient() {
       {err && <div className="card border-danger/50 text-danger">{err}</div>}
 
       {data && (
+        <>
+        <div className="mb-3 flex justify-end"><ResultActions data={data} name="reachability" /></div>
         <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-4">
           <Row label="HTTP" ok={data.http?.ok} meta={data.http?.status ? `${data.http.status}` : data.http?.error} latency={data.http?.latencyMs} reachable={t("reachable")} unreachable={t("unreachable")} />
           <Row label={`TCP :${port}`} ok={data.tcp?.ok} meta={data.tcp?.error} latency={data.tcp?.latencyMs} reachable={t("reachable")} unreachable={t("unreachable")} />
           <Row label="Ping" ok={data.ping?.ok} meta={data.ping?.error} latency={data.ping?.latencyMs} reachable={t("reachable")} unreachable={t("unreachable")} />
         </div>
+        </>
       )}
     </div>
   );

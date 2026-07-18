@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type BgpIpResult, type BgpAsnResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 
 export function BgpClient() {
   const t = useTranslations("bgp");
@@ -51,6 +52,7 @@ export function BgpClient() {
 
       {ip && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={ip} name="bgp" /></div>
           <ResultCard>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <Field label={t("field_ip")} value={ip.ip} mono />

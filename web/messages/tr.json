@@ -529,7 +529,8 @@
     "invalid_host_shape": "host veya IP gibi görünmüyor",
     "invalid_email_shape": "e-posta gibi görünmüyor",
     "error_timeout": "Zaman aşımı. Sunucu zamanında yanıt vermedi.",
-    "recent_pick_one": "Son bir hedef seç"
+    "recent_pick_one": "Son bir hedef seç",
+    "download": "İndir"
   },
   "not_found": {
     "code": "404",

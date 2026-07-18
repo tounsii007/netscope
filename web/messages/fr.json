@@ -529,7 +529,8 @@
     "invalid_host_shape": "pas un hôte ou une IP",
     "invalid_email_shape": "pas un e-mail valide",
     "error_timeout": "Délai dépassé. Le serveur n'a pas répondu à temps.",
-    "recent_pick_one": "Choisir une cible récente"
+    "recent_pick_one": "Choisir une cible récente",
+    "download": "Télécharger"
   },
   "not_found": {
     "code": "404",

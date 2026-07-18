@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { Eye, EyeOff, Lock, ShieldAlert, ShieldCheck } from "lucide-react";
 
 async function sha1(text: string): Promise<string> {
@@ -74,6 +75,7 @@ export function PasswordLeakClient() {
 
       {count !== null && (
         <ResultCard className={count > 0 ? "border-danger/50" : "border-success/50"}>
+          <div className="mb-3 flex justify-end"><ResultActions data={{ count }} name="password-leak" /></div>
           <div className="flex items-center gap-4">
             {count === 0
               ? <ShieldCheck className="h-10 w-10 text-success" />

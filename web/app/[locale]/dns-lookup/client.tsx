@@ -14,6 +14,7 @@ import { useRecentTargets } from "@/lib/use-recent-targets";
 import { useDeepLink } from "@/lib/use-deep-link";
 import { checkTargetGuard } from "@/lib/target-guard";
 import { DetailedRecordList } from "@/app/[locale]/dns-lookup/detailed-record-list";
+import { ResultActions } from "@/components/result-actions";
 
 const TYPES = ["A", "AAAA", "MX", "TXT", "CNAME", "NS", "SOA", "CAA"];
 
@@ -155,6 +156,7 @@ export function DnsClient() {
 
       {data && (
         <div className="space-y-4" aria-live="polite">
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="dns-lookup" /></div>
           {/* Header strip: domain + resolved time */}
           <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-bg-card/60 px-4 py-3 text-xs">
             <span className="inline-flex items-center gap-1.5 font-mono text-fg-muted">

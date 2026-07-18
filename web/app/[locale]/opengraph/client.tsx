@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type OgResult } from "@/lib/api";
 import { ResultCard, Spinner } from "@/components/tool-shell";
+import { ResultActions } from "@/components/result-actions";
 import { AlertTriangle } from "lucide-react";
 
 export function OgClient() {
@@ -38,6 +39,7 @@ export function OgClient() {
 
       {data && (
         <>
+          <div className="mb-3 flex justify-end"><ResultActions data={data} name="opengraph" /></div>
           {/* Twitter/Facebook-style card preview */}
           <ResultCard className="overflow-hidden p-0">
             {data.image && (
