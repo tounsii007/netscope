@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "IP 黑名单",
-      "desc": "在 20+ 垃圾邮件 DNSBL 上检查 IP。",
-      "meta_title": "IP 黑名单检测 — 20+ DNSBL",
-      "meta_description": "检查 IP 是否在 20 多个主要垃圾邮件黑名单(Spamhaus、Barracuda、SORBS)上。即时、并行的 DNSBL 查询。",
+      "desc": "在 30+ 垃圾邮件 DNSBL 上检查 IP。",
+      "meta_title": "IP 黑名单检测 — 30+ DNSBL",
+      "meta_description": "检查 IP 是否在 20 多个主要垃圾邮件黑名单(Spamhaus、Barracuda、SpamRats)上。即时、并行的 DNSBL 查询。",
       "explainer": {
-        "purpose": "IP 黑名单检测并行将 IP 与 20+ 知名垃圾邮件 DNSBL (Spamhaus、Barracuda、SORBS、SpamCop 等) 比对。命中时显示原因。对邮件服务器运维和 IT 取证很重要。",
+        "purpose": "IP 黑名单检测并行将 IP 与 30+ 知名垃圾邮件 DNSBL (Spamhaus、Barracuda、SpamRats、SpamCop 等) 比对。命中时显示原因。对邮件服务器运维和 IT 取证很重要。",
         "how_it_works": "每个列表对反转 IP 在 DNSBL 域下进行一次 DNS 查询。\n所有列表并行查询，每个 3 秒超时。\n解析的应答通常含有原因代码。",
         "when_to_use": "当您的邮件被当作垃圾邮件拒收时，检查您的发信 IP 是否已被列入名单。\nISP / 云服务商更换 IP 后复查。\n将日志中的可疑 IP 与 Spamhaus 比对。",
         "limits": "'干净' 的 IP 并不保证安全 — 部分列表是私有的。\n由于 DNSBL TTL 缓存，列入可能延迟显示。"
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "IP 黑名单检测",
-    "subtitle": "并行查询 20+ 主要 DNSBL。",
+    "subtitle": "并行查询 30+ 主要 DNSBL。",
     "placeholder": "IPv4 地址",
     "clean": "干净",
     "listed_on": "{total} 个列表中有 {listed} 个已列入",

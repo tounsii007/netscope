@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "IP blacklist",
-      "desc": "Bir IP'yi 20+ spam DNSBL'inde kontrol et.",
-      "meta_title": "IP blacklist kontrolü — 20+ DNSBL",
-      "meta_description": "Bir IP'nin 20+ büyük spam blacklistinde (Spamhaus, Barracuda, SORBS) olup olmadığını kontrol et. Anlık paralel DNSBL sorguları.",
+      "desc": "Bir IP'yi 30+ spam DNSBL'inde kontrol et.",
+      "meta_title": "IP blacklist kontrolü — 30+ DNSBL",
+      "meta_description": "Bir IP'nin 30+ büyük spam blacklistinde (Spamhaus, Barracuda, SpamRats) olup olmadığını kontrol et. Anlık paralel DNSBL sorguları.",
       "explainer": {
-        "purpose": "IP blacklist kontrolü, bir IP'yi 20+ tanınmış spam DNSBL'ine (Spamhaus, Barracuda, SORBS, SpamCop, …) paralel olarak test eder. İsabetler listelenme nedenini içerir. Posta sunucusu operatörleri ve IT adli bilişimi için önemli.",
+        "purpose": "IP blacklist kontrolü, bir IP'yi 30+ tanınmış spam DNSBL'ine (Spamhaus, Barracuda, SpamRats, SpamCop, …) paralel olarak test eder. İsabetler listelenme nedenini içerir. Posta sunucusu operatörleri ve IT adli bilişimi için önemli.",
         "how_it_works": "DNSBL alanı altında tersine çevrilmiş IP kullanılarak liste başına bir DNS lookup.\nTüm listeler 3 sn timeout ile paralel sorgulanır.\nÇözümlenen yanıtlar genellikle listelenme nedenini ifşa eden bir kod taşır.",
         "when_to_use": "E-postan spam olarak reddedilirken — posta IP'nin listelenip listelenmediğini kontrol et.\nISP / bulut sağlayıcısında IP değişiminden sonra yeniden kontrol et.\nLog'lardaki şüpheli IP'leri Spamhaus'a karşı kontrol et.",
         "limits": "'Temiz' bir IP garanti değildir — bazı listeler özeldir.\nListelenmeler kısaca önbelleğe alınmış olabilir (DNSBL TTL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "IP blacklist kontrolü",
-    "subtitle": "20+ büyük DNSBL'i paralel sorgula.",
+    "subtitle": "30+ büyük DNSBL'i paralel sorgula.",
     "placeholder": "IPv4 adresi",
     "clean": "Temiz",
     "listed_on": "{total} listeden {listed} tanesinde listelendi",

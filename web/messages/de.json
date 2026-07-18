@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "IP-Blacklist",
-      "desc": "IP auf 20+ Spam-DNSBLs prüfen.",
-      "meta_title": "IP-Blacklist-Check — 20+ DNSBLs",
-      "meta_description": "Prüfen, ob eine IP auf 20+ großen Spam-Blacklists steht (Spamhaus, Barracuda, SORBS). Sofortige, parallele DNSBL-Abfragen.",
+      "desc": "IP auf 30+ Spam-DNSBLs prüfen.",
+      "meta_title": "IP-Blacklist-Check — 30+ DNSBLs",
+      "meta_description": "Prüfen, ob eine IP auf 30+ großen Spam-Blacklists steht (Spamhaus, Barracuda, SpamRats). Sofortige, parallele DNSBL-Abfragen.",
       "explainer": {
-        "purpose": "Der IP-Blacklist-Check prüft eine IP gleichzeitig gegen 20+ bekannte Spam-DNSBLs (Spamhaus, Barracuda, SORBS, SpamCop, …). Listet Treffer mit dem Listing-Grund auf. Wichtig für Mail-Server-Betreiber und IT-Forensik.",
+        "purpose": "Der IP-Blacklist-Check prüft eine IP gleichzeitig gegen 30+ bekannte Spam-DNSBLs (Spamhaus, Barracuda, SpamRats, SpamCop, …). Listet Treffer mit dem Listing-Grund auf. Wichtig für Mail-Server-Betreiber und IT-Forensik.",
         "how_it_works": "Pro Liste ein DNS-Lookup unter dem reversed-IP-Format an die DNSBL-Domain.\nAlle Listen werden parallel abgefragt (3 s Timeout je Liste).\nAufgelöste Antworten enthalten oft einen Code, der den Listing-Grund verrät.",
         "when_to_use": "Wenn deine Mails als Spam abgelehnt werden — prüfen, ob deine Mail-IP gelistet ist.\nNach IP-Wechsel beim ISP/Cloud-Provider nochmal prüfen.\nVerdächtige IPs aus Logs gegen Spamhaus prüfen.",
         "limits": "Eine „saubere\" IP ist keine Garantie — manche Listen sind privat.\nEinträge können kurz gecacht sein (DNSBL-TTL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "IP-Blacklist-Prüfung",
-    "subtitle": "20+ große DNSBLs parallel abfragen.",
+    "subtitle": "30+ große DNSBLs parallel abfragen.",
     "placeholder": "IPv4-Adresse",
     "clean": "Sauber",
     "listed_on": "Eingetragen auf {listed} von {total} Listen",

@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "IP Blacklist",
-      "desc": "Check an IP on 20+ spam DNSBLs.",
-      "meta_title": "IP Blacklist Check — 20+ DNSBLs",
-      "meta_description": "Check if an IP is on 20+ major spam blacklists (Spamhaus, Barracuda, SORBS). Instant, parallel DNSBL queries.",
+      "desc": "Check an IP on 30+ spam DNSBLs.",
+      "meta_title": "IP Blacklist Check — 30+ DNSBLs",
+      "meta_description": "Check if an IP is on 30+ major spam blacklists (Spamhaus, Barracuda, SpamRats). Instant, parallel DNSBL queries.",
       "explainer": {
-        "purpose": "IP Blacklist Check tests an IP against 20+ well-known spam DNSBLs (Spamhaus, Barracuda, SORBS, SpamCop, …) in parallel. Hits include the listing reason. Important for mail-server operators and IT forensics.",
+        "purpose": "IP Blacklist Check tests an IP against 30+ well-known spam DNSBLs (Spamhaus, Barracuda, SpamRats, SpamCop, …) in parallel. Hits include the listing reason. Important for mail-server operators and IT forensics.",
         "how_it_works": "One DNS lookup per list using reversed-IP under the DNSBL domain.\nAll lists are queried in parallel with a 3 s timeout each.\nResolved answers often carry a code revealing the listing reason.",
         "when_to_use": "When your mail is being rejected as spam — check whether your mail IP is listed.\nRe-check after an IP change at your ISP / cloud provider.\nCheck suspicious IPs from logs against Spamhaus.",
         "limits": "A 'clean' IP isn't a guarantee — some lists are private.\nListings may be cached briefly (DNSBL TTL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "IP Blacklist Check",
-    "subtitle": "Query 20+ major DNSBLs in parallel.",
+    "subtitle": "Query 30+ major DNSBLs in parallel.",
     "placeholder": "IPv4 address",
     "clean": "Clean",
     "listed_on": "Listed on {listed} of {total} lists",

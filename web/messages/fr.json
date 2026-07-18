@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "Blacklist IP",
-      "desc": "Vérifie une IP sur 20+ DNSBLs anti-spam.",
-      "meta_title": "Vérification blacklist IP — 20+ DNSBLs",
-      "meta_description": "Vérifie si une IP est sur 20+ blacklists anti-spam majeures (Spamhaus, Barracuda, SORBS). Requêtes DNSBL parallèles instantanées.",
+      "desc": "Vérifie une IP sur 30+ DNSBLs anti-spam.",
+      "meta_title": "Vérification blacklist IP — 30+ DNSBLs",
+      "meta_description": "Vérifie si une IP est sur 30+ blacklists anti-spam majeures (Spamhaus, Barracuda, SpamRats). Requêtes DNSBL parallèles instantanées.",
       "explainer": {
-        "purpose": "La vérification blacklist IP teste une IP contre 20+ DNSBLs anti-spam bien connues (Spamhaus, Barracuda, SORBS, SpamCop, …) en parallèle. Les hits incluent la raison du listing. Important pour les opérateurs de serveurs mail et la forensique IT.",
+        "purpose": "La vérification blacklist IP teste une IP contre 30+ DNSBLs anti-spam bien connues (Spamhaus, Barracuda, SpamRats, SpamCop, …) en parallèle. Les hits incluent la raison du listing. Important pour les opérateurs de serveurs mail et la forensique IT.",
         "how_it_works": "Un lookup DNS par liste utilisant l'IP inversée sous le domaine DNSBL.\nToutes les listes sont interrogées en parallèle avec un timeout de 3 s chacune.\nLes réponses résolues portent souvent un code révélant la raison du listing.",
         "when_to_use": "Quand tes mails sont rejetés comme spam — vérifier si ton IP mail est listée.\nRevérifier après un changement d'IP chez ton FAI / fournisseur cloud.\nVérifier des IPs suspectes des logs contre Spamhaus.",
         "limits": "Une IP « propre » n'est pas une garantie — certaines listes sont privées.\nLes listings peuvent être brièvement mis en cache (TTL DNSBL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "Vérification blacklist IP",
-    "subtitle": "Interroger 20+ DNSBL majeures en parallèle.",
+    "subtitle": "Interroger 30+ DNSBL majeures en parallèle.",
     "placeholder": "Adresse IPv4",
     "clean": "Propre",
     "listed_on": "Listée sur {listed} des {total} listes",

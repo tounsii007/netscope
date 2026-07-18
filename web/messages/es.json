@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "Lista negra de IP",
-      "desc": "Comprueba una IP en 20+ DNSBLs anti-spam.",
-      "meta_title": "Comprobación de lista negra de IP — 20+ DNSBLs",
-      "meta_description": "Comprueba si una IP está en 20+ listas negras anti-spam principales (Spamhaus, Barracuda, SORBS). Consultas DNSBL instantáneas y en paralelo.",
+      "desc": "Comprueba una IP en 30+ DNSBLs anti-spam.",
+      "meta_title": "Comprobación de lista negra de IP — 30+ DNSBLs",
+      "meta_description": "Comprueba si una IP está en 30+ listas negras anti-spam principales (Spamhaus, Barracuda, SpamRats). Consultas DNSBL instantáneas y en paralelo.",
       "explainer": {
-        "purpose": "La comprobación de lista negra de IP prueba una IP contra 20+ DNSBLs anti-spam conocidas (Spamhaus, Barracuda, SORBS, SpamCop, …) en paralelo. Los hits incluyen el motivo del listado. Importante para operadores de servidores de correo y forense IT.",
+        "purpose": "La comprobación de lista negra de IP prueba una IP contra 30+ DNSBLs anti-spam conocidas (Spamhaus, Barracuda, SpamRats, SpamCop, …) en paralelo. Los hits incluyen el motivo del listado. Importante para operadores de servidores de correo y forense IT.",
         "how_it_works": "Una consulta DNS por lista usando la IP invertida bajo el dominio DNSBL.\nTodas las listas se consultan en paralelo con un timeout de 3 s cada una.\nLas respuestas resueltas suelen llevar un código que revela el motivo del listado.",
         "when_to_use": "Cuando tu correo está siendo rechazado como spam — comprobar si tu IP de correo está listada.\nVolver a comprobar tras un cambio de IP en tu ISP / proveedor cloud.\nComprobar IPs sospechosas de logs contra Spamhaus.",
         "limits": "Una IP «limpia» no es garantía — algunas listas son privadas.\nLos listados pueden estar cacheados brevemente (TTL DNSBL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "Comprobación de lista negra de IP",
-    "subtitle": "Consultar 20+ DNSBLs principales en paralelo.",
+    "subtitle": "Consultar 30+ DNSBLs principales en paralelo.",
     "placeholder": "Dirección IPv4",
     "clean": "Limpia",
     "listed_on": "Listada en {listed} de {total} listas",

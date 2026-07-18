@@ -13,28 +13,40 @@ import java.util.*;
 import java.util.concurrent.*;
 
 /**
- * Queries 20+ well-known DNSBLs (Spamhaus, Barracuda, SORBS, ...) by reversing
- * the IP and looking up A records. A result (any) means the IP is listed.
- * Purely DNS-based so no API keys required.
+ * Queries 30+ well-known DNSBLs (Spamhaus, Barracuda, SpamCop, Mailspike,
+ * SpamRats, ...) by reversing the IP and looking up A records. A result
+ * (any) means the IP is listed. Purely DNS-based so no API keys required.
  */
-@Tag(name = "IP", description = "Queries 20+ well-known DNSBLs by reversing the IP and looking up A records")
+@Tag(name = "IP", description = "Queries 30+ well-known DNSBLs by reversing the IP and looking up A records")
 @RestController
 @RequestMapping("/api/v1/blacklist")
 public class BlacklistController {
 
+    // Curated for zone liveness as of 2026. Removed the decommissioned
+    // SORBS zones (Proofpoint shut SORBS down June 2024), CBL/abuseat.org
+    // (folded into Spamhaus years ago) and dnsbl.manitu.net (closed). Only
+    // pure blocklists are included — whitelist/combined zones (e.g. the
+    // combined hostkarma zone) are excluded because the aggregator below
+    // treats any A record as "listed", which would misclassify a
+    // whitelist hit as a bad reputation. Each tool run re-checks these
+    // over DNS; there are no API keys or licensing costs.
     private static final List<String> DNSBLS = List.of(
         "zen.spamhaus.org", "bl.spamcop.net", "b.barracudacentral.org",
-        "dnsbl.sorbs.net", "spam.dnsbl.sorbs.net", "web.dnsbl.sorbs.net",
-        "cbl.abuseat.org", "dnsbl-1.uceprotect.net", "dnsbl-2.uceprotect.net",
-        "dnsbl-3.uceprotect.net", "psbl.surriel.com", "bl.blocklist.de",
-        "noptr.spamrats.com", "spam.spamrats.com", "dyna.spamrats.com",
-        "ix.dnsbl.manitu.net", "all.s5h.net", "rbl.efnetrbl.org",
-        "truncate.gbudb.net", "bl.mailspike.net"
+        "dnsbl-1.uceprotect.net", "dnsbl-2.uceprotect.net", "dnsbl-3.uceprotect.net",
+        "psbl.surriel.com", "bl.blocklist.de", "noptr.spamrats.com",
+        "spam.spamrats.com", "dyna.spamrats.com", "all.s5h.net",
+        "rbl.efnetrbl.org", "truncate.gbudb.net", "bl.mailspike.net",
+        "z.mailspike.net", "bl.0spam.org", "dnsbl.dronebl.org",
+        "ips.backscatterer.org", "bl.nordspam.com", "black.junkemailfilter.com",
+        "dnsbl.justspam.org", "ubl.unsubscore.com", "db.wpbl.info",
+        "rbl.interserver.net", "spamsources.fabel.dk", "bl.spameatingmonkey.net",
+        "backscatter.spameatingmonkey.net", "dnsbl.spfbl.net", "korea.services.net",
+        "virus.rbl.jp", "all.rbl.jp", "short.rbl.jp", "bl.suomispam.net"
     );
 
     private final ExecutorService exec = Executors.newVirtualThreadPerTaskExecutor();
 
-    @Operation(summary = "Check IPv4 against 20 public DNSBLs")
+    @Operation(summary = "Check IPv4 against 30+ public DNSBLs")
     @GetMapping("/{ip}")
     public Map<String, Object> check(@PathVariable String ip) {
         if (!ip.matches("^(\\d{1,3}\\.){3}\\d{1,3}$"))

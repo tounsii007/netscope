@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "Blacklist IP",
-      "desc": "Verifica un IP su 20+ DNSBL anti-spam.",
-      "meta_title": "Verifica blacklist IP — 20+ DNSBL",
-      "meta_description": "Verifica se un IP è su 20+ blacklist anti-spam principali (Spamhaus, Barracuda, SORBS). Query DNSBL parallele istantanee.",
+      "desc": "Verifica un IP su 30+ DNSBL anti-spam.",
+      "meta_title": "Verifica blacklist IP — 30+ DNSBL",
+      "meta_description": "Verifica se un IP è su 30+ blacklist anti-spam principali (Spamhaus, Barracuda, SpamRats). Query DNSBL parallele istantanee.",
       "explainer": {
-        "purpose": "La verifica blacklist IP testa un IP contro 20+ DNSBL anti-spam ben note (Spamhaus, Barracuda, SORBS, SpamCop, …) in parallelo. I match includono il motivo del listing. Importante per operatori di server di posta e forensica IT.",
+        "purpose": "La verifica blacklist IP testa un IP contro 30+ DNSBL anti-spam ben note (Spamhaus, Barracuda, SpamRats, SpamCop, …) in parallelo. I match includono il motivo del listing. Importante per operatori di server di posta e forensica IT.",
         "how_it_works": "Un lookup DNS per lista usando l'IP invertito sotto il dominio DNSBL.\nTutte le liste sono interrogate in parallelo con timeout di 3 s ciascuna.\nLe risposte risolte spesso portano un codice che rivela il motivo del listing.",
         "when_to_use": "Quando le tue mail vengono rifiutate come spam — verificare se il tuo IP mail è listato.\nRiverificare dopo un cambio IP presso ISP / provider cloud.\nVerificare IP sospetti dai log contro Spamhaus.",
         "limits": "Un IP «pulito» non è una garanzia — alcune liste sono private.\nI listing possono essere brevemente in cache (TTL DNSBL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "Verifica blacklist IP",
-    "subtitle": "Interroga 20+ DNSBL principali in parallelo.",
+    "subtitle": "Interroga 30+ DNSBL principali in parallelo.",
     "placeholder": "Indirizzo IPv4",
     "clean": "Pulito",
     "listed_on": "Presente in {listed} di {total} liste",

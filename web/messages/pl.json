@@ -297,11 +297,11 @@
     },
     "blacklist": {
       "title": "Czarna lista IP",
-      "desc": "Sprawdź IP na 20+ DNSBL antyspamowych.",
-      "meta_title": "Sprawdzanie czarnej listy IP — 20+ DNSBL",
-      "meta_description": "Sprawdź, czy IP jest na 20+ głównych czarnych listach antyspamowych (Spamhaus, Barracuda, SORBS). Natychmiastowe równoległe zapytania DNSBL.",
+      "desc": "Sprawdź IP na 30+ DNSBL antyspamowych.",
+      "meta_title": "Sprawdzanie czarnej listy IP — 30+ DNSBL",
+      "meta_description": "Sprawdź, czy IP jest na 30+ głównych czarnych listach antyspamowych (Spamhaus, Barracuda, SpamRats). Natychmiastowe równoległe zapytania DNSBL.",
       "explainer": {
-        "purpose": "Sprawdzanie czarnych list IP testuje IP wobec 20+ znanych DNSBL antyspamowych (Spamhaus, Barracuda, SORBS, SpamCop, …) równolegle. Trafienia zawierają powód wpisu. Ważne dla operatorów serwerów pocztowych i forensyki IT.",
+        "purpose": "Sprawdzanie czarnych list IP testuje IP wobec 30+ znanych DNSBL antyspamowych (Spamhaus, Barracuda, SpamRats, SpamCop, …) równolegle. Trafienia zawierają powód wpisu. Ważne dla operatorów serwerów pocztowych i forensyki IT.",
         "how_it_works": "Jeden lookup DNS na listę z odwróconym IP pod domeną DNSBL.\nWszystkie listy odpytywane równolegle z timeoutem 3 s każda.\nRozwiązane odpowiedzi często niosą kod ujawniający powód wpisu.",
         "when_to_use": "Gdy twoje maile są odrzucane jako spam — sprawdź, czy IP pocztowy jest wpisany.\nPonownie sprawdź po zmianie IP u ISP / dostawcy cloud.\nSprawdź podejrzane IP z logów wobec Spamhaus.",
         "limits": "„Czysty” IP nie jest gwarancją — niektóre listy są prywatne.\nWpisy mogą być krótko cache'owane (TTL DNSBL)."
@@ -564,7 +564,7 @@
   },
   "blacklist": {
     "title": "Sprawdzanie czarnych list IP",
-    "subtitle": "Odpytaj 20+ głównych DNSBL-i równolegle.",
+    "subtitle": "Odpytaj 30+ głównych DNSBL-i równolegle.",
     "placeholder": "Adres IPv4",
     "clean": "Czysty",
     "listed_on": "Wpisany na {listed} z {total} list",
