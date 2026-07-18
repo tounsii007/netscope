@@ -64,7 +64,16 @@
     "search_empty": "Brak pasujących narzędzi.",
     "search_navigate": "Nawiguj",
     "search_open": "Otwórz",
-    "search_close": "Zamknij"
+    "search_close": "Zamknij",
+    "keyboard_shortcuts": "Skróty klawiszowe",
+    "shortcut_search": "Szukaj narzędzi",
+    "shortcut_quick_search": "Szybkie wyszukiwanie",
+    "shortcut_help": "Pokaż ten dialog",
+    "shortcut_close": "Zamknij dialog",
+    "shortcut_navigate": "Nawiguj opcjami",
+    "shortcut_select": "Wybierz",
+    "shortcut_footer": "Wskazówka: skróty działają tylko gdy żaden input nie ma fokusu.",
+    "related_tools": "Powiązane narzędzia"
   },
   "auth": {
     "meta_title": "Zaloguj się",
@@ -280,7 +289,7 @@
       "meta_description": "Sprawdź rekordy uwierzytelniania poczty dla dowolnej domeny. Zobacz politykę SPF, wymuszanie DMARC i konfigurację DKIM z ostrzeżeniami.",
       "explainer": {
         "purpose": "Analizator SPF / DKIM / DMARC audytuje uwierzytelnianie poczty domeny — trzy standardy, które razem zapobiegają wysyłaniu maili przez atakujących w twoim imieniu (spoofing, phishing). Wystawia ocenę z konkretnymi sugestiami poprawy.",
-        "how_it_works": "Czyta rekordy TXT: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF jest sprawdzany wobec limitu 10 lookupów; DMARC dla p= i rua=.\nSelektory DKIM są sondowane typowymi nazwami (default, google, mail).",
+        "how_it_works": "Czyta rekordy TXT: v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF jest sprawdzany wobec limitu 10 lookupów; DMARC dla p= i rua=.\nSelektory DKIM są sondowane typowymi nazwami (default, google, mail).",
         "when_to_use": "Audytuj własne uwierzytelnianie poczty przed krytyczną kampanią newsletterową.\nZweryfikuj, że egzekwowanie DMARC (p=quarantine/reject) działa po konfiguracji.\nDiagnozuj problemy ze spoofingiem na domenach klientów.",
         "limits": "Wykrywanie selektora DKIM jest heurystyczne; niestandardowe selektory mogą zostać pominięte.\nNie testuje rzeczywistych ścieżek wysyłki — oceniana jest tylko konfiguracja."
       }
@@ -465,7 +474,8 @@
     "status": "Status",
     "security_policy": "Bezpieczeństwo",
     "aria_label": "Stopka",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "Nowości"
   },
   "guard": {
     "blocked_localhost": "Localhost i adresy pętli zwrotnej są niedozwolone. Użyj publicznego hosta lub adresu IP.",
@@ -509,7 +519,17 @@
     "error_title": "Coś poszło nie tak",
     "retry": "Spróbuj ponownie",
     "back_home": "Powrót do strony głównej",
-    "back_to_top": "Do góry"
+    "back_to_top": "Do góry",
+    "recent": "Ostatnie",
+    "recent_targets": "Ostatnie cele",
+    "recent_forget": "Zapomnij {value}",
+    "share": "Udostępnij",
+    "share_copied": "Skopiowano link!",
+    "invalid_url_shape": "nie wygląda jak URL",
+    "invalid_host_shape": "nie wygląda jak host lub IP",
+    "invalid_email_shape": "nie wygląda jak e-mail",
+    "error_timeout": "Przekroczono czas. Serwer nie odpowiedział na czas.",
+    "recent_pick_one": "Wybierz ostatni cel"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Hosting",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Rezydencyjny"
+    "threat_residential": "Rezydencyjny",
+    "err_hint": "Jeśli problem nie ustępuje, sprawdź czy backend jest dostępny pod /api/v1/me."
   },
   "dns": {
     "title": "Sprawdzanie DNS",
@@ -888,7 +909,11 @@
     "about_title": "O tym narzędziu",
     "how_title": "Jak to działa",
     "when_title": "Kiedy używać",
-    "limits_title": "Ograniczenia"
+    "limits_title": "Ograniczenia",
+    "faq_what": "Czym jest {tool}?",
+    "faq_how": "Jak działa {tool}?",
+    "faq_when": "Kiedy używać {tool}?",
+    "faq_limits": "Jakie są ograniczenia {tool}?"
   },
   "status": {
     "meta_title_fallback": "Strona statusu",
@@ -904,6 +929,12 @@
     "section_incidents": "Historia incydentów",
     "no_incidents": "Nie zgłoszono żadnych incydentów.",
     "incident_resolved": "Rozwiązany"
+  },
+  "changelog": {
+    "meta_title": "Dziennik zmian",
+    "meta_description": "Notatki wydania Traceronix.",
+    "title": "Dziennik zmian",
+    "subtitle": "Co się zmieniło w ostatnich wydaniach."
   },
   "dkim": {
     "placeholder_domain": "example.com",

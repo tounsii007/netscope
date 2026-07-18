@@ -64,7 +64,16 @@
     "search_empty": "No matching tools.",
     "search_navigate": "Navigate",
     "search_open": "Open",
-    "search_close": "Close"
+    "search_close": "Close",
+    "keyboard_shortcuts": "Keyboard shortcuts",
+    "shortcut_search": "Search tools",
+    "shortcut_quick_search": "Quick search",
+    "shortcut_help": "Show this dialog",
+    "shortcut_close": "Close any dialog",
+    "shortcut_navigate": "Navigate options",
+    "shortcut_select": "Select option",
+    "shortcut_footer": "Tip: shortcuts only fire when no input is focused.",
+    "related_tools": "Related tools"
   },
   "auth": {
     "meta_title": "Sign in",
@@ -280,7 +289,7 @@
       "meta_description": "Check email authentication records for any domain. See SPF policy, DMARC enforcement and DKIM setup with warnings.",
       "explainer": {
         "purpose": "SPF / DKIM / DMARC Analyzer audits a domain's email authentication — three standards that together prevent attackers from sending mail in your name (spoofing, phishing). Outputs a grade with concrete improvement suggestions.",
-        "how_it_works": "Reads TXT records: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF is checked against the 10-lookup limit; DMARC for p= and rua=.\nDKIM selectors are probed with common names (default, google, mail).",
+        "how_it_works": "Reads TXT records: v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF is checked against the 10-lookup limit; DMARC for p= and rua=.\nDKIM selectors are probed with common names (default, google, mail).",
         "when_to_use": "Audit your own mail authentication before a critical newsletter campaign.\nVerify DMARC enforcement (p=quarantine/reject) is in effect after setup.\nDiagnose spoofing problems on customer domains.",
         "limits": "DKIM-selector detection is heuristic; custom selectors may be missed.\nDoes not test actual send paths — only configuration is graded."
       }
@@ -465,7 +474,8 @@
     "status": "Status",
     "security_policy": "Security",
     "aria_label": "Footer",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "What's new"
   },
   "guard": {
     "blocked_localhost": "Localhost and loopback addresses are not allowed. Try a public hostname or IP.",
@@ -509,7 +519,17 @@
     "error_title": "Something went wrong",
     "retry": "Try again",
     "back_home": "Back to home",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "recent": "Recent",
+    "recent_targets": "Recent targets",
+    "recent_forget": "Forget {value}",
+    "share": "Share",
+    "share_copied": "Link copied!",
+    "invalid_url_shape": "doesn't look like a URL",
+    "invalid_host_shape": "doesn't look like a hostname or IP",
+    "invalid_email_shape": "doesn't look like an email",
+    "error_timeout": "Request timed out. The server didn't respond in time.",
+    "recent_pick_one": "Pick a recent target"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Hosting",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Residential"
+    "threat_residential": "Residential",
+    "err_hint": "If the problem persists, check the backend is reachable at /api/v1/me."
   },
   "dns": {
     "title": "DNS Lookup",
@@ -888,7 +909,11 @@
     "about_title": "About this tool",
     "how_title": "How it works",
     "when_title": "When to use",
-    "limits_title": "Limits"
+    "limits_title": "Limits",
+    "faq_what": "What is {tool}?",
+    "faq_how": "How does {tool} work?",
+    "faq_when": "When should I use {tool}?",
+    "faq_limits": "What are the limitations of {tool}?"
   },
   "status": {
     "meta_title_fallback": "Status page",
@@ -904,6 +929,12 @@
     "section_incidents": "Incident history",
     "no_incidents": "No incidents reported.",
     "incident_resolved": "Resolved"
+  },
+  "changelog": {
+    "meta_title": "Changelog",
+    "meta_description": "Release notes for Traceronix.",
+    "title": "Changelog",
+    "subtitle": "What changed across recent releases."
   },
   "dkim": {
     "placeholder_domain": "example.com",

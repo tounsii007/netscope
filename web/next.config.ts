@@ -42,6 +42,16 @@ const config: NextConfig = {
     //   already carries a CSP header (which it does, from middleware.ts
     //   with the per-request nonce).
     //
+    //   In DEVELOPMENT we additionally allow 'unsafe-eval' and ws:
+    //   connections so Next.js' React Refresh / HMR runtime works.
+    //   The dev runtime compiles modules with `new Function(...)` and
+    //   `eval(...)` inside @next/react-refresh-utils — without this
+    //   relaxation the page LOADS HTML+CSS but never hydrates, which
+    //   makes the language switcher, command palette, every form
+    //   button etc. completely inert (silent failure — no console
+    //   message in the page itself, only a CSP report). Production
+    //   builds don't need either and keep the stricter policy.
+    //
     //   What this entry STILL achieves:
     //
     //     1. Non-HTML routes that bypass the middleware matcher (the
@@ -80,10 +90,31 @@ const config: NextConfig = {
     //   require-trusted-types-for is NOT enabled until Next.js
     //   officially supports it — adding it now would break SSR
     //   hydration on browsers that enforce it (Chromium-based).
+    const isDev = process.env.NODE_ENV !== "production";
+    // F-RD5-03: in PRODUCTION the static fallback drops 'unsafe-inline'
+    // entirely — the routes this fallback applies to (/_next/static/**,
+    // pre-middleware error pages, maintenance/503) are static-only and
+    // never need inline scripts. In DEVELOPMENT we still allow
+    // 'unsafe-inline' + 'unsafe-eval' so Next.js' React Refresh / HMR
+    // runtime (new Function/eval inside @next/react-refresh-utils) can
+    // hydrate; without it the dev page loads HTML+CSS but stays inert.
+    const scriptSrc = isDev
+      ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+      : "script-src 'self'";
+    // Same-origin ws:/wss: are usually allowed automatically under
+    // `connect-src 'self'`, but Chromium enforces explicit ws:// for
+    // some HMR runtimes. Listing both schemes for localhost in dev is
+    // belt-and-braces and harmless in production where the dev URL
+    // isn't reachable.
+    const connectExtras = isDev
+      ? " ws://localhost:* http://localhost:*"
+      : "";
     const csp = [
       "default-src 'self'",
-      // F-RD5-03: no 'unsafe-inline' — see commentary above.
-      "script-src 'self'",
+      // F-RD5-03 (prod) + HMR (dev): `scriptSrc` is 'self' only in
+      // production and adds 'unsafe-inline'/'unsafe-eval' in dev. See
+      // the `scriptSrc` const above.
+      scriptSrc,
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com",
       "img-src 'self' data: blob: *.openstreetmap.org *.cartocdn.com tile.openstreetmap.org basemaps.cartocdn.com flagcdn.com",
@@ -92,8 +123,9 @@ const config: NextConfig = {
       // `scheme://host[:port]` with no path/query/fragment, no
       // userinfo, https only in prod. Splicing the raw env var would
       // let a misconfigured value smuggle extra CSP tokens or expand
-      // the directive past origin granularity.
-      "connect-src 'self' " + apiOrigin + " api.pwnedpasswords.com",
+      // the directive past origin granularity. `connectExtras` adds the
+      // localhost ws:/http: HMR endpoints in dev only.
+      "connect-src 'self' " + apiOrigin + " api.pwnedpasswords.com" + connectExtras,
       "frame-src 'none'",
       "frame-ancestors 'none'",
       // F-FE-04: base-uri 'none' — we never render <base>, so allow zero

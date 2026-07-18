@@ -64,7 +64,16 @@
     "search_empty": "Совпадений нет.",
     "search_navigate": "Навигация",
     "search_open": "Открыть",
-    "search_close": "Закрыть"
+    "search_close": "Закрыть",
+    "keyboard_shortcuts": "Горячие клавиши",
+    "shortcut_search": "Поиск инструментов",
+    "shortcut_quick_search": "Быстрый поиск",
+    "shortcut_help": "Показать это окно",
+    "shortcut_close": "Закрыть окно",
+    "shortcut_navigate": "Навигация по опциям",
+    "shortcut_select": "Выбрать",
+    "shortcut_footer": "Подсказка: клавиши срабатывают только без фокуса в поле.",
+    "related_tools": "Похожие инструменты"
   },
   "auth": {
     "meta_title": "Войти",
@@ -280,7 +289,7 @@
       "meta_description": "Проверь записи аутентификации почты для любого домена. Посмотри политику SPF, применение DMARC и настройку DKIM с предупреждениями.",
       "explainer": {
         "purpose": "Анализатор SPF / DKIM / DMARC проверяет почтовую аутентификацию домена — три стандарта, которые вместе не дают злоумышленникам отправлять письма от твоего имени (спуфинг, фишинг). Выдаёт оценку с конкретными рекомендациями по улучшению.",
-        "how_it_works": "Читает TXT-записи: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF проверяется на лимит в 10 DNS-запросов; DMARC — на p= и rua=.\nDKIM-селекторы перебираются по стандартным именам (default, google, mail).",
+        "how_it_works": "Читает TXT-записи: v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF проверяется против лимита 10 lookups; DMARC на p= и rua=.\nDKIM-селекторы зондируются стандартными именами (default, google, mail).",
         "when_to_use": "Аудит своей почтовой аутентификации перед критичной рассылкой.\nПроверить, что DMARC enforcement (p=quarantine/reject) в силе после настройки.\nДиагностировать спуфинг-проблемы на клиентских доменах.",
         "limits": "Определение DKIM-селекторов эвристическое; кастомные могут быть пропущены.\nНе тестирует реальные пути отправки — оценивается только конфигурация."
       }
@@ -465,7 +474,8 @@
     "status": "Статус",
     "security_policy": "Безопасность",
     "aria_label": "Подвал",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "Что нового"
   },
   "guard": {
     "blocked_localhost": "Localhost и loopback-адреса не разрешены. Используй публичный хост или IP.",
@@ -509,7 +519,17 @@
     "error_title": "Что-то пошло не так",
     "retry": "Повторить",
     "back_home": "На главную",
-    "back_to_top": "Наверх"
+    "back_to_top": "Наверх",
+    "recent": "Недавние",
+    "recent_targets": "Недавние цели",
+    "recent_forget": "Забыть {value}",
+    "share": "Поделиться",
+    "share_copied": "Ссылка скопирована!",
+    "invalid_url_shape": "не похоже на URL",
+    "invalid_host_shape": "не похоже на хост или IP",
+    "invalid_email_shape": "не похоже на email",
+    "error_timeout": "Время ожидания истекло. Сервер не ответил вовремя.",
+    "recent_pick_one": "Выберите недавнюю цель"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Хостинг",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Резидентный"
+    "threat_residential": "Резидентный",
+    "err_hint": "Если проблема не уходит, проверьте доступность бэкенда по адресу /api/v1/me."
   },
   "dns": {
     "title": "Поиск DNS",
@@ -888,7 +909,11 @@
     "about_title": "Об этом инструменте",
     "how_title": "Как работает",
     "when_title": "Когда использовать",
-    "limits_title": "Ограничения"
+    "limits_title": "Ограничения",
+    "faq_what": "Что такое {tool}?",
+    "faq_how": "Как работает {tool}?",
+    "faq_when": "Когда использовать {tool}?",
+    "faq_limits": "Каковы ограничения {tool}?"
   },
   "status": {
     "meta_title_fallback": "Страница статуса",
@@ -904,6 +929,12 @@
     "section_incidents": "История инцидентов",
     "no_incidents": "Инцидентов не зарегистрировано.",
     "incident_resolved": "Устранён"
+  },
+  "changelog": {
+    "meta_title": "Список изменений",
+    "meta_description": "Заметки о выпуске Traceronix.",
+    "title": "Список изменений",
+    "subtitle": "Что изменилось в последних релизах."
   },
   "dkim": {
     "placeholder_domain": "example.com",

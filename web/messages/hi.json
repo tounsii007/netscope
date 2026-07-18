@@ -64,7 +64,16 @@
     "search_empty": "कोई मेल नहीं।",
     "search_navigate": "नेविगेट करें",
     "search_open": "खोलें",
-    "search_close": "बंद करें"
+    "search_close": "बंद करें",
+    "keyboard_shortcuts": "कीबोर्ड शॉर्टकट",
+    "shortcut_search": "टूल खोजें",
+    "shortcut_quick_search": "त्वरित खोज",
+    "shortcut_help": "यह डायलॉग दिखाएँ",
+    "shortcut_close": "डायलॉग बंद करें",
+    "shortcut_navigate": "विकल्पों में जाएँ",
+    "shortcut_select": "चुनें",
+    "shortcut_footer": "टिप: शॉर्टकट केवल तब काम करते हैं जब कोई इनपुट फोकस में न हो।",
+    "related_tools": "संबंधित टूल"
   },
   "auth": {
     "meta_title": "साइन इन",
@@ -313,7 +322,7 @@
       "title": "पासवर्ड लीक",
       "desc": "k-अनामिता के साथ HIBP जांच — ब्राउज़र नहीं छोड़ता।",
       "meta_title": "पासवर्ड लीक जाँच — HIBP k-Anonymity",
-      "meta_description": "जाँचें कि क्या आपका पासवर्ड ज्ञात डेटा उल्लंघनों में दिखाई देता है। Have I Been Pwned के k-anonymity API का उपयोग करता है — केवल पहले 5 SHA-1 अक्षर भेजे जाते हैं।",
+      "meta_description": "जाँचें कि क्या आपका पासवर्ड ज्ञात डेटा लीक में दिखाई देता है। Have I Been Pwned के k-anonymity API का उपयोग करता है — केवल पहले 5 SHA-1 अक्षर भेजे जाते हैं।",
       "explainer": {
         "purpose": "पासवर्ड लीक जाँच बताती है कि क्या आपका पासवर्ड ज्ञात उल्लंघनों (3B+) में दिखाई देता है। Have I Been Pwned की k-Anonymity API का उपयोग करता है — केवल SHA-1 के पहले 5 अक्षर भेजे जाते हैं।",
         "how_it_works": "ब्राउज़र में पासवर्ड का SHA-1 गणना।\nकेवल पहले 5 अक्षर api.pwnedpasswords.com को भेजे जाते हैं।\nसर्वर उस उपसर्ग वाले सभी hashes लौटाता है; तुलना क्लाइंट पर।",
@@ -465,7 +474,8 @@
     "status": "स्थिति",
     "security_policy": "सुरक्षा",
     "aria_label": "फ़ुटर",
-    "copyright": "© {year} Traceronix।"
+    "copyright": "© {year} Traceronix।",
+    "changelog": "नया क्या है"
   },
   "guard": {
     "blocked_localhost": "Localhost और loopback पते अनुमत नहीं हैं। कृपया सार्वजनिक होस्टनेम या IP डालें।",
@@ -509,7 +519,17 @@
     "error_title": "कुछ गलत हुआ",
     "retry": "पुनः प्रयास करें",
     "back_home": "होम पर वापस",
-    "back_to_top": "ऊपर जाएँ"
+    "back_to_top": "ऊपर जाएँ",
+    "recent": "हाल के",
+    "recent_targets": "हाल के लक्ष्य",
+    "recent_forget": "{value} भूल जाएँ",
+    "share": "शेयर करें",
+    "share_copied": "लिंक कॉपी हुआ!",
+    "invalid_url_shape": "URL नहीं लगता",
+    "invalid_host_shape": "होस्ट या IP नहीं लगता",
+    "invalid_email_shape": "ईमेल नहीं लगता",
+    "error_timeout": "समय समाप्त। सर्वर ने समय पर जवाब नहीं दिया।",
+    "recent_pick_one": "हाल का लक्ष्य चुनें"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "होस्टिंग",
     "threat_vpn": "VPN",
     "threat_proxy": "प्रॉक्सी",
-    "threat_residential": "आवासीय"
+    "threat_residential": "आवासीय",
+    "err_hint": "यदि समस्या बनी रहती है, तो जाँचें कि बैकएंड /api/v1/me पर पहुँच योग्य है।"
   },
   "dns": {
     "title": "DNS लुकअप",
@@ -888,7 +909,11 @@
     "about_title": "इस टूल के बारे में",
     "how_title": "यह कैसे काम करता है",
     "when_title": "कब उपयोग करें",
-    "limits_title": "सीमाएँ"
+    "limits_title": "सीमाएँ",
+    "faq_what": "{tool} क्या है?",
+    "faq_how": "{tool} कैसे काम करता है?",
+    "faq_when": "{tool} का उपयोग कब करें?",
+    "faq_limits": "{tool} की सीमाएँ क्या हैं?"
   },
   "status": {
     "meta_title_fallback": "स्थिति पृष्ठ",
@@ -904,6 +929,12 @@
     "section_incidents": "घटना इतिहास",
     "no_incidents": "कोई घटना दर्ज नहीं की गई है।",
     "incident_resolved": "हल किया गया"
+  },
+  "changelog": {
+    "meta_title": "बदलावों की सूची",
+    "meta_description": "Traceronix रिलीज़ नोट्स।",
+    "title": "बदलावों की सूची",
+    "subtitle": "हाल के रिलीज़ में क्या बदला।"
   },
   "dkim": {
     "placeholder_domain": "example.com",

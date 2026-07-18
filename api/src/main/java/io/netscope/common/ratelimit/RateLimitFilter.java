@@ -95,7 +95,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         res.setHeader("X-RateLimit-Reset",     String.valueOf(resetEpochSec));
 
         if (sw.exceeded()) {
-            TooManyRequestsResponse.write(res, limit, resetEpochSec, "rate limit exceeded");
+            TooManyRequestsResponse.write(req, res, limit, resetEpochSec, "rate limit exceeded");
             return;
         }
         chain.doFilter(req, res);
@@ -116,7 +116,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return true;
         }
         if (sw.exceeded()) {
-            TooManyRequestsResponse.write(res, authEndpointPerMinute, resetEpochSec,
+            TooManyRequestsResponse.write(req, res, authEndpointPerMinute, resetEpochSec,
                 "auth endpoint rate limit exceeded");
             return false;
         }

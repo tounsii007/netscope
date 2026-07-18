@@ -84,19 +84,53 @@ public class SafeHttpClient {
             int status = res.statusCode();
             if (status >= 300 && status < 400) {
                 String location = res.headers().firstValue("location").orElse(null);
-                if (location == null) return res;
-                URI next = req.uri().resolve(location);
-                if (next.getHost() == null) return res;
+                if (location == null || location.isBlank()) {
+                    // Redirect without a Location header is illegal HTTP
+                    // but happens; return the 3xx so the caller can
+                    // surface it as the actual result.
+                    return res;
+                }
+
+                URI next;
+                try {
+                    next = req.uri().resolve(location);
+                } catch (IllegalArgumentException | NullPointerException ex) {
+                    // Malformed Location — keep the 3xx response.
+                    return res;
+                }
+
+                if (next.getHost() == null) {
+                    // Same-path / fragment-only redirect with no host
+                    // info. Treat as terminal.
+                    return res;
+                }
+
+                // Enforce a safe scheme list — http and https only. URI
+                // parser will happily accept file://, gopher://, jar:…
+                // strings; we block them BEFORE hitting the network.
+                String scheme = next.getScheme();
+                if (scheme == null || !(scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https"))) {
+                    throw ApiException.targetBlocked("redirect to unsupported scheme: " + scheme);
+                }
+
+                // Block https → http downgrades. Once we negotiated TLS
+                // we don't accept a plain-text follow — the redirector
+                // is either malicious or misconfigured, both are user
+                // surprises we shouldn't propagate.
+                if ("https".equalsIgnoreCase(req.uri().getScheme()) && "http".equalsIgnoreCase(scheme)) {
+                    throw ApiException.targetBlocked("redirect from https to http is blocked");
+                }
+
                 req = HttpRequest.newBuilder(next)
                     .timeout(req.timeout().orElse(DEFAULT_HOP_TIMEOUT))
                     .header("User-Agent", "NetScope/1.0")
-                    .method(req.method(), HttpRequest.BodyPublishers.noBody())
+                    .method("GET", HttpRequest.BodyPublishers.noBody())
                     .build();
                 continue;
             }
             return res;
         }
-        throw new RuntimeException("too many redirects");
+        throw ApiException.upstreamError("too many redirects (limit " + MAX_REDIRECTS + ")");
     }
 
     /**

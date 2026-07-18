@@ -1,10 +1,17 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Globe, Zap, AlertCircle } from "lucide-react";
 import { api, type DnsResult } from "@/lib/api";
+import { isHostname, validateInput } from "@/lib/input-validators";
+import { InputStatus } from "@/components/input-status";
 import { LoadingButton, ResultCard } from "@/components/tool-shell";
+import { SkeletonCard } from "@/components/skeleton";
+import { RecentTargets } from "@/components/recent-targets";
+import { ShareLink } from "@/components/share-link";
+import { useRecentTargets } from "@/lib/use-recent-targets";
+import { useDeepLink } from "@/lib/use-deep-link";
 import { checkTargetGuard } from "@/lib/target-guard";
 import { DetailedRecordList } from "@/app/[locale]/dns-lookup/detailed-record-list";
 
@@ -21,6 +28,15 @@ export function DnsClient() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [data, setData] = useState<DnsResult | null>(null);
+  const { recent, remember, forget } = useRecentTargets("dns-lookup");
+  const { buildUrl, pushUrl } = useDeepLink({
+    setTarget: setDomain,
+    onAutoRun: () => { run({ preventDefault: () => {} } as unknown as React.FormEvent); },
+  });
+  const hostStatus = useMemo(
+    () => validateInput(domain, isHostname, tc("invalid_host_shape")),
+    [domain, tc],
+  );
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
@@ -39,6 +55,8 @@ export function DnsClient() {
     try {
       const types = Array.from(selected).join(",");
       setData(await api.dns(domain, types));
+      remember(domain);
+      pushUrl(domain);
     } catch (e) { setErr(e instanceof Error ? e.message : "Error"); }
     finally { setLoading(false); }
   }
@@ -59,12 +77,12 @@ export function DnsClient() {
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
             <Globe
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
               aria-hidden="true"
             />
             <input
               id={inputId}
-              className="input pl-9"
+              className="input pl-11"
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
               placeholder="example.com"
@@ -78,6 +96,13 @@ export function DnsClient() {
           <LoadingButton loading={loading} loadingLabel={tc("loading")}>
             {tc("lookup")}
           </LoadingButton>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <RecentTargets recent={recent} onPick={setDomain} onForget={forget} currentValue={domain} />
+            <InputStatus result={hostStatus} />
+          </div>
+          <ShareLink url={buildUrl(domain)} />
         </div>
         <div
           className="flex flex-wrap gap-2"
@@ -115,6 +140,16 @@ export function DnsClient() {
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{err}</span>
+        </div>
+      )}
+
+      {/* Skeleton while the lookup runs and no previous data is on
+          screen — keeps the result area at roughly its eventual
+          height instead of collapsing to zero and bouncing the page. */}
+      {loading && !data && (
+        <div className="grid gap-3 md:grid-cols-2">
+          <SkeletonCard />
+          <SkeletonCard />
         </div>
       )}
 

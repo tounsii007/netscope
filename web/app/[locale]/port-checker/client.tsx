@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type PortCheckResult, type PortScanResult } from "@/lib/api";
 import { LoadingButton } from "@/components/tool-shell";
+import { SkeletonCard } from "@/components/skeleton";
+import { RecentTargets } from "@/components/recent-targets";
+import { ShareLink } from "@/components/share-link";
+import { useRecentTargets } from "@/lib/use-recent-targets";
+import { useDeepLink } from "@/lib/use-deep-link";
+import { isHostOrIp, validateInput } from "@/lib/input-validators";
+import { InputStatus } from "@/components/input-status";
 import { checkTargetGuard } from "@/lib/target-guard";
 import { ModeTabs, type Mode } from "@/app/[locale]/port-checker/mode-tabs";
 import { SinglePortResult } from "@/app/[locale]/port-checker/single-result";
@@ -35,6 +42,27 @@ export function PortCheckerClient() {
   const [err, setErr] = useState<string | null>(null);
   const [single, setSingle] = useState<PortCheckResult | null>(null);
   const [scan, setScan] = useState<PortScanResult | null>(null);
+
+  // Persisted last-5 host strings across reloads. Slug is hand-picked
+  // so this stays stable even if the URL slug changes one day.
+  const { recent, remember, forget } = useRecentTargets("port-checker");
+
+  // ?target= deep-link: prefill the input on landing AND auto-submit
+  // so a shared URL lands the recipient on the results page.
+  // buildUrl is pure (used for Share); pushUrl writes the URL after
+  // a successful submit so the back button isn't trapped per
+  // keystroke.
+  const { buildUrl, pushUrl } = useDeepLink({
+    setTarget,
+    onAutoRun: () => {
+      // Synthesize a submit so the validate/abort/fetch path runs.
+      run({ preventDefault: () => {} } as unknown as React.FormEvent);
+    },
+  });
+  const hostStatus = useMemo(
+    () => validateInput(target, isHostOrIp, tc("invalid_host_shape")),
+    [target, tc],
+  );
 
   // Tracks the in-flight scan so a fresh submit can cancel a slow one.
   // Without this, a user typing then hitting enter, editing, hitting
@@ -89,6 +117,11 @@ export function PortCheckerClient() {
       } else {
         setScan(await api.portScan(target, { fromPort, toPort }, { signal: ac.signal }));
       }
+      // Save the host only when the lookup actually returned a value.
+      // Aborted / failed requests don't pollute the history.
+      remember(target);
+      // Sync the URL so the user can share / bookmark the result.
+      pushUrl(target);
     } catch (e) {
       // AbortError means a fresher submit superseded this one — silent.
       if ((e as Error)?.name === "AbortError") return;
@@ -177,6 +210,13 @@ export function PortCheckerClient() {
             {tc("check")}
           </LoadingButton>
         </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <RecentTargets recent={recent} onPick={setTarget} onForget={forget} currentValue={target} />
+            <InputStatus result={hostStatus} />
+          </div>
+          <ShareLink url={buildUrl(target)} />
+        </div>
       </form>
 
       {err && (
@@ -190,6 +230,13 @@ export function PortCheckerClient() {
       )}
 
       <div aria-live="polite">
+        {/*
+          Skeleton placeholder while the first probe runs. We render
+          ONLY when no result is yet present — subsequent re-submits
+          keep the previous result on screen so the user has visual
+          continuity instead of a flash of empty.
+        */}
+        {loading && !single && !scan && <SkeletonCard />}
         {single && <SinglePortResult result={single} />}
         {scan && <ScanResult result={scan} />}
       </div>

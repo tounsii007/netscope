@@ -7,7 +7,8 @@ import { buildCspWithNonce, generateNonce } from "./lib/csp";
 const intlMiddleware = createMiddleware(routing);
 
 /**
- * Combined Next.js middleware:
+ * Combined Next.js proxy (formerly the `middleware` file convention,
+ * renamed in Next.js 16):
  *   1. Per-IP rate limiting (cheap 429 before hitting upstream)
  *   2. next-intl locale detection & routing
  *   3. CSP nonce — fresh value per request, attached to the response
@@ -24,7 +25,7 @@ const intlMiddleware = createMiddleware(routing);
  * Order matters: rate limit FIRST so abusers don't even cost us a
  * locale-routing decision.
  */
-export default function middleware(req: NextRequest) {
+export default function proxy(req: NextRequest) {
   const start = Date.now();
   const ip = clientIp(req);
 

@@ -1,10 +1,17 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useFormatDate } from "@/lib/format-date";
 import { api, type SslResult } from "@/lib/api";
 import { LoadingButton, ResultCard } from "@/components/tool-shell";
+import { SkeletonCard } from "@/components/skeleton";
+import { RecentTargets } from "@/components/recent-targets";
+import { ShareLink } from "@/components/share-link";
+import { useRecentTargets } from "@/lib/use-recent-targets";
+import { useDeepLink } from "@/lib/use-deep-link";
+import { isHostOrIp, validateInput } from "@/lib/input-validators";
+import { InputStatus } from "@/components/input-status";
 import {
   ShieldCheck, ShieldAlert, Lock, AlertCircle, Calendar,
   Clock, KeyRound, Award, Globe, Layers,
@@ -26,6 +33,15 @@ export function SslClient() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [data, setData] = useState<SslResult | null>(null);
+  const { recent, remember, forget } = useRecentTargets("ssl-check");
+  const { buildUrl, pushUrl } = useDeepLink({
+    setTarget: setHost,
+    onAutoRun: () => { run({ preventDefault: () => {} } as unknown as React.FormEvent); },
+  });
+  const hostStatus = useMemo(
+    () => validateInput(host, isHostOrIp, tc("invalid_host_shape")),
+    [host, tc],
+  );
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
@@ -46,8 +62,11 @@ export function SslClient() {
       return;
     }
     setErr(null); setLoading(true); setData(null);
-    try { setData(await api.ssl(host, port)); }
-    catch (e) { setErr(e instanceof Error ? e.message : "Error"); }
+    try {
+      setData(await api.ssl(host, port));
+      remember(host);
+      pushUrl(host);
+    } catch (e) { setErr(e instanceof Error ? e.message : "Error"); }
     finally { setLoading(false); }
   }
 
@@ -60,12 +79,12 @@ export function SslClient() {
           <div className="relative">
             <label htmlFor={hostId} className="sr-only">{tc("enter_host")}</label>
             <Lock
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
               aria-hidden="true"
             />
             <input
               id={hostId}
-              className="input pl-9"
+              className="input pl-11"
               value={host}
               onChange={(e) => setHost(e.target.value)}
               autoComplete="off"
@@ -92,6 +111,13 @@ export function SslClient() {
             {tc("inspect")}
           </LoadingButton>
         </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <RecentTargets recent={recent} onPick={setHost} onForget={forget} currentValue={host} />
+            <InputStatus result={hostStatus} />
+          </div>
+          <ShareLink url={buildUrl(host)} />
+        </div>
       </form>
 
       {err && (
@@ -101,6 +127,13 @@ export function SslClient() {
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{err}</span>
+        </div>
+      )}
+
+      {loading && !data && (
+        <div className="space-y-3">
+          <SkeletonCard />
+          <SkeletonCard />
         </div>
       )}
 

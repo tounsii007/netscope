@@ -4,7 +4,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { routing } from "@/i18n/routing";
-import { SITE_URL, ogLocale } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { SiteNav } from "@/components/site-nav";
@@ -13,6 +12,10 @@ import { WebVitalsReporter } from "@/components/web-vitals-reporter";
 import { ScrollProgress } from "@/components/floating/scroll-progress";
 import { BackToTop } from "@/components/floating/back-to-top";
 import { ToastProvider } from "@/components/toast/toast";
+import { KeyboardHelp } from "@/components/command-palette/keyboard-help";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationLd, websiteLd } from "@/lib/seo/structured-data";
+import { SITE_NAME, SITE_URL, localizedUrl, hreflangAlternates } from "@/lib/seo/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -22,21 +25,29 @@ type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const url = localizedUrl("/", locale);
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t("title"), template: "%s · Traceronix" },
+    title: { default: t("title"), template: `%s · ${SITE_NAME}` },
     description: t("description"),
-    // Deliberately no openGraph.title/description here: Next.js derives
-    // og:title / og:description from each route's own resolved title +
-    // description. Setting them at the layout would pin every child page's
-    // OG title to the site title. locale/alternateLocale are safe to
-    // inherit — they're per-locale, not per-page.
+    alternates: {
+      canonical: url,
+      languages: hreflangAlternates("/"),
+    },
     openGraph: {
       type: "website",
-      siteName: "Traceronix",
-      ...ogLocale(locale),
+      siteName: SITE_NAME,
+      title: t("title"),
+      description: t("description"),
+      url,
+      locale,
+      alternateLocale: routing.locales.filter((l) => l !== locale),
     },
-    twitter: { card: "summary_large_image" },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
   };
 }
 
@@ -133,6 +144,16 @@ export default async function LocaleLayout({ children, params }: Props) {
         <link rel="preconnect" href="https://basemaps.cartocdn.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://tile.openstreetmap.org" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.pwnedpasswords.com" crossOrigin="anonymous" />
+        {/*
+          Favicon declared manually instead of via the app/icon.png file
+          convention. The convention auto-generates a route at /icon.png
+          which collides with the static asset at public/icon.png that
+          the BrandLink / Hero404 / footer / sign-in <img> tags reference
+          — Next.js then returns 500 for /icon.png with
+          "conflicting public file and page file". Pointing the favicon
+          at the same /public asset keeps both behaviours working.
+        */}
+        <link rel="icon" type="image/png" href="/icon.png" />
       </head>
       <body className="relative min-h-screen bg-bg font-sans antialiased">
         {/* Decorative top-of-page gradient hairline — animated mini-strip
@@ -148,6 +169,10 @@ export default async function LocaleLayout({ children, params }: Props) {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 bg-mesh-2 opacity-[0.12]"
         />
+        {/* Site-wide structured data (Organization + WebSite). Non-
+            executable JSON-LD data block — CSP-safe without a nonce and
+            keeps the tree statically renderable. */}
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <NextIntlClientProvider messages={messages}>
           <ToastProvider>
             {/* Skip-to-content link — invisible until focused. Lets keyboard
@@ -172,6 +197,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             </main>
             <SiteFooter />
             <BackToTop />
+            <KeyboardHelp />
             <WebVitalsReporter />
           </ToastProvider>
         </NextIntlClientProvider>

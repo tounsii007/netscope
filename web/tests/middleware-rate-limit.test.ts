@@ -43,7 +43,7 @@ describe("middleware — rateLimit single-call invariant", () => {
   });
 
   it("calls rateLimit exactly once for a non-vitals request", async () => {
-    const { default: middleware } = await import("@/middleware");
+    const { default: middleware } = await import("@/proxy");
     const { NextRequest } = await import("next/server");
     // Use cf-connecting-ip — added by Cloudflare and not spoofable
     // from outside. The middleware now prefers it over raw XFF.
@@ -63,7 +63,7 @@ describe("middleware — rateLimit single-call invariant", () => {
     // would happily bucket each random XFF value separately, letting
     // an attacker bypass the limit. We expect "unknown" — every
     // request falls into the shared anonymous bucket.
-    const { default: middleware } = await import("@/middleware");
+    const { default: middleware } = await import("@/proxy");
     const { NextRequest } = await import("next/server");
     const req = new NextRequest("https://example.test/en/dns-lookup", {
       headers: { "x-forwarded-for": "1.2.3.4" },
@@ -76,7 +76,7 @@ describe("middleware — rateLimit single-call invariant", () => {
   });
 
   it("skips rateLimit entirely for /api/vitals", async () => {
-    const { default: middleware } = await import("@/middleware");
+    const { default: middleware } = await import("@/proxy");
     const { NextRequest } = await import("next/server");
     const req = new NextRequest("https://example.test/api/vitals", {
       method: "POST",
@@ -94,7 +94,7 @@ describe("middleware — rateLimit single-call invariant", () => {
     // generates an error storm gets 429'd at the worst possible moment.
     // /api/log enforces its own 16 KB body cap so the exemption doesn't
     // turn it into a DoS vector.
-    const { default: middleware } = await import("@/middleware");
+    const { default: middleware } = await import("@/proxy");
     const { NextRequest } = await import("next/server");
     const req = new NextRequest("https://example.test/api/log", {
       method: "POST",

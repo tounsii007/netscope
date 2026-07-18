@@ -64,7 +64,16 @@
     "search_empty": "Eşleşen araç yok.",
     "search_navigate": "Gezin",
     "search_open": "Aç",
-    "search_close": "Kapat"
+    "search_close": "Kapat",
+    "keyboard_shortcuts": "Klavye kısayolları",
+    "shortcut_search": "Araç ara",
+    "shortcut_quick_search": "Hızlı arama",
+    "shortcut_help": "Bu pencereyi göster",
+    "shortcut_close": "Pencereyi kapat",
+    "shortcut_navigate": "Seçenekler arasında gez",
+    "shortcut_select": "Seç",
+    "shortcut_footer": "İpucu: kısayollar yalnızca odakta input yokken çalışır.",
+    "related_tools": "İlgili araçlar"
   },
   "auth": {
     "meta_title": "Giriş yap",
@@ -280,7 +289,7 @@
       "meta_description": "Herhangi bir domain için e-posta kimlik doğrulama kayıtlarını kontrol et. SPF politikasını, DMARC enforcement'ı ve DKIM yapılandırmasını uyarılarla gör.",
       "explainer": {
         "purpose": "SPF / DKIM / DMARC analizörü bir domainin e-posta kimlik doğrulamasını denetler — birlikte saldırganların senin adına e-posta göndermesini (spoofing, phishing) önleyen üç standart. Somut iyileştirme önerileriyle bir derece çıkarır.",
-        "how_it_works": "TXT kayıtlarını okur: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF 10 lookup limitine karşı kontrol edilir; DMARC için p= ve rua=.\nDKIM seçicileri yaygın isimlerle (default, google, mail) sondalanır.",
+        "how_it_works": "TXT kayıtlarını okur: v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF 10 lookup limitine karşı kontrol edilir; DMARC için p= ve rua=.\nDKIM seçicileri yaygın isimlerle (default, google, mail) sondalanır.",
         "when_to_use": "Kritik bir newsletter kampanyası öncesi kendi e-posta kimlik doğrulamanı denetle.\nKurulumdan sonra DMARC enforcement (p=quarantine/reject) etkin olduğunu doğrula.\nMüşteri domainlerindeki spoofing sorunlarını tanıla.",
         "limits": "DKIM seçici tespiti sezgiseldir; özel seçiciler kaçırılabilir.\nGerçek gönderme yollarını test etmez — yalnızca yapılandırma derecelendirilir."
       }
@@ -465,7 +474,8 @@
     "status": "Durum",
     "security_policy": "Güvenlik",
     "aria_label": "Alt bilgi",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "Yenilikler"
   },
   "guard": {
     "blocked_localhost": "Localhost ve loopback adreslerine izin verilmiyor. Genel bir hostname veya IP dene.",
@@ -509,7 +519,17 @@
     "error_title": "Bir şeyler ters gitti",
     "retry": "Tekrar dene",
     "back_home": "Ana sayfaya dön",
-    "back_to_top": "Yukarı çık"
+    "back_to_top": "Yukarı çık",
+    "recent": "Son",
+    "recent_targets": "Son hedefler",
+    "recent_forget": "{value} unutuldu",
+    "share": "Paylaş",
+    "share_copied": "Bağlantı kopyalandı!",
+    "invalid_url_shape": "URL gibi görünmüyor",
+    "invalid_host_shape": "host veya IP gibi görünmüyor",
+    "invalid_email_shape": "e-posta gibi görünmüyor",
+    "error_timeout": "Zaman aşımı. Sunucu zamanında yanıt vermedi.",
+    "recent_pick_one": "Son bir hedef seç"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Hosting",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Konut"
+    "threat_residential": "Konut",
+    "err_hint": "Sorun devam ederse, backend'in /api/v1/me adresinden erişilebilir olduğunu kontrol edin."
   },
   "dns": {
     "title": "DNS araması",
@@ -888,7 +909,11 @@
     "about_title": "Bu araç hakkında",
     "how_title": "Nasıl çalışır",
     "when_title": "Ne zaman kullanılır",
-    "limits_title": "Sınırlamalar"
+    "limits_title": "Sınırlamalar",
+    "faq_what": "{tool} nedir?",
+    "faq_how": "{tool} nasıl çalışır?",
+    "faq_when": "{tool} ne zaman kullanılır?",
+    "faq_limits": "{tool} sınırlamaları nelerdir?"
   },
   "status": {
     "meta_title_fallback": "Durum sayfası",
@@ -904,6 +929,12 @@
     "section_incidents": "Olay geçmişi",
     "no_incidents": "Bildirilen olay yok.",
     "incident_resolved": "Çözüldü"
+  },
+  "changelog": {
+    "meta_title": "Sürüm notları",
+    "meta_description": "Traceronix sürüm notları.",
+    "title": "Sürüm notları",
+    "subtitle": "Son sürümlerde neyin değiştiği."
   },
   "dkim": {
     "placeholder_domain": "example.com",

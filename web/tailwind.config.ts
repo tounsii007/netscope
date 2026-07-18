@@ -8,7 +8,11 @@ const config: Config = {
       colors: {
         bg: { DEFAULT: "#0a0a0a", card: "#111111", elevated: "#161616" },
         border: { DEFAULT: "#262626", subtle: "#1a1a1a" },
-        fg: { DEFAULT: "#fafafa", muted: "#a1a1aa", subtle: "#71717a" },
+        // `subtle` lightened from #71717a (4.1:1 on bg — failed WCAG AA
+        // for the small body/label text it's used for) to #83838d, which
+        // clears 4.5:1 on bg, bg-card and bg-elevated while staying a
+        // clear step below `muted` so the text hierarchy is preserved.
+        fg: { DEFAULT: "#fafafa", muted: "#a1a1aa", subtle: "#83838d" },
         brand: { DEFAULT: "#f97316", hover: "#ea580c", soft: "#fb923c" },
         cyan: { brand: "#06b6d4", soft: "#22d3ee" },
         violet: { brand: "#a855f7", soft: "#c084fc" },

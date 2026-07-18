@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { api, type HeadersResult } from "@/lib/api";
+import { isHttpUrl, validateInput } from "@/lib/input-validators";
+import { InputStatus } from "@/components/input-status";
 import { LoadingButton } from "@/components/tool-shell";
+import { SkeletonCard } from "@/components/skeleton";
+import { ShareLink } from "@/components/share-link";
+import { useDeepLink } from "@/lib/use-deep-link";
 import { Link as LinkIcon, AlertCircle } from "lucide-react";
 import { checkTargetGuard } from "@/lib/target-guard";
 
@@ -27,6 +32,18 @@ export function HeadersClient() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [data, setData] = useState<HeadersResult | null>(null);
+  const { buildUrl, pushUrl } = useDeepLink({
+    setTarget: setUrl,
+    onAutoRun: () => { run({ preventDefault: () => {} } as unknown as React.FormEvent); },
+  });
+
+  // Live URL-shape feedback. useMemo so the regex doesn't re-run on
+  // unrelated state changes; cheap either way but keeps the contract
+  // honest.
+  const urlStatus = useMemo(
+    () => validateInput(url, isHttpUrl, tc("invalid_url_shape")),
+    [url, tc],
+  );
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
@@ -42,21 +59,28 @@ export function HeadersClient() {
       return;
     }
     setErr(null); setLoading(true); setData(null);
-    try { setData(await api.headers(url)); }
-    catch (e) { setErr(e instanceof Error ? e.message : "Error"); }
+    try {
+      setData(await api.headers(url));
+      pushUrl(url);
+    } catch (e) { setErr(e instanceof Error ? e.message : "Error"); }
     finally { setLoading(false); }
   }
 
   return (
     <div className="space-y-6">
-      <form onSubmit={run} noValidate className="card flex flex-col gap-2 sm:flex-row">
+      <form
+        onSubmit={run}
+        noValidate
+        className="card space-y-3"
+      >
+       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <LinkIcon
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
             aria-hidden="true"
           />
           <input
-            className="input pl-9"
+            className="input pl-11"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder={tc("enter_url")}
@@ -71,6 +95,11 @@ export function HeadersClient() {
         <LoadingButton loading={loading} loadingLabel={tc("loading")}>
           {tc("analyze")}
         </LoadingButton>
+       </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <InputStatus result={urlStatus} />
+          <ShareLink url={buildUrl(url)} />
+        </div>
       </form>
 
       {err && (
@@ -82,6 +111,8 @@ export function HeadersClient() {
           <span>{err}</span>
         </div>
       )}
+
+      {loading && !data && <SkeletonCard count={2} />}
 
       {data && (
         <div className="space-y-4" aria-live="polite">

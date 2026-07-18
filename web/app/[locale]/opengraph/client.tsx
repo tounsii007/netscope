@@ -41,8 +41,11 @@ export function OgClient() {
           {/* Twitter/Facebook-style card preview */}
           <ResultCard className="overflow-hidden p-0">
             {data.image && (
+              // Meaningful content (the tool's whole purpose is previewing
+              // this image), so it gets a real alt — the fetched OG title,
+              // falling back to the URL — rather than alt="".
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={data.image} alt="" className="h-64 w-full object-cover" />
+              <img src={data.image} alt={data.title ?? data.url} className="h-64 w-full object-cover" />
             )}
             <div className="p-4">
               <div className="text-xs uppercase text-fg-subtle">{data.url}</div>

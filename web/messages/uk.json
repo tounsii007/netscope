@@ -64,7 +64,16 @@
     "search_empty": "Збігів не знайдено.",
     "search_navigate": "Навігація",
     "search_open": "Відкрити",
-    "search_close": "Закрити"
+    "search_close": "Закрити",
+    "keyboard_shortcuts": "Гарячі клавіші",
+    "shortcut_search": "Пошук інструментів",
+    "shortcut_quick_search": "Швидкий пошук",
+    "shortcut_help": "Показати це вікно",
+    "shortcut_close": "Закрити вікно",
+    "shortcut_navigate": "Навігація опціями",
+    "shortcut_select": "Вибрати",
+    "shortcut_footer": "Підказка: клавіші спрацьовують лише без фокусу в полі.",
+    "related_tools": "Схожі інструменти"
   },
   "auth": {
     "meta_title": "Увійти",
@@ -280,7 +289,7 @@
       "meta_description": "Перевір записи автентифікації пошти для будь-якого домену. Подивися політику SPF, застосування DMARC і конфігурацію DKIM з попередженнями.",
       "explainer": {
         "purpose": "Аналізатор SPF / DKIM / DMARC аудитує поштову автентифікацію домену — три стандарти, які разом запобігають надсиланню атакувальниками листів від твого імені (спуфінг, фішинг). Видає оцінку з конкретними пропозиціями щодо покращення.",
-        "how_it_works": "Читає TXT-записи: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF перевіряється проти ліміту 10 lookups; DMARC на p= і rua=.\nDKIM-селектори зондуються стандартними іменами (default, google, mail).",
+        "how_it_works": "Читає TXT-записи: v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF перевіряється проти ліміту 10 lookups; DMARC на p= і rua=.\nDKIM-селектори зондуються стандартними іменами (default, google, mail).",
         "when_to_use": "Аудит своєї поштової автентифікації перед критичною розсилкою.\nПеревірити, що DMARC enforcement (p=quarantine/reject) діє після налаштування.\nДіагностувати спуфінг-проблеми на клієнтських доменах.",
         "limits": "Виявлення DKIM-селектора евристичне; кастомні селектори можуть бути пропущені.\nНе тестує реальні шляхи відправки — оцінюється лише конфігурація."
       }
@@ -465,7 +474,8 @@
     "status": "Статус",
     "security_policy": "Безпека",
     "aria_label": "Підвал",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "Що нового"
   },
   "guard": {
     "blocked_localhost": "Localhost і loopback-адреси не дозволені. Спробуй публічний хост або IP.",
@@ -509,7 +519,17 @@
     "error_title": "Щось пішло не так",
     "retry": "Повторити",
     "back_home": "На головну",
-    "back_to_top": "Наверх"
+    "back_to_top": "Наверх",
+    "recent": "Нещодавні",
+    "recent_targets": "Нещодавні цілі",
+    "recent_forget": "Забути {value}",
+    "share": "Поділитись",
+    "share_copied": "Посилання скопійовано!",
+    "invalid_url_shape": "не схоже на URL",
+    "invalid_host_shape": "не схоже на хост або IP",
+    "invalid_email_shape": "не схоже на email",
+    "error_timeout": "Час очікування вичерпано. Сервер не відповів вчасно.",
+    "recent_pick_one": "Виберіть нещодавню ціль"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Хостинг",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Резидентний"
+    "threat_residential": "Резидентний",
+    "err_hint": "Якщо проблема залишається, перевірте чи бекенд доступний за адресою /api/v1/me."
   },
   "dns": {
     "title": "Пошук DNS",
@@ -888,7 +909,11 @@
     "about_title": "Про цей інструмент",
     "how_title": "Як це працює",
     "when_title": "Коли використовувати",
-    "limits_title": "Обмеження"
+    "limits_title": "Обмеження",
+    "faq_what": "Що таке {tool}?",
+    "faq_how": "Як працює {tool}?",
+    "faq_when": "Коли використовувати {tool}?",
+    "faq_limits": "Які обмеження має {tool}?"
   },
   "status": {
     "meta_title_fallback": "Сторінка статусу",
@@ -904,6 +929,12 @@
     "section_incidents": "Історія інцидентів",
     "no_incidents": "Інциденти не зареєстровані.",
     "incident_resolved": "Вирішено"
+  },
+  "changelog": {
+    "meta_title": "Журнал змін",
+    "meta_description": "Нотатки до випуску Traceronix.",
+    "title": "Журнал змін",
+    "subtitle": "Що змінилося в останніх релізах."
   },
   "dkim": {
     "placeholder_domain": "example.com",

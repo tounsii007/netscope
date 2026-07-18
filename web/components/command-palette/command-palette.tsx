@@ -177,7 +177,7 @@ export function CommandPalette() {
         <div className="fixed inset-0 z-[60]">
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("search_close")}
             onClick={close}
             className="absolute inset-0 cursor-default bg-black/65 backdrop-blur-md animate-fade-in-up"
             style={{ animationDuration: "180ms" }}
@@ -202,12 +202,12 @@ export function CommandPalette() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                className="w-full bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
+                className="w-full rounded-md bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
               />
               <button
                 type="button"
                 onClick={close}
-                aria-label="Close"
+                aria-label={t("search_close")}
                 className="rounded-md p-1 text-fg-subtle transition hover:bg-bg-elevated hover:text-fg"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -219,7 +219,7 @@ export function CommandPalette() {
               ref={listRef}
               role="listbox"
               aria-label={t("search_tools")}
-              className="max-h-[60vh] overflow-y-auto p-1.5"
+              className="pretty-scroll max-h-[60vh] overflow-y-auto p-1.5"
             >
               {filtered.length === 0 ? (
                 <li className="px-4 py-8 text-center text-sm text-fg-muted">

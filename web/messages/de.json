@@ -64,7 +64,16 @@
     "search_empty": "Keine passenden Tools.",
     "search_navigate": "Navigieren",
     "search_open": "Öffnen",
-    "search_close": "Schließen"
+    "search_close": "Schließen",
+    "keyboard_shortcuts": "Tastenkürzel",
+    "shortcut_search": "Tools suchen",
+    "shortcut_quick_search": "Schnellsuche",
+    "shortcut_help": "Diesen Dialog öffnen",
+    "shortcut_close": "Dialog schließen",
+    "shortcut_navigate": "Optionen navigieren",
+    "shortcut_select": "Auswählen",
+    "shortcut_footer": "Tipp: Kürzel feuern nur wenn kein Input fokussiert ist.",
+    "related_tools": "Verwandte Tools"
   },
   "auth": {
     "meta_title": "Anmelden",
@@ -280,7 +289,7 @@
       "meta_description": "E-Mail-Authentifizierungseinträge für jede Domain prüfen. SPF-Richtlinie, DMARC-Durchsetzung und DKIM-Setup mit Warnungen einsehen.",
       "explainer": {
         "purpose": "SPF / DKIM / DMARC-Analyse prüft die E-Mail-Authentifizierung einer Domain — drei Standards, die zusammen verhindern, dass Angreifer im Namen deiner Domain Mails senden (Spoofing, Phishing). Liefert eine Bewertung mit konkreten Verbesserungsvorschlägen.",
-        "how_it_works": "Liest TXT-Records: v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF wird gegen das 10-Lookup-Limit geprüft, DMARC gegen p= und rua=.\nDKIM-Selektoren werden mit Standardnamen probiert (default, google, mail).",
+        "how_it_works": "Liest TXT-Records: v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF wird gegen Cycle-Limit (10 Lookups) geprüft, DMARC gegen p= und rua=.\nDKIM-Selektoren werden mit Standardnamen probiert (default, google, mail).",
         "when_to_use": "Audit der eigenen Mail-Authentifizierung vor wichtigem Newsletter-Versand.\nNach Einrichtung prüfen, dass DMARC-Enforcement (p=quarantine/reject) wirkt.\nSpoofing-Probleme bei Kunden-Domains diagnostizieren.",
         "limits": "DKIM-Selektor-Erkennung ist heuristisch; Custom-Selektoren werden ggf. nicht gefunden.\nKein Test einzelner Mail-Versand-Pfade — nur die Konfiguration wird gemessen."
       }
@@ -465,7 +474,8 @@
     "status": "Status",
     "security_policy": "Sicherheit",
     "aria_label": "Fußzeile",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "Neuigkeiten"
   },
   "guard": {
     "blocked_localhost": "Localhost- und Loopback-Adressen sind nicht erlaubt. Bitte einen öffentlichen Hostnamen oder eine IP verwenden.",
@@ -509,7 +519,17 @@
     "error_title": "Etwas ist schiefgelaufen",
     "retry": "Erneut versuchen",
     "back_home": "Zurück zur Startseite",
-    "back_to_top": "Nach oben"
+    "back_to_top": "Nach oben",
+    "recent": "Zuletzt",
+    "recent_targets": "Zuletzt verwendete Ziele",
+    "recent_forget": "{value} entfernen",
+    "share": "Teilen",
+    "share_copied": "Link kopiert!",
+    "invalid_url_shape": "sieht nicht wie eine URL aus",
+    "invalid_host_shape": "sieht nicht wie Hostname oder IP aus",
+    "invalid_email_shape": "sieht nicht wie eine E-Mail aus",
+    "error_timeout": "Zeitüberschreitung. Der Server hat nicht rechtzeitig geantwortet.",
+    "recent_pick_one": "Letztes Ziel wählen"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Hosting",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Privat"
+    "threat_residential": "Privat",
+    "err_hint": "Wenn das Problem anhält, prüfe ob das Backend unter /api/v1/me erreichbar ist."
   },
   "dns": {
     "title": "DNS-Abfrage",
@@ -888,7 +909,11 @@
     "about_title": "Über dieses Tool",
     "how_title": "So funktioniert es",
     "when_title": "Wann nutzen",
-    "limits_title": "Grenzen"
+    "limits_title": "Grenzen",
+    "faq_what": "Was ist {tool}?",
+    "faq_how": "Wie funktioniert {tool}?",
+    "faq_when": "Wann sollte ich {tool} verwenden?",
+    "faq_limits": "Was sind die Grenzen von {tool}?"
   },
   "status": {
     "meta_title_fallback": "Status-Seite",
@@ -904,6 +929,12 @@
     "section_incidents": "Störungshistorie",
     "no_incidents": "Keine Störungen gemeldet.",
     "incident_resolved": "Behoben"
+  },
+  "changelog": {
+    "meta_title": "Änderungsverlauf",
+    "meta_description": "Release Notes für Traceronix.",
+    "title": "Änderungsverlauf",
+    "subtitle": "Was sich in letzten Releases geändert hat."
   },
   "dkim": {
     "placeholder_domain": "example.com",

@@ -64,7 +64,16 @@
     "search_empty": "未找到匹配的工具。",
     "search_navigate": "导航",
     "search_open": "打开",
-    "search_close": "关闭"
+    "search_close": "关闭",
+    "keyboard_shortcuts": "键盘快捷键",
+    "shortcut_search": "搜索工具",
+    "shortcut_quick_search": "快速搜索",
+    "shortcut_help": "显示此对话框",
+    "shortcut_close": "关闭对话框",
+    "shortcut_navigate": "导航选项",
+    "shortcut_select": "选择",
+    "shortcut_footer": "提示：仅在没有输入框聚焦时快捷键生效。",
+    "related_tools": "相关工具"
   },
   "auth": {
     "meta_title": "登录",
@@ -280,7 +289,7 @@
       "meta_description": "检查任意域名的邮件认证记录。查看带警告的 SPF 策略、DMARC 强制执行和 DKIM 配置。",
       "explainer": {
         "purpose": "SPF / DKIM / DMARC 分析器审计域名的邮件身份验证 — 三项标准共同防止攻击者以您的名义发送邮件 (欺骗、钓鱼)。输出评级与具体改进建议。",
-        "how_it_works": "读取 TXT 记录：v=spf1、_dmarc.<域>、default._domainkey.<域>。\nSPF 检查 10 次查询上限；DMARC 检查 p= 和 rua=。\nDKIM 选择器尝试常见名称 (default、google、mail)。",
+        "how_it_works": "读取 TXT 记录：v=spf1、_dmarc.‹域›、default._domainkey.‹域›。\nSPF 检查 10 次查询上限；DMARC 检查 p= 和 rua=。\nDKIM 选择器尝试常见名称 (default、google、mail)。",
         "when_to_use": "重要邮件营销前审计自有邮件身份验证。\n部署后验证 DMARC 强制执行 (p=quarantine/reject) 已生效。\n诊断客户域名的欺骗问题。",
         "limits": "DKIM 选择器检测为启发式；自定义选择器可能漏检。\n不测试实际发送路径 — 仅评估配置。"
       }
@@ -465,7 +474,8 @@
     "status": "状态",
     "security_policy": "安全",
     "aria_label": "页脚",
-    "copyright": "© {year} Traceronix。"
+    "copyright": "© {year} Traceronix。",
+    "changelog": "更新内容"
   },
   "guard": {
     "blocked_localhost": "不允许使用 localhost 或回环地址，请输入公共主机名或 IP。",
@@ -509,7 +519,17 @@
     "error_title": "出现错误",
     "retry": "重试",
     "back_home": "返回首页",
-    "back_to_top": "回到顶部"
+    "back_to_top": "回到顶部",
+    "recent": "最近",
+    "recent_targets": "最近的目标",
+    "recent_forget": "忘记 {value}",
+    "share": "分享",
+    "share_copied": "链接已复制!",
+    "invalid_url_shape": "看起来不是 URL",
+    "invalid_host_shape": "看起来不是主机或 IP",
+    "invalid_email_shape": "看起来不是邮箱",
+    "error_timeout": "请求超时。服务器未及时响应。",
+    "recent_pick_one": "选择最近的目标"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "托管",
     "threat_vpn": "VPN",
     "threat_proxy": "代理",
-    "threat_residential": "住宅 IP"
+    "threat_residential": "住宅 IP",
+    "err_hint": "如果问题持续,请检查后端是否可在 /api/v1/me 访问。"
   },
   "dns": {
     "title": "DNS 查询",
@@ -888,7 +909,11 @@
     "about_title": "关于此工具",
     "how_title": "工作原理",
     "when_title": "何时使用",
-    "limits_title": "限制"
+    "limits_title": "限制",
+    "faq_what": "什么是 {tool}？",
+    "faq_how": "{tool} 如何工作？",
+    "faq_when": "何时使用 {tool}？",
+    "faq_limits": "{tool} 有哪些限制？"
   },
   "status": {
     "meta_title_fallback": "状态页面",
@@ -904,6 +929,12 @@
     "section_incidents": "事件历史",
     "no_incidents": "未报告任何事件。",
     "incident_resolved": "已解决"
+  },
+  "changelog": {
+    "meta_title": "更新日志",
+    "meta_description": "Traceronix 发布说明。",
+    "title": "更新日志",
+    "subtitle": "近期版本的变更内容。"
   },
   "dkim": {
     "placeholder_domain": "example.com",

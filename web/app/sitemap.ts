@@ -1,45 +1,64 @@
 import type { MetadataRoute } from "next";
-import { routing } from "@/i18n/routing";
+import { execFileSync } from "node:child_process";
 import { TOOL_LINKS } from "@/lib/tool-links";
-import { absoluteUrl } from "@/lib/seo";
+import { localizedUrl, hreflangAlternates } from "@/lib/seo/site";
 
 /**
- * Multilingual sitemap.
+ * Locale-aware sitemap.
  *
- * Routes are derived from the single-source-of-truth tool registry
- * ({@link TOOL_LINKS}) plus the home route and `/reachability` (a tool
- * page that isn't in the nav registry), so the sitemap can never drift
- * out of sync with the actual routes as tools are added.
+ * Every indexable route is emitted once (at its default-locale URL) with
+ * a full `alternates.languages` hreflang set so Google can discover and
+ * cross-associate all 11 locale variants of each page. The route list is
+ * derived from {@link TOOL_LINKS} — the single source of truth also used
+ * by the nav, home grid and 404 matcher — so a new tool is picked up
+ * automatically instead of drifting out of the sitemap (the previous
+ * hand-maintained list had already lost ct-logs, dkim, doh and
+ * websocket).
  *
- * Every route is emitted once per locale, and each entry carries the full
- * `alternates.languages` (hreflang) set — including `x-default` — so
- * crawlers see the complete locale cluster for each page. `noindex` routes
- * (dashboard, sign-in) and dynamic external-data routes (`/status/*`) are
- * intentionally excluded.
+ * `/reachability` is a public, indexable tool that is intentionally kept
+ * out of the nav's TOOL_LINKS, so it is appended explicitly. Operational
+ * / gated routes (dashboard, sign-in, status) are deliberately excluded
+ * — dashboard and sign-in are `noindex`, and status is not content.
+ *
+ * `lastModified` is the real last-commit date of each page's source
+ * file (resolved at build time from git), not `Date.now()` — emitting
+ * "changed today" for every page on every deploy trains crawlers to
+ * ignore the signal. Falls back to the build time if git history is
+ * unavailable (e.g. a shallow CI checkout of a single commit).
  */
-const ROUTES: string[] = [
-  "/",
-  ...TOOL_LINKS.map((l) => l.href),
-  "/reachability",
-];
+const EXTRA_INDEXABLE = ["/reachability"];
+
+/** Map a route path to its App-Router source file. */
+function pageFile(path: string): string {
+  return path === "/"
+    ? "app/[locale]/page.tsx"
+    : `app/[locale]${path}/page.tsx`;
+}
+
+/** Last git commit date for a file, or null if unavailable. */
+function gitLastModified(file: string): Date | null {
+  try {
+    const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", file], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (!iso) return null;
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? null : d;
+  } catch {
+    return null;
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const buildTime = new Date();
+  const paths = ["/", ...TOOL_LINKS.map((t) => t.href), ...EXTRA_INDEXABLE];
 
-  return ROUTES.flatMap((route) => {
-    // One shared hreflang map per route, reused across its locale entries.
-    const languages: Record<string, string> = {};
-    for (const loc of routing.locales) {
-      languages[loc] = absoluteUrl(loc, route);
-    }
-    languages["x-default"] = absoluteUrl(routing.defaultLocale, route);
-
-    return routing.locales.map((loc) => ({
-      url: absoluteUrl(loc, route),
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: route === "/" ? 1.0 : 0.8,
-      alternates: { languages },
-    }));
-  });
+  return paths.map((path) => ({
+    url: localizedUrl(path, "en"),
+    lastModified: gitLastModified(pageFile(path)) ?? buildTime,
+    changeFrequency: "weekly",
+    priority: path === "/" ? 1.0 : 0.8,
+    alternates: { languages: hreflangAlternates(path) },
+  }));
 }

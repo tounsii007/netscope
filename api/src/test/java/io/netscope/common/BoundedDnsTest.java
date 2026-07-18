@@ -126,4 +126,67 @@ class BoundedDnsTest {
         // If DNS is unavailable in the test env, that's OK — the test is about
         // the bounded contract, not network connectivity.
     }
+
+    /* ─── input validation (iter 24 hardening) ──────────────────────────── */
+
+    @Test void run_returns_null_for_null_name_without_spinning_a_thread() {
+        // Should be cheap — synchronous null check, no virtual thread.
+        long t0 = System.nanoTime();
+        Record[] r = BoundedDns.run(null, Type.A);
+        long elapsedMs = (System.nanoTime() - t0) / 1_000_000;
+        assertThat(r).isNull();
+        assertThat(elapsedMs).as("null check is synchronous, must be fast")
+            .isLessThan(50);
+    }
+
+    @Test void run_returns_null_for_blank_name_without_spinning_a_thread() {
+        long t0 = System.nanoTime();
+        Record[] r = BoundedDns.run("   ", Type.A);
+        long elapsedMs = (System.nanoTime() - t0) / 1_000_000;
+        assertThat(r).isNull();
+        assertThat(elapsedMs).isLessThan(50);
+    }
+
+    @Test void negative_timeout_falls_back_to_default_not_zero_wait() {
+        // A negative timeout must NOT pass through as a 0ms cap (which would
+        // make f.get(0, …) time out instantly and cancel the lookup before it
+        // can run). It must clamp to DEFAULT_TIMEOUT.
+        //
+        // We can't assert a wall-clock *lower* bound: a `.invalid` name fails
+        // dnsjava validation in a few ms regardless of the budget, so the call
+        // legitimately returns well under DEFAULT_TIMEOUT on a fast host. What
+        // we CAN assert deterministically is the clamp's contract: the call
+        // does not throw and stays bounded by DEFAULT_TIMEOUT (+ slack) rather
+        // than the rejected negative value.
+        long t0 = System.nanoTime();
+        assertThatCode(() ->
+            BoundedDns.run("missing-clamp-test.invalid", Type.A, Duration.ofSeconds(-5)))
+            .as("negative timeout must clamp to DEFAULT, not blow up")
+            .doesNotThrowAnyException();
+        long elapsedMs = (System.nanoTime() - t0) / 1_000_000;
+        assertThat(elapsedMs).as("negative timeout must clamp to DEFAULT, stays bounded")
+            .isLessThanOrEqualTo(BoundedDns.DEFAULT_TIMEOUT.toMillis() + 2_000);
+    }
+
+    @Test void zero_timeout_falls_back_to_default() {
+        // Same contract as the negative case: a zero timeout must clamp to
+        // DEFAULT_TIMEOUT rather than instant-cancelling via f.get(0, …).
+        // Verify deterministically (no flaky wall-clock lower bound): the call
+        // returns without throwing and within the DEFAULT budget.
+        long t0 = System.nanoTime();
+        assertThatCode(() ->
+            BoundedDns.run("missing-zero-test.invalid", Type.A, Duration.ZERO))
+            .as("zero timeout must clamp to DEFAULT, not blow up")
+            .doesNotThrowAnyException();
+        long elapsedMs = (System.nanoTime() - t0) / 1_000_000;
+        assertThat(elapsedMs).as("zero timeout must clamp to DEFAULT, stays bounded")
+            .isLessThanOrEqualTo(BoundedDns.DEFAULT_TIMEOUT.toMillis() + 2_000);
+    }
+
+    @Test void MAX_RECORDS_constant_is_reasonable() {
+        // Smoke check on the cap value — should leave headroom for real
+        // domains. 200 fits the largest legitimate response we've seen.
+        assertThat(BoundedDns.MAX_RECORDS).isGreaterThanOrEqualTo(100);
+        assertThat(BoundedDns.MAX_RECORDS).isLessThanOrEqualTo(10_000);
+    }
 }

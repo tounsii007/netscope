@@ -64,7 +64,16 @@
     "search_empty": "Aucun outil correspondant.",
     "search_navigate": "Naviguer",
     "search_open": "Ouvrir",
-    "search_close": "Fermer"
+    "search_close": "Fermer",
+    "keyboard_shortcuts": "Raccourcis clavier",
+    "shortcut_search": "Rechercher des outils",
+    "shortcut_quick_search": "Recherche rapide",
+    "shortcut_help": "Afficher cette boîte",
+    "shortcut_close": "Fermer la boîte",
+    "shortcut_navigate": "Naviguer dans les options",
+    "shortcut_select": "Sélectionner",
+    "shortcut_footer": "Astuce : les raccourcis ne se déclenchent que si aucun champ n'est focus.",
+    "related_tools": "Outils associés"
   },
   "auth": {
     "meta_title": "Connexion",
@@ -280,7 +289,7 @@
       "meta_description": "Vérifie les enregistrements d'authentification e-mail pour tout domaine. Consulte la politique SPF, l'application DMARC et la configuration DKIM, avec avertissements.",
       "explainer": {
         "purpose": "L'analyseur SPF / DKIM / DMARC audite l'authentification e-mail d'un domaine — trois standards qui ensemble empêchent les attaquants d'envoyer du courrier en ton nom (spoofing, phishing). Produit une note avec des suggestions concrètes d'amélioration.",
-        "how_it_works": "Lecture des enregistrements TXT : v=spf1, _dmarc.<domain>, default._domainkey.<domain>.\nSPF est vérifié contre la limite des 10 lookups ; DMARC pour p= et rua=.\nLes sélecteurs DKIM sont sondés avec des noms courants (default, google, mail).",
+        "how_it_works": "Lecture des enregistrements TXT : v=spf1, _dmarc.‹domain›, default._domainkey.‹domain›.\nSPF est vérifié contre la limite des 10 lookups ; DMARC pour p= et rua=.\nLes sélecteurs DKIM sont sondés avec des noms courants (default, google, mail).",
         "when_to_use": "Auditer ta propre authentification mail avant une campagne newsletter critique.\nVérifier que l'application de DMARC (p=quarantine/reject) est bien effective après configuration.\nDiagnostiquer les problèmes de spoofing sur les domaines clients.",
         "limits": "La détection de sélecteur DKIM est heuristique ; les sélecteurs custom peuvent être ratés.\nNe teste pas les vrais chemins d'envoi — seule la configuration est notée."
       }
@@ -465,7 +474,8 @@
     "status": "Statut",
     "security_policy": "Sécurité",
     "aria_label": "Pied de page",
-    "copyright": "© {year} Traceronix."
+    "copyright": "© {year} Traceronix.",
+    "changelog": "Nouveautés"
   },
   "guard": {
     "blocked_localhost": "Localhost et les adresses de bouclage sont interdites. Saisis un nom d'hôte ou une IP publique.",
@@ -509,7 +519,17 @@
     "error_title": "Une erreur est survenue",
     "retry": "Réessayer",
     "back_home": "Retour à l'accueil",
-    "back_to_top": "Retour en haut"
+    "back_to_top": "Retour en haut",
+    "recent": "Récents",
+    "recent_targets": "Cibles récentes",
+    "recent_forget": "Oublier {value}",
+    "share": "Partager",
+    "share_copied": "Lien copié !",
+    "invalid_url_shape": "ne ressemble pas à une URL",
+    "invalid_host_shape": "pas un hôte ou une IP",
+    "invalid_email_shape": "pas un e-mail valide",
+    "error_timeout": "Délai dépassé. Le serveur n'a pas répondu à temps.",
+    "recent_pick_one": "Choisir une cible récente"
   },
   "not_found": {
     "code": "404",
@@ -599,7 +619,8 @@
     "threat_hosting": "Hébergement",
     "threat_vpn": "VPN",
     "threat_proxy": "Proxy",
-    "threat_residential": "Résidentiel"
+    "threat_residential": "Résidentiel",
+    "err_hint": "Si le problème persiste, vérifiez que le backend est joignable à /api/v1/me."
   },
   "dns": {
     "title": "Recherche DNS",
@@ -888,7 +909,11 @@
     "about_title": "À propos de cet outil",
     "how_title": "Comment ça marche",
     "when_title": "Quand l'utiliser",
-    "limits_title": "Limites"
+    "limits_title": "Limites",
+    "faq_what": "Qu’est-ce que {tool} ?",
+    "faq_how": "Comment fonctionne {tool} ?",
+    "faq_when": "Quand utiliser {tool} ?",
+    "faq_limits": "Quelles sont les limites de {tool} ?"
   },
   "status": {
     "meta_title_fallback": "Page de statut",
@@ -904,6 +929,12 @@
     "section_incidents": "Historique des incidents",
     "no_incidents": "Aucun incident signalé.",
     "incident_resolved": "Résolu"
+  },
+  "changelog": {
+    "meta_title": "Journal des changements",
+    "meta_description": "Notes de version de Traceronix.",
+    "title": "Journal des changements",
+    "subtitle": "Ce qui a changé dans les dernières versions."
   },
   "dkim": {
     "placeholder_domain": "example.com",
