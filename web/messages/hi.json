@@ -73,7 +73,8 @@
     "shortcut_navigate": "विकल्पों में जाएँ",
     "shortcut_select": "चुनें",
     "shortcut_footer": "टिप: शॉर्टकट केवल तब काम करते हैं जब कोई इनपुट फोकस में न हो।",
-    "related_tools": "संबंधित टूल"
+    "related_tools": "संबंधित टूल",
+    "toggle_theme": "थीम बदलें"
   },
   "auth": {
     "meta_title": "साइन इन",

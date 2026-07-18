@@ -73,7 +73,8 @@
     "shortcut_navigate": "Навигация по опциям",
     "shortcut_select": "Выбрать",
     "shortcut_footer": "Подсказка: клавиши срабатывают только без фокуса в поле.",
-    "related_tools": "Похожие инструменты"
+    "related_tools": "Похожие инструменты",
+    "toggle_theme": "Сменить тему"
   },
   "auth": {
     "meta_title": "Войти",

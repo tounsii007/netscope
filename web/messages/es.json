@@ -73,7 +73,8 @@
     "shortcut_navigate": "Navegar opciones",
     "shortcut_select": "Seleccionar",
     "shortcut_footer": "Consejo: los atajos solo funcionan si no hay un campo enfocado.",
-    "related_tools": "Herramientas relacionadas"
+    "related_tools": "Herramientas relacionadas",
+    "toggle_theme": "Cambiar tema"
   },
   "auth": {
     "meta_title": "Iniciar sesión",

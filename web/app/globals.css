@@ -4,15 +4,61 @@
 
 :root {
   color-scheme: dark;
-  /* Surface tokens used by glass utilities — keeping them as CSS vars
-     lets a future light theme override just two values instead of
-     duplicating every utility. */
+  /* Neutral channel tokens (space-separated RGB) consumed by Tailwind's
+     bg-/border-/text- utilities via rgb(var(--c-*) / <alpha-value>).
+     These are the DARK defaults; the light theme redefines them below. */
+  --c-bg: 10 10 10;            /* #0a0a0a */
+  --c-bg-card: 17 17 17;       /* #111111 */
+  --c-bg-elevated: 22 22 22;   /* #161616 */
+  --c-border: 38 38 38;        /* #262626 */
+  --c-border-subtle: 26 26 26; /* #1a1a1a */
+  --c-fg: 250 250 250;         /* #fafafa */
+  --c-fg-muted: 161 161 170;   /* #a1a1aa */
+  --c-fg-subtle: 131 131 141;  /* #83838d */
+  /* Surface tokens used by glass/grid utilities. */
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.08);
   --grid-line: rgba(255, 255, 255, 0.035);
 }
 
-html, body { background: #0a0a0a; color: #fafafa; }
+/* Light theme — applied when the user has explicitly chosen it (cookie →
+   [data-theme="light"] on <html>) OR when the OS prefers light and the
+   user hasn't forced dark. Contrast checked: fg 12.9:1, fg-muted 6.4:1,
+   fg-subtle 4.6:1 on the card surface. */
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { color-scheme: light; }
+}
+:root[data-theme="light"] {
+  --c-bg: 247 248 250;         /* #f7f8fa */
+  --c-bg-card: 255 255 255;    /* #ffffff */
+  --c-bg-elevated: 240 243 247;/* #f0f3f7 */
+  --c-border: 219 225 233;     /* #dbe1e9 */
+  --c-border-subtle: 233 237 243;/* #e9edf3 */
+  --c-fg: 16 23 33;            /* #101721 */
+  --c-fg-muted: 78 89 104;     /* #4e5968 */
+  --c-fg-subtle: 105 116 131;  /* #697483 */
+  --glass-bg: rgba(15, 23, 42, 0.035);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --grid-line: rgba(15, 23, 42, 0.045);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --c-bg: 247 248 250;
+    --c-bg-card: 255 255 255;
+    --c-bg-elevated: 240 243 247;
+    --c-border: 219 225 233;
+    --c-border-subtle: 233 237 243;
+    --c-fg: 16 23 33;
+    --c-fg-muted: 78 89 104;
+    --c-fg-subtle: 105 116 131;
+    --glass-bg: rgba(15, 23, 42, 0.035);
+    --glass-border: rgba(15, 23, 42, 0.09);
+    --grid-line: rgba(15, 23, 42, 0.045);
+  }
+}
+
+html, body { background: rgb(var(--c-bg)); color: rgb(var(--c-fg)); }
 
 /* Smoother scroll feel for in-page anchor jumps, but respect users
    who have asked the OS to reduce motion. */
@@ -22,7 +68,8 @@ html { scroll-behavior: smooth; }
    against the dark surface without screaming brand orange. */
 ::selection {
   background: rgba(249, 115, 22, 0.28);
-  color: #fff;
+  /* No forced text color: keep the element's own fg so selected text
+     stays legible on both dark and light grounds. */
 }
 
 /* Custom scrollbar — keep it thin and brand-aware on the few overflow
@@ -31,14 +78,14 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--c-fg) / 0.14);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover { background: rgba(249, 115, 22, 0.45); background-clip: padding-box; }
 ::-webkit-scrollbar-corner { background: transparent; }
-* { scrollbar-color: rgba(255,255,255,0.12) transparent; scrollbar-width: thin; }
+* { scrollbar-color: rgb(var(--c-fg) / 0.18) transparent; scrollbar-width: thin; }
 
 /* Higher-contrast scrollbar variant for nested overflow regions that
    sit on dark bg-elevated / bg-card surfaces — the default
@@ -53,14 +100,14 @@ html { scroll-behavior: smooth; }
    mobile drawer body — sit on #161616-ish and need a brighter thumb.
    Keep both utilities so designers can pick per region. */
 .pretty-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgb(var(--c-fg) / 0.24);
   background-clip: padding-box;
 }
 .pretty-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(249, 115, 22, 0.55);
   background-clip: padding-box;
 }
-.pretty-scroll { scrollbar-color: rgba(255,255,255,0.22) transparent; }
+.pretty-scroll { scrollbar-color: rgb(var(--c-fg) / 0.28) transparent; }
 
 /* Respect users who've asked the OS to reduce motion. We keep the
    appearance (colors, layout) but cap animation duration to 1ms and

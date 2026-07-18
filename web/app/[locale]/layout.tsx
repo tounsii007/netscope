@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -67,8 +67,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * this file.
  */
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
+  // Address-bar tint follows the OS preference (an explicit in-app choice
+  // can differ slightly from the bar, which is acceptable).
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -107,8 +112,20 @@ export default async function LocaleLayout({ children, params }: Props) {
   // could be statically optimised and lose the per-request scope its
   // nested components rely on.
   await headers();
+  // Theme: an explicit user choice is persisted in the `theme` cookie and
+  // set as data-theme on <html> during SSR (no flash, no inline script —
+  // CSP-safe). With no cookie, data-theme is omitted and CSS's
+  // prefers-color-scheme drives the initial paint from the OS setting.
+  const themeCookie = (await cookies()).get("theme")?.value;
+  const theme = themeCookie === "light" || themeCookie === "dark" ? themeCookie : undefined;
   return (
-    <html lang={locale} dir={dir} className={`dark ${inter.variable} ${mono.variable}`}>
+    <html
+      lang={locale}
+      dir={dir}
+      data-theme={theme}
+      suppressHydrationWarning
+      className={`${inter.variable} ${mono.variable}`}
+    >
       <head>
         {/* F-FE-03: The previous <meta http-equiv="x-csp-nonce"> tag
             published the per-request nonce into the DOM, where any

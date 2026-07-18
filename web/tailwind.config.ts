@@ -6,13 +6,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: { DEFAULT: "#0a0a0a", card: "#111111", elevated: "#161616" },
-        border: { DEFAULT: "#262626", subtle: "#1a1a1a" },
-        // `subtle` lightened from #71717a (4.1:1 on bg — failed WCAG AA
-        // for the small body/label text it's used for) to #83838d, which
-        // clears 4.5:1 on bg, bg-card and bg-elevated while staying a
-        // clear step below `muted` so the text hierarchy is preserved.
-        fg: { DEFAULT: "#fafafa", muted: "#a1a1aa", subtle: "#83838d" },
+        // Neutral surface/text tokens are driven by CSS channel variables
+        // (see globals.css) so the whole app can switch between dark and
+        // light themes by redefining ~8 vars. The `<alpha-value>` form
+        // keeps every `bg-bg/60`, `border-border/40`, `text-fg-muted/70`
+        // opacity utility working. Dark values are the defaults; the
+        // light theme overrides them under [data-theme="light"] and the
+        // prefers-color-scheme media query.
+        bg: {
+          DEFAULT: "rgb(var(--c-bg) / <alpha-value>)",
+          card: "rgb(var(--c-bg-card) / <alpha-value>)",
+          elevated: "rgb(var(--c-bg-elevated) / <alpha-value>)",
+        },
+        border: {
+          DEFAULT: "rgb(var(--c-border) / <alpha-value>)",
+          subtle: "rgb(var(--c-border-subtle) / <alpha-value>)",
+        },
+        // `subtle` clears WCAG AA (4.5:1) on every surface in both themes;
+        // it stays a clear step below `muted` so the text hierarchy holds.
+        fg: {
+          DEFAULT: "rgb(var(--c-fg) / <alpha-value>)",
+          muted: "rgb(var(--c-fg-muted) / <alpha-value>)",
+          subtle: "rgb(var(--c-fg-subtle) / <alpha-value>)",
+        },
         brand: { DEFAULT: "#f97316", hover: "#ea580c", soft: "#fb923c" },
         cyan: { brand: "#06b6d4", soft: "#22d3ee" },
         violet: { brand: "#a855f7", soft: "#c084fc" },

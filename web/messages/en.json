@@ -73,7 +73,8 @@
     "shortcut_navigate": "Navigate options",
     "shortcut_select": "Select option",
     "shortcut_footer": "Tip: shortcuts only fire when no input is focused.",
-    "related_tools": "Related tools"
+    "related_tools": "Related tools",
+    "toggle_theme": "Toggle theme"
   },
   "auth": {
     "meta_title": "Sign in",

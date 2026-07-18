@@ -73,7 +73,8 @@
     "shortcut_navigate": "导航选项",
     "shortcut_select": "选择",
     "shortcut_footer": "提示：仅在没有输入框聚焦时快捷键生效。",
-    "related_tools": "相关工具"
+    "related_tools": "相关工具",
+    "toggle_theme": "切换主题"
   },
   "auth": {
     "meta_title": "登录",

@@ -73,7 +73,8 @@
     "shortcut_navigate": "Nawiguj opcjami",
     "shortcut_select": "Wybierz",
     "shortcut_footer": "Wskazówka: skróty działają tylko gdy żaden input nie ma fokusu.",
-    "related_tools": "Powiązane narzędzia"
+    "related_tools": "Powiązane narzędzia",
+    "toggle_theme": "Zmień motyw"
   },
   "auth": {
     "meta_title": "Zaloguj się",

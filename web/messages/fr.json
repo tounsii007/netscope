@@ -73,7 +73,8 @@
     "shortcut_navigate": "Naviguer dans les options",
     "shortcut_select": "Sélectionner",
     "shortcut_footer": "Astuce : les raccourcis ne se déclenchent que si aucun champ n'est focus.",
-    "related_tools": "Outils associés"
+    "related_tools": "Outils associés",
+    "toggle_theme": "Changer de thème"
   },
   "auth": {
     "meta_title": "Connexion",

@@ -73,7 +73,8 @@
     "shortcut_navigate": "Optionen navigieren",
     "shortcut_select": "Auswählen",
     "shortcut_footer": "Tipp: Kürzel feuern nur wenn kein Input fokussiert ist.",
-    "related_tools": "Verwandte Tools"
+    "related_tools": "Verwandte Tools",
+    "toggle_theme": "Design wechseln"
   },
   "auth": {
     "meta_title": "Anmelden",
