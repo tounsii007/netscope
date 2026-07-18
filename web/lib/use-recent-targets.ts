@@ -38,6 +38,7 @@ export function useRecentTargets(toolSlug: string): {
         // Defensive: drop non-string entries and cap length. A
         // corrupted entry from a stale version shouldn't crash the
         // dropdown.
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage once on mount
         setRecent(
           parsed
             .filter((x): x is string => typeof x === "string" && x.length > 0)

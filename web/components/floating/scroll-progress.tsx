@@ -23,6 +23,7 @@ export function ScrollProgress() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reduced-motion is only readable on the client after mount
       setVisible(false);
       return;
     }

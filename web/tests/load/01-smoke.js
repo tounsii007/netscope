@@ -25,7 +25,7 @@ export const options = {
   thresholds: SLA_THRESHOLDS,
 };
 
-export default function () {
+export default function scenario() {
   hitRandomEndpoint();
   // Throttle each VU so we don't hammer at full throttle — smoke is
   // for "does it work at all", not "what's the ceiling".

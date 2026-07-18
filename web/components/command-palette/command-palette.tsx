@@ -129,6 +129,7 @@ export function CommandPalette() {
 
   // Close on route change.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close the palette when the route changes
     setOpen(false);
   }, [pathname]);
 

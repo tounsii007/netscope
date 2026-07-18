@@ -57,8 +57,10 @@ export function DashboardClient() {
   }, [tc]);
 
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- client-only screen/timezone, only knowable after mount */
     setScreen(`${window.screen.width}×${window.screen.height} @ ${window.devicePixelRatio}x`);
     setTz(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    /* eslint-enable react-hooks/set-state-in-effect */
     return fetchIp();
     // attempt is in the deps so clicking Retry kicks a fresh request.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -28,8 +28,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- resolve the client theme (DOM attr / matchMedia) after mount */
     setTheme(resolveTheme());
     setMounted(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   function toggle() {

@@ -46,7 +46,7 @@ const WS_TARGETS   = [
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-export default function () {
+export default function scenario() {
   const probe = Math.floor(Math.random() * 4);
   let res;
   switch (probe) {

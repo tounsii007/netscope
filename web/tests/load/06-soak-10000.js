@@ -40,7 +40,7 @@ export const options = {
   },
 };
 
-export default function () {
+export default function scenario() {
   hitRandomEndpoint();
   sleep(Math.random() * 0.3);
 }

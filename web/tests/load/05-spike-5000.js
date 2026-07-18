@@ -44,7 +44,7 @@ export const options = {
   },
 };
 
-export default function () {
+export default function scenario() {
   hitRandomEndpoint();
   // Tiny think time — under spike conditions VUs are essentially
   // open-loop arrivals, so this is mostly noise.

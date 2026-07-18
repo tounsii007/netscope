@@ -28,7 +28,7 @@ export const options = {
   thresholds: SLA_THRESHOLDS,
 };
 
-export default function () {
+export default function scenario() {
   hitRandomEndpoint();
   sleep(Math.random() * 0.5 + 0.2);
 }

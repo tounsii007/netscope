@@ -89,7 +89,10 @@ export default async function LocaleLayout({ children, params }: Props) {
     !(routing.locales as readonly string[]).includes(locale)
   ) notFound();
   const messages = await getMessages();
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  // All 11 configured locales are LTR (see i18n/routing.ts). If an RTL
+  // locale (ar/he/fa/…) is ever added, switch this to a membership check
+  // against an RTL-locale set rather than a single hardcoded "ar".
+  const dir = "ltr";
   const t = await getTranslations({ locale, namespace: "nav" });
   // Per-request CSP nonce: middleware.ts attaches a fresh value to the
   // request headers AND surfaces it on the response Content-Security-

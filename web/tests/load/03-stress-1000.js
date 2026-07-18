@@ -36,7 +36,7 @@ export const options = {
   },
 };
 
-export default function () {
+export default function scenario() {
   hitRandomEndpoint();
   // Negligible sleep — we want each VU pushing as hard as the network
   // allows so 1000 VUs really mean ~1000 in-flight requests.

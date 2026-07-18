@@ -20,17 +20,21 @@ export function LocalTime({ tz }: { tz?: string }) {
   }, []);
 
   if (!tz) return null;
+  // Compute the string outside the JSX: an unknown IANA zone makes Intl
+  // throw, and building JSX inside try/catch is an error-boundary footgun
+  // (the throw escapes render rather than being caught here).
+  let formatted: string;
   try {
-    const fmt = new Intl.DateTimeFormat(locale, {
+    formatted = new Intl.DateTimeFormat(locale, {
       timeZone: tz,
       hour: "2-digit",
       minute: "2-digit",
       weekday: "short",
       day: "2-digit",
       month: "short",
-    });
-    return <span className="font-mono">{fmt.format(new Date())}</span>;
+    }).format(new Date());
   } catch {
     return null;
   }
+  return <span className="font-mono">{formatted}</span>;
 }

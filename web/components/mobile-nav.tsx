@@ -43,6 +43,7 @@ export function MobileNav(_props: { toolLinks: { href: string; key: string }[] }
   // Close drawer on route change so the user is never stranded behind
   // a blocking modal after tapping a link.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close the drawer when the route changes
     setOpen(false);
   }, [pathname]);
 

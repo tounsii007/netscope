@@ -31,9 +31,11 @@ export function MultiSourcePanel({ ip }: { ip: string }) {
   useEffect(() => {
     if (!ip) return;
     let cancelled = false;
+    /* eslint-disable react-hooks/set-state-in-effect -- reset request state when the ip input changes */
     setLoading(true);
     setErr(null);
     setData(null);
+    /* eslint-enable react-hooks/set-state-in-effect */
     api
       .ipSources(ip)
       .then((res) => {
