@@ -48,6 +48,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t("title"),
       description: t("description"),
     },
+    // iOS "Add to Home Screen" — makes the installed PWA launch full-screen
+    // with the brand title. The Android/desktop manifest is served
+    // automatically from app/manifest.ts.
+    appleWebApp: {
+      capable: true,
+      title: SITE_NAME,
+      statusBarStyle: "black-translucent",
+    },
   };
 }
 
