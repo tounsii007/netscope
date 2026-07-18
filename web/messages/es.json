@@ -476,7 +476,8 @@
     "security_policy": "Seguridad",
     "aria_label": "Pie de página",
     "copyright": "© {year} Traceronix.",
-    "changelog": "Novedades"
+    "changelog": "Novedades",
+    "account": "Cuenta"
   },
   "guard": {
     "blocked_localhost": "No se permiten las direcciones localhost ni loopback. Prueba con un nombre de host o una IP pública.",
@@ -992,5 +993,41 @@
     "no_pong": "sin pong (el servidor no respondió)",
     "subprotocol_negotiated": "Subprotocolo",
     "close_status": "Estado de cierre"
+  },
+  "account": {
+    "title": "Cuenta",
+    "subtitle": "Gestiona tus workspaces, la facturación y las páginas de estado.",
+    "tab_overview": "Resumen",
+    "tab_status_pages": "Páginas de estado",
+    "workspaces": "Workspaces",
+    "role_owner": "Propietario",
+    "role_member": "Miembro",
+    "no_workspaces": "Aún no tienes ningún workspace.",
+    "load_error": "No se pudieron cargar los datos de tu cuenta. Inténtalo de nuevo.",
+    "api_access": "Acceso a la API",
+    "api_access_note": "Las claves de API programáticas aún no son de autoservicio; contáctanos para solicitar una.",
+    "manage_billing": "Gestionar facturación",
+    "billing_none": "Aún no hay facturación configurada para este workspace.",
+    "billing_error": "No se pudo abrir el portal de facturación. Inténtalo de nuevo.",
+    "loading": "Cargando…",
+    "new_status_page": "Nueva página de estado",
+    "field_name": "Nombre",
+    "field_slug": "Slug",
+    "field_description": "Descripción",
+    "create": "Crear",
+    "created": "Creada.",
+    "err_slug": "El Slug debe tener entre 3 y 64 caracteres: minúsculas, números o guiones.",
+    "err_name": "Introduce un nombre.",
+    "err_auth": "Vuelve a iniciar sesión.",
+    "err_generic": "Algo salió mal. Inténtalo de nuevo.",
+    "status_intro": "Páginas de estado de {workspace}.",
+    "your_status_pages": "Tus páginas de estado",
+    "no_status_pages": "Aún no hay páginas de estado; crea la primera arriba.",
+    "view_public": "Ver página pública",
+    "post_incident": "Publicar una actualización de incidencia",
+    "incident_title": "Título de la incidencia",
+    "incident_body": "¿Qué está pasando?",
+    "publish": "Publicar",
+    "posted": "Publicada."
   }
 }

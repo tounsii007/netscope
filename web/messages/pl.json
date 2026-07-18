@@ -476,7 +476,8 @@
     "security_policy": "Bezpieczeństwo",
     "aria_label": "Stopka",
     "copyright": "© {year} Traceronix.",
-    "changelog": "Nowości"
+    "changelog": "Nowości",
+    "account": "Konto"
   },
   "guard": {
     "blocked_localhost": "Localhost i adresy pętli zwrotnej są niedozwolone. Użyj publicznego hosta lub adresu IP.",
@@ -992,5 +993,41 @@
     "no_pong": "brak pong (serwer nie odpowiedział)",
     "subprotocol_negotiated": "Podprotokół",
     "close_status": "Status zamknięcia"
+  },
+  "account": {
+    "title": "Konto",
+    "subtitle": "Zarządzaj obszarami roboczymi, rozliczeniami i stronami statusu.",
+    "tab_overview": "Przegląd",
+    "tab_status_pages": "Strony statusu",
+    "workspaces": "Obszary robocze",
+    "role_owner": "Właściciel",
+    "role_member": "Członek",
+    "no_workspaces": "Nie masz jeszcze obszaru roboczego.",
+    "load_error": "Nie udało się wczytać danych konta. Spróbuj ponownie.",
+    "api_access": "Dostęp do API",
+    "api_access_note": "Klucze API do integracji nie są jeszcze dostępne samoobsługowo – skontaktuj się z nami, aby o nie poprosić.",
+    "manage_billing": "Zarządzaj rozliczeniami",
+    "billing_none": "Dla tego obszaru roboczego nie skonfigurowano jeszcze rozliczeń.",
+    "billing_error": "Nie udało się otworzyć portalu rozliczeń. Spróbuj ponownie.",
+    "loading": "Wczytywanie…",
+    "new_status_page": "Nowa strona statusu",
+    "field_name": "Nazwa",
+    "field_slug": "Slug",
+    "field_description": "Opis",
+    "create": "Utwórz",
+    "created": "Utworzono.",
+    "err_slug": "Slug musi zawierać od 3 do 64 małych liter, cyfr lub łączników.",
+    "err_name": "Podaj nazwę.",
+    "err_auth": "Zaloguj się ponownie.",
+    "err_generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "status_intro": "Strony statusu dla {workspace}.",
+    "your_status_pages": "Twoje strony statusu",
+    "no_status_pages": "Brak stron statusu – utwórz pierwszą powyżej.",
+    "view_public": "Zobacz stronę publiczną",
+    "post_incident": "Opublikuj aktualizację incydentu",
+    "incident_title": "Tytuł incydentu",
+    "incident_body": "Co się dzieje?",
+    "publish": "Opublikuj",
+    "posted": "Opublikowano."
   }
 }

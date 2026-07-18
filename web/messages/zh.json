@@ -476,7 +476,8 @@
     "security_policy": "安全",
     "aria_label": "页脚",
     "copyright": "© {year} Traceronix。",
-    "changelog": "更新内容"
+    "changelog": "更新内容",
+    "account": "账户"
   },
   "guard": {
     "blocked_localhost": "不允许使用 localhost 或回环地址，请输入公共主机名或 IP。",
@@ -992,5 +993,41 @@
     "no_pong": "无 pong（服务器未响应）",
     "subprotocol_negotiated": "子协议",
     "close_status": "关闭状态"
+  },
+  "account": {
+    "title": "账户",
+    "subtitle": "管理你的工作区、账单和状态页。",
+    "tab_overview": "概览",
+    "tab_status_pages": "状态页",
+    "workspaces": "工作区",
+    "role_owner": "所有者",
+    "role_member": "成员",
+    "no_workspaces": "你还没有工作区。",
+    "load_error": "无法加载你的账户数据，请重试。",
+    "api_access": "API 访问",
+    "api_access_note": "编程式 API 密钥暂不支持自助获取——请联系我们申请。",
+    "manage_billing": "管理账单",
+    "billing_none": "此工作区尚未设置账单。",
+    "billing_error": "无法打开账单门户，请重试。",
+    "loading": "加载中…",
+    "new_status_page": "新建状态页",
+    "field_name": "名称",
+    "field_slug": "Slug",
+    "field_description": "描述",
+    "create": "创建",
+    "created": "已创建。",
+    "err_slug": "Slug 必须为 3–64 个小写字母、数字或连字符。",
+    "err_name": "请输入名称。",
+    "err_auth": "请重新登录。",
+    "err_generic": "出了点问题，请重试。",
+    "status_intro": "{workspace} 的状态页。",
+    "your_status_pages": "你的状态页",
+    "no_status_pages": "还没有状态页——在上方创建你的第一个。",
+    "view_public": "查看公开页面",
+    "post_incident": "发布事件更新",
+    "incident_title": "事件标题",
+    "incident_body": "发生了什么？",
+    "publish": "发布",
+    "posted": "已发布。"
   }
 }

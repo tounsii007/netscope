@@ -476,7 +476,8 @@
     "security_policy": "Güvenlik",
     "aria_label": "Alt bilgi",
     "copyright": "© {year} Traceronix.",
-    "changelog": "Yenilikler"
+    "changelog": "Yenilikler",
+    "account": "Hesap"
   },
   "guard": {
     "blocked_localhost": "Localhost ve loopback adreslerine izin verilmiyor. Genel bir hostname veya IP dene.",
@@ -992,5 +993,41 @@
     "no_pong": "pong yok (sunucu yanıt vermedi)",
     "subprotocol_negotiated": "Alt protokol",
     "close_status": "Kapatma durumu"
+  },
+  "account": {
+    "title": "Hesap",
+    "subtitle": "Çalışma alanlarınızı, faturalandırmanızı ve durum sayfalarınızı yönetin.",
+    "tab_overview": "Genel bakış",
+    "tab_status_pages": "Durum sayfaları",
+    "workspaces": "Çalışma alanları",
+    "role_owner": "Sahip",
+    "role_member": "Üye",
+    "no_workspaces": "Henüz bir çalışma alanınız yok.",
+    "load_error": "Hesap verileriniz yüklenemedi. Lütfen tekrar deneyin.",
+    "api_access": "API erişimi",
+    "api_access_note": "Programatik API anahtarları henüz self-servis değil — talep etmek için bizimle iletişime geçin.",
+    "manage_billing": "Faturalandırmayı yönet",
+    "billing_none": "Bu çalışma alanı için henüz faturalandırma ayarlanmadı.",
+    "billing_error": "Faturalandırma portalı açılamadı. Lütfen tekrar deneyin.",
+    "loading": "Yükleniyor…",
+    "new_status_page": "Yeni durum sayfası",
+    "field_name": "Ad",
+    "field_slug": "Slug",
+    "field_description": "Açıklama",
+    "create": "Oluştur",
+    "created": "Oluşturuldu.",
+    "err_slug": "Slug, 3–64 karakter arasında küçük harf, rakam veya tire içermelidir.",
+    "err_name": "Lütfen bir ad girin.",
+    "err_auth": "Lütfen tekrar oturum açın.",
+    "err_generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "status_intro": "{workspace} için durum sayfaları.",
+    "your_status_pages": "Durum sayfalarınız",
+    "no_status_pages": "Henüz durum sayfası yok — ilkini yukarıdan oluşturun.",
+    "view_public": "Herkese açık sayfayı görüntüle",
+    "post_incident": "Olay güncellemesi yayınla",
+    "incident_title": "Olay başlığı",
+    "incident_body": "Neler oluyor?",
+    "publish": "Yayınla",
+    "posted": "Yayınlandı."
   }
 }

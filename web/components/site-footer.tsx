@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
-import { ShieldCheck, Activity, Heart, Sparkles } from "lucide-react";
+import { ShieldCheck, Activity, Heart, Sparkles, UserRound } from "lucide-react";
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
@@ -65,6 +65,13 @@ export async function SiteFooter() {
             >
               <Activity className="h-3.5 w-3.5 text-success" aria-hidden="true" />
               {t("status")}
+            </Link>
+            <Link
+              href="/account"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg-card/50 px-3 py-1.5 text-xs text-fg-muted transition hover:border-brand/40 hover:text-fg"
+            >
+              <UserRound className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+              {t("account")}
             </Link>
             {/*
               Security policy + researcher contact discoverability:

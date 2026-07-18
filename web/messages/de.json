@@ -476,7 +476,8 @@
     "security_policy": "Sicherheit",
     "aria_label": "Fußzeile",
     "copyright": "© {year} Traceronix.",
-    "changelog": "Neuigkeiten"
+    "changelog": "Neuigkeiten",
+    "account": "Konto"
   },
   "guard": {
     "blocked_localhost": "Localhost- und Loopback-Adressen sind nicht erlaubt. Bitte einen öffentlichen Hostnamen oder eine IP verwenden.",
@@ -992,5 +993,41 @@
     "no_pong": "kein Pong (Server hat nicht geantwortet)",
     "subprotocol_negotiated": "Subprotokoll",
     "close_status": "Close-Status"
+  },
+  "account": {
+    "title": "Konto",
+    "subtitle": "Verwalten Sie Ihre Workspaces, Abrechnung und Statusseiten.",
+    "tab_overview": "Übersicht",
+    "tab_status_pages": "Statusseiten",
+    "workspaces": "Workspaces",
+    "role_owner": "Inhaber",
+    "role_member": "Mitglied",
+    "no_workspaces": "Sie haben noch keinen Workspace.",
+    "load_error": "Ihre Kontodaten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "api_access": "API-Zugriff",
+    "api_access_note": "Programmatische API-Schlüssel sind noch nicht per Self-Service verfügbar – kontaktieren Sie uns, um einen anzufordern.",
+    "manage_billing": "Abrechnung verwalten",
+    "billing_none": "Für diesen Workspace ist noch keine Abrechnung eingerichtet.",
+    "billing_error": "Das Abrechnungsportal konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
+    "loading": "Wird geladen…",
+    "new_status_page": "Neue Statusseite",
+    "field_name": "Name",
+    "field_slug": "Slug",
+    "field_description": "Beschreibung",
+    "create": "Erstellen",
+    "created": "Erstellt.",
+    "err_slug": "Der Slug muss aus 3–64 Kleinbuchstaben, Zahlen oder Bindestrichen bestehen.",
+    "err_name": "Bitte geben Sie einen Namen ein.",
+    "err_auth": "Bitte melden Sie sich erneut an.",
+    "err_generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "status_intro": "Statusseiten für {workspace}.",
+    "your_status_pages": "Ihre Statusseiten",
+    "no_status_pages": "Noch keine Statusseiten – erstellen Sie oben Ihre erste.",
+    "view_public": "Öffentliche Seite ansehen",
+    "post_incident": "Störungsupdate veröffentlichen",
+    "incident_title": "Titel der Störung",
+    "incident_body": "Was ist los?",
+    "publish": "Veröffentlichen",
+    "posted": "Veröffentlicht."
   }
 }

@@ -476,7 +476,8 @@
     "security_policy": "Sicurezza",
     "aria_label": "Piè di pagina",
     "copyright": "© {year} Traceronix.",
-    "changelog": "Novità"
+    "changelog": "Novità",
+    "account": "Account"
   },
   "guard": {
     "blocked_localhost": "Localhost e indirizzi di loopback non sono consentiti. Usa un hostname o IP pubblico.",
@@ -992,5 +993,41 @@
     "no_pong": "nessun pong (il server non ha risposto)",
     "subprotocol_negotiated": "Sottoprotocollo",
     "close_status": "Stato di chiusura"
+  },
+  "account": {
+    "title": "Account",
+    "subtitle": "Gestisci i tuoi workspace, la fatturazione e le pagine di stato.",
+    "tab_overview": "Panoramica",
+    "tab_status_pages": "Pagine di stato",
+    "workspaces": "Workspace",
+    "role_owner": "Proprietario",
+    "role_member": "Membro",
+    "no_workspaces": "Non hai ancora un workspace.",
+    "load_error": "Impossibile caricare i dati del tuo account. Riprova.",
+    "api_access": "Accesso API",
+    "api_access_note": "Le chiavi API programmatiche non sono ancora self-service — contattaci per richiederne una.",
+    "manage_billing": "Gestisci fatturazione",
+    "billing_none": "Nessuna fatturazione configurata per questo workspace.",
+    "billing_error": "Impossibile aprire il portale di fatturazione. Riprova.",
+    "loading": "Caricamento…",
+    "new_status_page": "Nuova pagina di stato",
+    "field_name": "Nome",
+    "field_slug": "Slug",
+    "field_description": "Descrizione",
+    "create": "Crea",
+    "created": "Creata.",
+    "err_slug": "Lo slug deve contenere 3–64 caratteri tra lettere minuscole, numeri o trattini.",
+    "err_name": "Inserisci un nome.",
+    "err_auth": "Accedi di nuovo.",
+    "err_generic": "Si è verificato un errore. Riprova.",
+    "status_intro": "Pagine di stato per {workspace}.",
+    "your_status_pages": "Le tue pagine di stato",
+    "no_status_pages": "Ancora nessuna pagina di stato — creane una qui sopra.",
+    "view_public": "Visualizza pagina pubblica",
+    "post_incident": "Pubblica un aggiornamento sull’incidente",
+    "incident_title": "Titolo dell’incidente",
+    "incident_body": "Cosa sta succedendo?",
+    "publish": "Pubblica",
+    "posted": "Pubblicato."
   }
 }

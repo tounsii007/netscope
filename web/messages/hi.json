@@ -476,7 +476,8 @@
     "security_policy": "सुरक्षा",
     "aria_label": "फ़ुटर",
     "copyright": "© {year} Traceronix।",
-    "changelog": "नया क्या है"
+    "changelog": "नया क्या है",
+    "account": "खाता"
   },
   "guard": {
     "blocked_localhost": "Localhost और loopback पते अनुमत नहीं हैं। कृपया सार्वजनिक होस्टनेम या IP डालें।",
@@ -992,5 +993,41 @@
     "no_pong": "कोई pong नहीं (सर्वर ने उत्तर नहीं दिया)",
     "subprotocol_negotiated": "सबप्रोटोकॉल",
     "close_status": "समापन स्थिति"
+  },
+  "account": {
+    "title": "खाता",
+    "subtitle": "अपने वर्कस्पेस, बिलिंग और स्टेटस पेज मैनेज करें।",
+    "tab_overview": "अवलोकन",
+    "tab_status_pages": "स्टेटस पेज",
+    "workspaces": "वर्कस्पेस",
+    "role_owner": "स्वामी",
+    "role_member": "सदस्य",
+    "no_workspaces": "आपके पास अभी तक कोई वर्कस्पेस नहीं है।",
+    "load_error": "आपका खाता डेटा लोड नहीं हो सका। कृपया फिर से प्रयास करें।",
+    "api_access": "API एक्सेस",
+    "api_access_note": "प्रोग्रामेटिक API कीज़ अभी सेल्फ-सर्विस नहीं हैं — एक के लिए अनुरोध करने हेतु हमसे संपर्क करें।",
+    "manage_billing": "बिलिंग मैनेज करें",
+    "billing_none": "इस वर्कस्पेस के लिए अभी तक कोई बिलिंग सेट अप नहीं है।",
+    "billing_error": "बिलिंग पोर्टल नहीं खुल सका। कृपया फिर से प्रयास करें।",
+    "loading": "लोड हो रहा है…",
+    "new_status_page": "नया स्टेटस पेज",
+    "field_name": "नाम",
+    "field_slug": "Slug",
+    "field_description": "विवरण",
+    "create": "बनाएँ",
+    "created": "बन गया।",
+    "err_slug": "Slug में 3–64 लोअरकेस अक्षर, संख्याएँ या हाइफ़न होने चाहिए।",
+    "err_name": "कृपया एक नाम दर्ज करें।",
+    "err_auth": "कृपया फिर से साइन इन करें।",
+    "err_generic": "कुछ गड़बड़ हो गई। कृपया फिर से प्रयास करें।",
+    "status_intro": "{workspace} के लिए स्टेटस पेज।",
+    "your_status_pages": "आपके स्टेटस पेज",
+    "no_status_pages": "अभी तक कोई स्टेटस पेज नहीं — ऊपर अपना पहला बनाएँ।",
+    "view_public": "सार्वजनिक पेज देखें",
+    "post_incident": "इंसिडेंट अपडेट पोस्ट करें",
+    "incident_title": "इंसिडेंट शीर्षक",
+    "incident_body": "क्या हो रहा है?",
+    "publish": "प्रकाशित करें",
+    "posted": "पोस्ट हो गया।"
   }
 }

@@ -476,7 +476,8 @@
     "security_policy": "Sécurité",
     "aria_label": "Pied de page",
     "copyright": "© {year} Traceronix.",
-    "changelog": "Nouveautés"
+    "changelog": "Nouveautés",
+    "account": "Compte"
   },
   "guard": {
     "blocked_localhost": "Localhost et les adresses de bouclage sont interdites. Saisis un nom d'hôte ou une IP publique.",
@@ -992,5 +993,41 @@
     "no_pong": "pas de pong (le serveur n'a pas répondu)",
     "subprotocol_negotiated": "Sous-protocole",
     "close_status": "Statut de fermeture"
+  },
+  "account": {
+    "title": "Compte",
+    "subtitle": "Gérez vos espaces de travail, la facturation et les pages de statut.",
+    "tab_overview": "Vue d'ensemble",
+    "tab_status_pages": "Pages de statut",
+    "workspaces": "Espaces de travail",
+    "role_owner": "Propriétaire",
+    "role_member": "Membre",
+    "no_workspaces": "Vous n'avez pas encore d'espace de travail.",
+    "load_error": "Impossible de charger les données de votre compte. Veuillez réessayer.",
+    "api_access": "Accès API",
+    "api_access_note": "Les clés API programmatiques ne sont pas encore en libre-service — contactez-nous pour en demander une.",
+    "manage_billing": "Gérer la facturation",
+    "billing_none": "Aucune facturation configurée pour cet espace de travail.",
+    "billing_error": "Impossible d'ouvrir le portail de facturation. Veuillez réessayer.",
+    "loading": "Chargement…",
+    "new_status_page": "Nouvelle page de statut",
+    "field_name": "Nom",
+    "field_slug": "Slug",
+    "field_description": "Description",
+    "create": "Créer",
+    "created": "Créée.",
+    "err_slug": "Le slug doit contenir de 3 à 64 lettres minuscules, chiffres ou traits d'union.",
+    "err_name": "Veuillez saisir un nom.",
+    "err_auth": "Veuillez vous reconnecter.",
+    "err_generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "status_intro": "Pages de statut pour {workspace}.",
+    "your_status_pages": "Vos pages de statut",
+    "no_status_pages": "Aucune page de statut pour l'instant — créez la première ci-dessus.",
+    "view_public": "Voir la page publique",
+    "post_incident": "Publier une mise à jour d'incident",
+    "incident_title": "Titre de l'incident",
+    "incident_body": "Que se passe-t-il ?",
+    "publish": "Publier",
+    "posted": "Publiée."
   }
 }

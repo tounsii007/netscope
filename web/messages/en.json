@@ -476,7 +476,8 @@
     "security_policy": "Security",
     "aria_label": "Footer",
     "copyright": "© {year} Traceronix.",
-    "changelog": "What's new"
+    "changelog": "What's new",
+    "account": "Account"
   },
   "guard": {
     "blocked_localhost": "Localhost and loopback addresses are not allowed. Try a public hostname or IP.",
@@ -992,5 +993,41 @@
     "no_pong": "no pong (server did not respond)",
     "subprotocol_negotiated": "Subprotocol",
     "close_status": "Close status"
+  },
+  "account": {
+    "title": "Account",
+    "subtitle": "Manage your workspaces, billing and status pages.",
+    "tab_overview": "Overview",
+    "tab_status_pages": "Status pages",
+    "workspaces": "Workspaces",
+    "role_owner": "Owner",
+    "role_member": "Member",
+    "no_workspaces": "You don’t have a workspace yet.",
+    "load_error": "Couldn’t load your account data. Please try again.",
+    "api_access": "API access",
+    "api_access_note": "Programmatic API keys aren’t self-service yet — contact us to request one.",
+    "manage_billing": "Manage billing",
+    "billing_none": "No billing set up for this workspace yet.",
+    "billing_error": "Couldn’t open the billing portal. Please try again.",
+    "loading": "Loading…",
+    "new_status_page": "New status page",
+    "field_name": "Name",
+    "field_slug": "Slug",
+    "field_description": "Description",
+    "create": "Create",
+    "created": "Created.",
+    "err_slug": "Slug must be 3–64 lowercase letters, numbers or hyphens.",
+    "err_name": "Please enter a name.",
+    "err_auth": "Please sign in again.",
+    "err_generic": "Something went wrong. Please try again.",
+    "status_intro": "Status pages for {workspace}.",
+    "your_status_pages": "Your status pages",
+    "no_status_pages": "No status pages yet — create your first above.",
+    "view_public": "View public page",
+    "post_incident": "Post an incident update",
+    "incident_title": "Incident title",
+    "incident_body": "What’s happening?",
+    "publish": "Publish",
+    "posted": "Posted."
   }
 }
