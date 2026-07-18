@@ -643,7 +643,11 @@
     "col_resolver": "Resolver",
     "col_region": "Bölge",
     "col_answer": "Yanıt",
-    "col_ms": "ms"
+    "col_ms": "ms",
+    "map": "Harita",
+    "list": "Liste",
+    "anycast": "Global / anycast",
+    "map_caveat": "Genel resolver’lar anycast kullanır — işaretçiler yanıtın gerçekte verildiği yeri değil, resolver’ın ana bölgesini gösterir."
   },
   "dnssec": {
     "title": "DNSSEC doğrulayıcı",

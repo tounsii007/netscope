@@ -643,7 +643,11 @@
     "col_resolver": "Resolver",
     "col_region": "Regione",
     "col_answer": "Risposta",
-    "col_ms": "ms"
+    "col_ms": "ms",
+    "map": "Mappa",
+    "list": "Elenco",
+    "anycast": "Globale / anycast",
+    "map_caveat": "I resolver pubblici usano anycast: i marcatori mostrano la regione d’origine del resolver, non dove è stata data la risposta."
   },
   "dnssec": {
     "title": "Validatore DNSSEC",

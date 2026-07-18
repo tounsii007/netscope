@@ -643,7 +643,11 @@
     "col_resolver": "解析器",
     "col_region": "地区",
     "col_answer": "解析结果",
-    "col_ms": "ms"
+    "col_ms": "ms",
+    "map": "地图",
+    "list": "列表",
+    "anycast": "全球 / anycast",
+    "map_caveat": "公共解析器使用 anycast——标记显示的是解析器的归属区域，而非查询实际应答的位置。"
   },
   "dnssec": {
     "title": "DNSSEC 验证",

@@ -643,7 +643,11 @@
     "col_resolver": "Resolver",
     "col_region": "Region",
     "col_answer": "Answer",
-    "col_ms": "ms"
+    "col_ms": "ms",
+    "map": "Map",
+    "list": "List",
+    "anycast": "Global / anycast",
+    "map_caveat": "Public resolvers are anycast — markers show each resolver’s home region, not where your query was actually answered."
   },
   "dnssec": {
     "title": "DNSSEC Validator",

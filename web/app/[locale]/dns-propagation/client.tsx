@@ -5,9 +5,20 @@ import { useTranslations } from "next-intl";
 import { api, type PropagationResult } from "@/lib/api";
 import { Spinner } from "@/components/tool-shell";
 import { ResultActions } from "@/components/result-actions";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle, Map as MapIcon, List as ListIcon } from "lucide-react";
+import dynamic from "next/dynamic";
+import { countAnycast } from "@/lib/propagation-regions";
 
 const TYPES = ["A", "AAAA", "MX", "TXT", "NS", "CNAME"];
+
+// Leaflet is client-only and heavy — load the map on demand, never on the
+// server, so the propagation tool's initial bundle stays lean.
+const PropagationMap = dynamic(() => import("@/components/propagation-map"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[380px] w-full animate-pulse rounded-xl border border-border bg-bg-elevated/40" />
+  ),
+});
 
 export function PropagationClient() {
   const t = useTranslations("propagation");
@@ -17,6 +28,7 @@ export function PropagationClient() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [data, setData] = useState<PropagationResult | null>(null);
+  const [view, setView] = useState<"list" | "map">("list");
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
@@ -47,7 +59,29 @@ export function PropagationClient() {
 
       {data && (
         <>
-          <div className="mb-3 flex justify-end"><ResultActions data={data} name="dns-propagation" /></div>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex rounded-lg border border-border bg-bg-elevated p-0.5" role="group">
+              {(["list", "map"] as const).map((v) => {
+                const Icon = v === "list" ? ListIcon : MapIcon;
+                const active = view === v;
+                return (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setView(v)}
+                    aria-pressed={active}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition ${
+                      active ? "bg-brand/15 text-brand" : "text-fg-muted hover:text-fg"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t(v)}
+                  </button>
+                );
+              })}
+            </div>
+            <ResultActions data={data} name="dns-propagation" />
+          </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label={t("stat_resolvers")} value={data.resolverCount} />
             <Stat label={t("stat_unique")} value={data.uniqueAnswers}
@@ -56,6 +90,17 @@ export function PropagationClient() {
               tone={data.fullyPropagated ? "ok" : "warn"} />
           </div>
 
+          {view === "map" ? (
+            <div className="space-y-2">
+              <PropagationMap results={data.results} />
+              <p className="text-xs text-fg-subtle">{t("map_caveat")}</p>
+              {countAnycast(data.results) > 0 && (
+                <p className="text-xs text-fg-subtle">
+                  {countAnycast(data.results)} × {t("anycast")}
+                </p>
+              )}
+            </div>
+          ) : (
           <div className="card overflow-hidden p-0">
             <table className="w-full text-sm">
               <thead>
@@ -88,6 +133,7 @@ export function PropagationClient() {
               </tbody>
             </table>
           </div>
+          )}
         </>
       )}
     </div>
