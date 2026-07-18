@@ -58,6 +58,15 @@
   }
 }
 
+/* Decorative hero orbs use mix-blend-screen, which is invisible on light
+   grounds. Switch them to a soft multiply tint in light mode so the hero
+   keeps a hint of ambient colour. (Un-layered → wins over the .orb rule in
+   @layer utilities regardless of specificity.) */
+:root[data-theme="light"] .orb { mix-blend-mode: multiply; opacity: 0.18; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .orb { mix-blend-mode: multiply; opacity: 0.18; }
+}
+
 html, body { background: rgb(var(--c-bg)); color: rgb(var(--c-fg)); }
 
 /* Smoother scroll feel for in-page anchor jumps, but respect users
